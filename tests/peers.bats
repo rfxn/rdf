@@ -26,6 +26,7 @@ setup() {
     export GIT_CEILING_DIRECTORIES="$HOME"
     RDF_PEERS_SOCKDIRS="${HOME}/socks"
     export RDF_PEERS_SOCKDIRS
+    export RDF_PEERS_PROC="${HOME}/proc"  # absent: accounts come from the transcript unless a test writes an environ
     mkdir -p "$RDF_PEERS_SOCKDIRS"
     sleep 300 >/dev/null 2>&1 3>&- &
     P1=$!
@@ -220,6 +221,19 @@ _fixture() {
     [ "$(jq -c '.[] | select(.name == "alpha-two") | [.account, .title, .mode, .branch]' <<< "$output")" = '["personal","","",""]' ]
     run _err peers --json
     [ -z "$output" ]
+}
+
+@test "the account is the one the process runs on, not the one that created the transcript" {
+    _fixture
+    mkdir -p "${HOME}/proc/${P1}" "${HOME}/proc/${P2}"
+    printf 'A=1\0CLAUDE_CONFIG_DIR=%s\0B=2\0' "${HOME}/.claude-personal" > "${HOME}/proc/${P1}/environ"
+    printf 'A=1\0B=2\0' > "${HOME}/proc/${P2}/environ"
+    run _out peers --json
+    [ "$(jq -cS 'map({(.name): .account}) | add' <<< "$output")" = '{"alpha":"personal","alpha-two":"work"}' ]
+    printf 'CLAUDE_CONFIG_DIR=/unregistered\0' > "${HOME}/proc/${P1}/environ"
+    : > "${HOME}/proc/${P2}/environ"
+    run _out peers --json
+    [ "$(jq -cS 'map({(.name): .account}) | add' <<< "$output")" = '{"alpha":"work","alpha-two":"personal"}' ]
 }
 
 @test "a sessions dir shared with an unregistered primary or CLAUDE_CONFIG_DIR has no dir owner: account ?" {

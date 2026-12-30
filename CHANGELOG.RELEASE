@@ -9,7 +9,13 @@
       mouse set for Claude Code on top of ~/.tmux.conf; every pane gets the launching shell's environment and the
       picked account; the tool's last screen and exit status come back to the terminal
 [New] rdf attach [NAME] [--list]: return to one of those sessions, or see its last screen if the tool has exited;
-      tab completion of session names
+      tab completion of session names; the list, the messages and the tmux status line name each session's tool
+      (claude, codex) and account
+
+-- Bug Fixes --
+
+[Fix] rdf peers: ACCOUNT is the account the process runs on (its CLAUDE_CONFIG_DIR, from /proc) and no longer the one
+      that created the transcript, which was wrong after resuming on another account; macOS still uses the transcript
 
 ## 3.9.5
 

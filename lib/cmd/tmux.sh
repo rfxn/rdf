@@ -13,8 +13,8 @@ dropped connection. Any other terminal still attached to it is detached.
 
   NAME         the session to attach. Without it: the only session, or the only
                detached one; otherwise the list
-  -l, --list   list sessions: name, state (attached, detached, exited), start time,
-               directory, title
+  -l, --list   list sessions: name, tool (claude, codex), account (- = none picked),
+               state (attached, detached, exited), start time, directory, title
 
 A session whose tool has exited prints its last screen and is removed.
 Detach with your tmux prefix, then d (Ctrl+B d unless your tmux config changes it).
@@ -35,6 +35,9 @@ while s="$(tmux display-message -p -t "$TMUX_PANE" "#{session_id}")"; do
     tmux detach-client -s "$s" 2>/dev/null  # fails when no terminal is attached
     read -r _ || sleep 1
 done'
+
+# Tool and account as "claude @work"; tmux formats read RDF_ACCOUNT from the session's environment.
+_TMUX_WHO='#{@rdf_tool}#{?RDF_ACCOUNT, @#{RDF_ACCOUNT},}'
 
 _tmux() { command tmux -L rdf "$@"; }
 
@@ -70,18 +73,19 @@ _tmux_check_name() {
     esac
 }
 
-# _tmux_sessions — pane id|the tool's exit status, empty while it runs|attached clients|name per session
+# _tmux_sessions — pane id|the tool's exit status, empty while it runs|attached clients|tool and account|name per session
 _tmux_sessions() {
-    _tmux list-sessions -F '#{pane_id}|#{@rdf_exit}|#{session_attached}|#{session_name}' 2>/dev/null || true  # no server = no sessions
+    _tmux list-sessions -F '#{pane_id}|#{@rdf_exit}|#{session_attached}|'"${_TMUX_WHO}"'|#{session_name}' 2>/dev/null || true  # no server = no sessions
 }
 
-# _tmux_find NAME — set _TMUX_ID (pane) and _TMUX_EXIT for session NAME; 1 when there is none
+# _tmux_find NAME — set _TMUX_ID (pane), _TMUX_EXIT and _TMUX_IS (tool and account) for session NAME; 1 when there is none
 _tmux_find() {
-    local pane rc clients name
-    while IFS='|' read -r pane rc clients name; do
+    local pane rc clients who name
+    while IFS='|' read -r pane rc clients who name; do
         if [[ "$name" == "$1" ]]; then
             _TMUX_ID="$pane"
             _TMUX_EXIT="$rc"
+            _TMUX_IS="$who"
             return 0
         fi
     done < <(_tmux_sessions)
@@ -105,18 +109,18 @@ _tmux_auto_name() {
 # _tmux_finish KEY — after a client returns: KEY is the tool's pane id or @rdf_run token. Exited: print its last
 # screen, remove it, return its status. Still running: say how to get back.
 _tmux_finish() {
-    local pane run rc name out
-    while IFS='|' read -r pane run rc name; do
+    local pane run rc who name out
+    while IFS='|' read -r pane run rc who name; do
         [[ "$pane" == "$1" || "$run" == "$1" ]] || continue
         if [[ -z "$rc" ]]; then
-            echo "rdf: ${name} is still running; return to it with: rdf attach ${name}" >&2
+            echo "rdf: ${name} (${who}) is still running; return to it with: rdf attach ${name}" >&2
             return 0
         fi
         out="$(_tmux capture-pane -p -e -t "$pane")"
         _tmux kill-pane -t "$pane"
         [[ -z "$out" ]] || printf '%s\033[0m\n' "$out"
         return "$rc"
-    done < <(_tmux list-panes -a -F '#{pane_id}|#{@rdf_run}|#{@rdf_exit}|#{session_name}' 2>/dev/null)  # no server = nothing left
+    done < <(_tmux list-panes -a -F '#{pane_id}|#{@rdf_run}|#{@rdf_exit}|'"${_TMUX_WHO}"'|#{session_name}' 2>/dev/null)  # no server = nothing left
     return 0
 }
 
@@ -137,7 +141,7 @@ _tmux_launch() {
         name="$(_tmux_auto_name)"
     elif _tmux_find "$name"; then
         if [[ -z "$_TMUX_EXIT" ]]; then
-            echo "rdf: ${name} is already running; attaching to it, and this launch's options are not used" >&2
+            echo "rdf: ${name} (${_TMUX_IS}) is already running; attaching to it, and this launch's options are not used" >&2
             _tmux_attach "$name"
             return
         fi
@@ -167,6 +171,7 @@ _tmux_launch() {
         new-session -s "$name" -n "$tool" sh -c "$_TMUX_PANE_SH" rdf "${cmd[@]}" \; \
         set-option -gu update-environment \; \
         set-option -s exit-empty on \; \
+        set-option @rdf_tool "$tool" \; \
         set-option -p @rdf_run "$run" || rc=$?
     if [[ "$rc" -ne 0 ]]; then
         _tmux set-option -s exit-empty on 2>/dev/null || true  # the server may be gone
@@ -191,26 +196,36 @@ _tmux_attach() {
     [[ -z "$key" ]] || _tmux_finish "$key"
 }
 
-_tmux_list() {
-    local pane rc clients name started dir title state
-    printf '%-24s %-9s %-7s %-32s %s\n' NAME STATE STARTED DIRECTORY TITLE
-    while IFS='|' read -r pane rc clients name started dir title; do
+_tmux_rows() {
+    local rc clients name tool acct started dir title state
+    printf 'NAME|TOOL|ACCOUNT|STATE|STARTED|DIRECTORY|TITLE\n'
+    while IFS='|' read -r rc clients name tool acct started dir title; do
         state=detached
         [[ "$clients" -eq 0 ]] || state=attached
         [[ -z "$rc" ]] || state=exited
         case "$dir" in "$HOME"|"$HOME"/*) dir="~${dir#"$HOME"}" ;; esac
-        printf '%-24s %-9s %-7s %-32s %s\n' "$name" "$state" "$started" "$dir" "$title"
-    done < <(_tmux list-sessions -F '#{pane_id}|#{@rdf_exit}|#{session_attached}|#{session_name}|#{t/p:session_created}|#{session_path}|#{pane_title}' 2>/dev/null)  # no server = empty list
+        printf '%s|%s|%s|%s|%s|%s|%s\n' "$name" "${tool:--}" "${acct:--}" "$state" "$started" "$dir" "$title"
+    done < <(_tmux list-sessions -F '#{@rdf_exit}|#{session_attached}|#{session_name}|#{@rdf_tool}|#{RDF_ACCOUNT}|#{t/p:session_created}|#{session_path}|#{=60:pane_title}' 2>/dev/null)  # no server = empty list
+}
+
+# _tmux_list — the rows with each column but the title padded to its widest value
+_tmux_list() {
+    _tmux_rows | command awk -F'|' '
+        { for (i = 1; i <= 6; i++) { c[NR, i] = $i; if (length($i) > w[i]) w[i] = length($i) }
+          t[NR] = $7; for (i = 8; i <= NF; i++) t[NR] = t[NR] "|" $i }
+        END { for (r = 1; r <= NR; r++) {
+                line = ""; for (i = 1; i <= 6; i++) line = line sprintf("%-" w[i] "s ", c[r, i])
+                print line t[r] } }'
 }
 
 cmd_attach() {
-    local pane rc clients name all="" idle="" n_all=0 n_idle=0
+    local pane rc clients who name all="" idle="" n_all=0 n_idle=0
     case "${1:-}" in
         help|--help|-h) _attach_usage; return 0 ;;
     esac
     [[ $# -le 1 ]] || { echo "rdf: error: usage: rdf attach [NAME | --list]" >&2; exit 2; }
     _tmux_require
-    while IFS='|' read -r pane rc clients name; do
+    while IFS='|' read -r pane rc clients who name; do
         [[ -n "$name" ]] || continue
         all="$name"; n_all=$((n_all + 1))
         if [[ "$clients" -eq 0 && -z "$rc" ]]; then

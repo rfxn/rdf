@@ -81,7 +81,7 @@ teardown() {
     kill -0 "$pid"
     run _rdf attach --list
     [ "$status" -eq 0 ]
-    [[ "${lines[1]}" =~ ^my-app\ +detached\ .*\ ~/my\.app\  ]]
+    [[ "${lines[1]}" =~ ^my-app\ claude\ -\ +detached\ .*\ ~/my\.app\  ]]
     _term b
     _type b "$RDF attach; echo rc=\$?"
     _see b "UP pid=${pid} "
@@ -147,6 +147,33 @@ teardown() {
     _see b "CFG=.claude-personal RA=personal KEY=unset SB=1"
 }
 
+@test "list, status line and messages name the tool and account; a session with no account picked shows none" {
+    printf '#!/bin/sh\necho CODEX-UP; read -r _\n' > "${HOME}/bin/codex"
+    chmod +x "${HOME}/bin/codex"
+    _rdf account add work --primary
+    _rdf account add personal
+    _term a
+    _type a "$RDF c @personal --tmux=one"
+    _see a "UP pid"
+    _see a "[one] claude @personal "
+    _term b
+    _type b "$RDF x @work --tmux=two"
+    _see b "CODEX-UP"
+    _see b "[two] codex @work "
+    _term c
+    _type c "$RDF c --tmux=three"
+    _see c "UP pid"
+    _see c "[three] claude 0:"
+    _in split-window -t =one: "sleep 30"
+    run _rdf attach --list
+    [[ "${lines[0]}" =~ ^NAME\ +TOOL\ +ACCOUNT\ +STATE\ +STARTED\ +DIRECTORY\ +TITLE$ ]]
+    [[ "$output" =~ one\ +claude\ +personal\ +attached ]]
+    [[ "$output" =~ two\ +codex\ +work\ +attached ]]
+    [[ "$output" =~ three\ +claude\ +-\ +attached ]]
+    _in detach-client -s =one
+    _see a "one (claude @personal) is still running; return to it with: rdf attach one"
+}
+
 @test "--tmux=NAME: attaches when running, says so, survives a rename; detaching names the way back; an exited one is replaced" {
     _term a
     _type a "$RDF c --tmux=eva; echo rc=\$?"
@@ -159,8 +186,8 @@ teardown() {
     _in rename-session -t =eva ivy
     _in detach-client -s =ivy
     _see b "rc=0"
-    _shows b "eva is already running; attaching to it"
-    _shows b "ivy is still running; return to it with: rdf attach ivy"
+    _shows b "eva (claude) is already running; attaching to it"
+    _shows b "ivy (claude) is still running; return to it with: rdf attach ivy"
     _in send-keys -t =ivy: bye Enter
     _until sh -c 'tmux -L rdf list-panes -a -F "#{@rdf_exit}" | grep -qx 3'
     sleep 0.3
@@ -169,7 +196,7 @@ teardown() {
     _in send-keys -t =ivy: C-d
     sleep 0.3
     run _rdf attach --list
-    [[ "${lines[1]}" =~ ^ivy\ +exited\  ]]
+    [[ "${lines[1]}" =~ ^ivy\ +claude\ -\ +exited\  ]]
     _type b "clear; $RDF c --tmux=ivy again"
     _see b "ARGS=again|"
 }
@@ -226,7 +253,7 @@ teardown() {
 
 @test "the server has what Claude Code needs in tmux; a user config sets preferences but cannot make a drop end the session" {
     printf '%s\n' 'set -g prefix C-a' 'set -g mouse off' 'set -g destroy-unattached on' 'set -s exit-unattached on' \
-        'set -g detach-on-destroy off' 'set -s extended-keys off' 'set -g allow-passthrough off' > "${HOME}/.tmux.conf"
+        'set -g detach-on-destroy off' 'set -s extended-keys off' 'set -gq allow-passthrough off' > "${HOME}/.tmux.conf"
     _term a
     _type a "$RDF c -t"
     _see a "UP pid"

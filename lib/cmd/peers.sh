@@ -30,7 +30,7 @@ _PEERS_JQ='def str: if type == "string" then . else "" end;
 | [$recs[] | select(.type == "assistant") | .message.content? | arrays | .[] | objects] as $blocks
 | {
     name: ($reg.name | str),
-    account: ($owner // (if $dirowner != "" and $dirowner != "-" then $dirowner else "?" end)),
+    account: (if $proc != "" then $proc else null end // $owner // (if $dirowner != "" and $dirowner != "-" then $dirowner else "?" end)),
     pid: $pid,
     session_id: ($reg.sessionId | str),
     status: ($reg.status | str),
@@ -172,6 +172,17 @@ _peers_starttime() {
     printf '%s\n' "${f[19]:-}"
 }
 
+# _peers_proc_account PID: account whose config dir the process runs on; empty without /proc or when unregistered.
+# The transcript names the account that created it, which is another one after a cross-account resume.
+_peers_proc_account() {
+    local v dir=""
+    { while IFS= read -r -d '' v; do
+        case "$v" in CLAUDE_CONFIG_DIR=?*) dir="${v#*=}" ;; esac
+        dir="${dir:-$_ACCOUNT_PRIMARY_MARK}"
+    done < "${RDF_PEERS_PROC:-/proc}/$1/environ"; } 2>/dev/null || return 0  # no /proc, or another user's process
+    [[ -z "$dir" ]] || _account_name_for_dir "$dir" || true  # unregistered: the caller falls back to the transcript
+}
+
 # _peers_under PATH TOP: 0 when PATH (physical when it exists) is TOP or below it
 _peers_under() {
     local p
@@ -241,7 +252,7 @@ _peers_collect() {
             if [[ -n "$top" ]] && ! _peers_under "$cwd" "$top"; then continue; fi
             tx="$(_peers_transcript "$sid")"
             obj="$(_peers_tail "$tx" | jq -cnR --argjson reg "$reg" --argjson pid "$pid" \
-                --argjson accts "$_PEERS_ACCTS" --arg dirowner "$owner" \
+                --argjson accts "$_PEERS_ACCTS" --arg dirowner "$owner" --arg proc "$(_peers_proc_account "$pid")" \
                 --arg self "${CLAUDE_CODE_SESSION_ID:-}" "$_PEERS_JQ" 2>/dev/null)" || continue  # entry that is not an object: skipped
             [[ -n "$obj" ]] || continue
             # Claude Code writes permissionMode on few records; compact output spells "mode":"" only for that field.

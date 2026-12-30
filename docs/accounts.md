@@ -65,13 +65,16 @@ rdf c -t -y              # session named after the directory: api, then api-2, .
 rdf c --tmux=billing     # your own name; if billing is running, attaches to it
 rdf attach               # after a drop: back to the only detached session
 rdf attach billing       # back to that one, taking it over from a stale terminal
-rdf attach --list        # name, state, start time, directory, title
+rdf attach --list        # name, tool, account, state, start time, directory, title
 ```
 
 It needs tmux 3.2 or later. To leave a session running, press your tmux prefix and
 then `d` (`Ctrl+B d` by default). When the tool exits, its last screen and exit
 status come back to your terminal. If it exited while you were away, `rdf attach`
 shows that screen.
+
+The tmux status line names each session's tool and account, such as
+`[billing] claude @work`. No account means none was picked for that launch.
 
 RDF runs these sessions on their own tmux server, `tmux -L rdf`:
 
