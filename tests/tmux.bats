@@ -19,7 +19,7 @@ _term() {
     local n="$1"
     shift
     tmux -L term -f /dev/null new-session -d -s "$n" -x 150 -y 30 -c "$W" \
-        env -u TMUX -u TMUX_PANE TERM=xterm-256color 'PS1=$ ' "$@" bash --norc --noprofile -i 3>&-
+        env -u TMUX -u TMUX_PANE -u COLORTERM TERM=xterm-256color 'PS1=$ ' "$@" bash --norc --noprofile -i 3>&-
 }
 _type() { tmux -L term send-keys -t "$1" -l "$2" && tmux -L term send-keys -t "$1" Enter; }
 _screen() { tmux -L term capture-pane -p -J -t "$1"; }
