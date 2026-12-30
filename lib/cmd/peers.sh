@@ -57,7 +57,7 @@ _PEERS_FMT_JQ='def age: if type == "number" then ((now - . / 1000) | floor | if 
           elif . < 86400 then "\(. / 3600 | floor)h" else "\(. / 86400 | floor)d" end)
     else "" end;
 def left: if type == "number" then (. / 1000 - now | floor
-        | if . <= 0 then "out" elif . < 3600 then "\(. / 60 | floor)m"
+        | if . <= 0 then "expired" elif . < 3600 then "\(. / 60 | floor)m"
           elif . < 172800 then "\(. / 3600 | floor)h" else "\(. / 86400 | floor)d" end)
     else "-" end;
 def flat: tostring | gsub("[\\s\u0000-\u001f\u007f-\u009f]+"; " ") | sub("^ "; "") | sub(" $"; "");
@@ -88,8 +88,8 @@ and transcripts and writes nothing.
   --here   Only sessions in this repo (git toplevel, else the current dir)
   --json   JSON array (one object with <name>)
 
-Columns: NAME (* = this session) ACCOUNT LOGIN (time left on the account's
-login, out = expired) STATE MODE AGE PROJECT BRANCH TITLE.
+Columns: NAME (* = this session) ACCOUNT EXPIRES (time left on the
+account's login) STATE MODE AGE PROJECT BRANCH TITLE.
 From a Claude Code session, message one with SendMessage to its name.
 
 Exit codes: 0 ok, 1 no live session matches <name>, 2 usage error
@@ -329,11 +329,11 @@ _peers_footer() {
 # _peers_table ROWS: one line per session, title cut to keep lines within 120 terminal columns
 _peers_table() {
     printf '%s\n' "$1" | jq -r "${_PEERS_FMT_JQ}"'
-        [[" ", "NAME", "ACCOUNT", "LOGIN", "STATE", "MODE", "AGE", "PROJECT", "BRANCH", "TITLE"]]
+        [[" ", "NAME", "ACCOUNT", "EXPIRES", "STATE", "MODE", "AGE", "PROJECT", "BRANCH", "TITLE"]]
           + [.[] | [(if .self then "*" else " " end)]
               + ([.name, .account, (.login_expires_at | left), .status, .mode, (.started_at | age), (.cwd | project), .branch, .title] | map(flat))]
         | . as $rows
-        | [20, 14, 5, 5, 11, 4, 18, 20] as $cap
+        | [20, 14, 7, 5, 11, 4, 18, 20] as $cap
         | [range(1; 9) as $i | [$rows[][$i] | cols] | max | if . > $cap[$i - 1] then $cap[$i - 1] else . end] as $w
         | ([120 - 2 - ($w | map(. + 1) | add), 10] | max) as $tw
         | $rows[]

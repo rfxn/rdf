@@ -180,8 +180,8 @@ the login, never the tokens, and shows it here:
 
 | Where | What you see |
 |-------|--------------|
-| `rdf account list` | `EXPIRES`: `21d (Jan 20)`, or `logged out` |
-| `rdf attach --list`, `rdf peers` | `LOGIN`: `21d`, `30h`, or `out` |
+| `rdf account list` | `EXPIRES`: `21d (Jan 20)`, or `expired` |
+| `rdf attach --list`, `rdf peers` | `EXPIRES`: `21d`, `30h`, or `expired` |
 | `rdf c`, `rdf use <name>`, `rdf account list`, `rdf doctor` | A warning in the last 3 days, and once it has expired |
 | [Status line](context-bar.md) | `👤 work login 30h` in the last 3 days, then `login expired` |
 
@@ -256,13 +256,13 @@ files and Claude Code's socket directory. Example output from a fixture with two
 accounts:
 
 ```text
-  NAME          ACCOUNT  LOGIN STATE MODE        AGE PROJECT BRANCH            TITLE
-  docs-pass     personal 41h   busy  acceptEdits 14m site    main              Rewrite the install guide
-* release-check work     21d   idle  default     41m api     release/2.4       Check release notes against the diff
-  api-retries   work     21d   busy  bypass      2h  api     fix/retry-backoff Fix flaky retry backoff test
+  NAME          ACCOUNT  EXPIRES STATE MODE        AGE PROJECT BRANCH            TITLE
+  docs-pass     personal 41h     busy  acceptEdits 14m site    main              Rewrite the install guide
+* release-check work     21d     idle  default     41m api     release/2.4       Check release notes against the diff
+  api-retries   work     21d     busy  bypass      2h  api     fix/retry-backoff Fix flaky retry backoff test
 ```
 
-`*` marks the session you ran it from. `LOGIN` is the time left on that account's
+`*` marks the session you ran it from. `EXPIRES` is the time left on that account's
 [login](#when-a-login-expires). `rdf peers <name>` prints one session's
 card, `--here` keeps sessions in this repository, and `--json` prints JSON. See
 [Parallel sessions](concurrent-sessions.md#see-what-other-sessions-are-doing) for

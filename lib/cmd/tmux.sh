@@ -17,7 +17,7 @@ dropped connection. Any other terminal still attached to it is detached.
   NAME         the session to attach. Without it: the only session, or the only
                detached one; otherwise the list
   -l, --list   list sessions: name, tool (claude, codex), account (- = none picked),
-               time left on the account's Claude login (out = expired), state
+               when the account's Claude login expires (time left), state
                (attached, detached, exited), start time, directory, title
 
 A session whose tool has exited prints its last screen and is removed.
@@ -202,7 +202,7 @@ _tmux_attach() {
 
 _tmux_rows() {
     local rc clients name tool acct started dir title state login
-    printf 'NAME|TOOL|ACCOUNT|LOGIN|STATE|STARTED|DIRECTORY|TITLE\n'
+    printf 'NAME|TOOL|ACCOUNT|EXPIRES|STATE|STARTED|DIRECTORY|TITLE\n'
     while IFS='|' read -r rc clients name tool acct started dir title; do
         state=detached
         [[ "$clients" -eq 0 ]] || state=attached

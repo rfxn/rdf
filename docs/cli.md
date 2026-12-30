@@ -92,8 +92,8 @@ See [Launchers and accounts](accounts.md).
 | `--here` | Only sessions under this checkout's git toplevel (else the current directory); from a linked worktree, that worktree only |
 | `--json` | JSON array, or one object with `<name>` |
 
-Table columns: `NAME` (`*` marks this session), `ACCOUNT`, `LOGIN` (time left on
-the account's Claude login, `out` when expired, `-` when unknown), `STATE`, `MODE`
+Table columns: `NAME` (`*` marks this session), `ACCOUNT`, `EXPIRES` (time left
+on the account's Claude login, `expired`, or `-` when unknown), `STATE`, `MODE`
 (the session's permission mode, `bypass` for `bypassPermissions`), `AGE`, `PROJECT`,
 `BRANCH`, `TITLE`. JSON keys: `name`, `account`, `pid`, `session_id`,
 `status`, `mode`, `started_at`, `cwd`, `branch`, `title`, `last_prompt`,

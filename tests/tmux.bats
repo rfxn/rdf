@@ -168,7 +168,7 @@ teardown() {
     _see c "[three] claude 0:"
     _in split-window -t =one: "sleep 30"
     run _rdf attach --list
-    [[ "${lines[0]}" =~ ^NAME\ +TOOL\ +ACCOUNT\ +LOGIN\ +STATE\ +STARTED\ +DIRECTORY\ +TITLE$ ]]
+    [[ "${lines[0]}" =~ ^NAME\ +TOOL\ +ACCOUNT\ +EXPIRES\ +STATE\ +STARTED\ +DIRECTORY\ +TITLE$ ]]
     [[ "$output" =~ one\ +claude\ +personal\ +9d\ +attached ]]
     [[ "$output" =~ two\ +codex\ +work\ +-\ +attached ]]
     [[ "$output" =~ three\ +claude\ +-\ +-\ +attached ]]

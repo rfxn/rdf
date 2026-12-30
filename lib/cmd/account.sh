@@ -337,12 +337,12 @@ _account_login_until() {
         else .refreshTokenExpiresAt | numbers | . / 1000 | floor end' "${dir}/.credentials.json" 2>/dev/null || true  # unreadable: unknown
 }
 
-# _account_login_left UNTIL — time left as 21d, 30h or 5m; "out" when it has passed, "-" when unknown
+# _account_login_left UNTIL — time left as 21d, 30h or 5m; "expired" when passed or logged out, "-" when unknown
 _account_login_left() {
     local left
     [[ -n "$1" ]] || { echo "-"; return 0; }
     left=$(( $1 - $(command date +%s) ))
-    if [[ "$left" -le 0 ]]; then echo out
+    if [[ "$left" -le 0 ]]; then echo expired
     elif [[ "$left" -lt 3600 ]]; then echo "$((left / 60))m"
     elif [[ "$left" -lt 172800 ]]; then echo "$((left / 3600))h"
     else echo "$((left / 86400))d"; fi
@@ -357,7 +357,7 @@ _account_login_notice() {
     ends="$(_account_login_until "$1")"
     left="$(_account_login_left "$ends")"
     [[ "$left" != - ]] || return 0
-    if [[ "$left" == out ]]; then
+    if [[ "$left" == expired ]]; then
         echo "$1: Claude login has expired; run /login in a session on it (rdf c @$1)"
     elif [[ $((ends - $(command date +%s))) -lt "$_ACCOUNT_LOGIN_SOON" ]]; then
         echo "$1: Claude login expires in ${left} ($(_account_login_date "$ends")); run /login in a session on it to renew"
@@ -396,8 +396,7 @@ _account_list() {
         ends="$(_account_login_until "$name")"
         left="$(_account_login_left "$ends")"
         case "$left" in
-            -) ;;
-            out) left="logged out" ;;
+            -|expired) ;;
             *) left="${left} ($(_account_login_date "$ends"))" ;;
         esac
         printf '%s %-14s %-24s %-8s %-12s %-32s %s\n' "$mark" "$name" "$(_account_display "$dir")" "$shared" "$left" \

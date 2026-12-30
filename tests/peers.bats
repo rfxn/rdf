@@ -114,7 +114,7 @@ _fixture() {
     run _rdf peers
     [ "$status" -eq 0 ]
     [ "${#lines[@]}" -eq 3 ]
-    [[ "${lines[0]}" == "  NAME"*"ACCOUNT"*"LOGIN"*"STATE"*"MODE"*"AGE"*"PROJECT"*"BRANCH"*"TITLE" ]]
+    [[ "${lines[0]}" == "  NAME"*"ACCOUNT"*"EXPIRES"*"STATE"*"MODE"*"AGE"*"PROJECT"*"BRANCH"*"TITLE" ]]
     [[ "${lines[1]}" == "  alpha-two "*"personal"*"busy"*"default"*"1m"*"other"*"main"*"Second session" ]]
     [[ "${lines[2]}" == "* alpha "*"work"*"busy"*"bypass"*"2h"*"repo"*"feat/x"*"Alpha work title" ]]
     [[ "$output" != *ghost* ]]
@@ -223,7 +223,7 @@ _fixture() {
     [ -z "$output" ]
 }
 
-@test "LOGIN is the time left on the account's login: out when logged out, - when unknown" {
+@test "EXPIRES is the time left on the account's login: expired when logged out, - when unknown" {
     _fixture
     printf '{"claudeAiOauth":{"refreshToken":"r","refreshTokenExpiresAt":%s}}\n' "$(( NOW_MS + 12 * 86400000 + 60000 ))" \
         > "${HOME}/.claude-personal/.credentials.json"
@@ -232,7 +232,7 @@ _fixture() {
     [[ "${lines[2]}" =~ alpha\ +work\ +-\ +busy ]]
     printf '{"claudeAiOauth":{"refreshToken":""}}\n' > "${HOME}/.claude-personal/.credentials.json"
     run _rdf peers
-    [[ "${lines[1]}" =~ alpha-two\ +personal\ +out\ +busy ]]
+    [[ "${lines[1]}" =~ alpha-two\ +personal\ +expired\ +busy ]]
     run _out peers --json
     [ "$(jq -cS 'map({(.name): .login_expires_at}) | add' <<< "$output")" = '{"alpha":null,"alpha-two":0}' ]
 }

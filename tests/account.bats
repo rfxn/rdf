@@ -111,7 +111,7 @@ _creds() {
     [ "$status" -eq 0 ]
     [[ "$output" =~ work\ +~/.claude\ +primary\ +20d\ \([A-Z][a-z][a-z]\ [0-9]+\)\  ]]
     [[ "$output" =~ soon\ +~/.claude-soon\ +[0-9/]+\ +30h\ \( ]]
-    [[ "$output" =~ gone\ +~/.claude-gone\ +[0-9/]+\ +logged\ out\  ]]
+    [[ "$output" =~ gone\ +~/.claude-gone\ +[0-9/]+\ +expired\  ]]
     [[ "$output" =~ quiet\ +~/.claude-quiet\ +[0-9/]+\ +-\  ]]
     [[ "$output" == *"warning: soon: Claude login expires in 30h ("*"); run /login"* ]]
     [[ "$output" == *"warning: gone: Claude login has expired; run /login"* ]]
