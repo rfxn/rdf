@@ -153,11 +153,13 @@ The `rdf account` name for this session: the `~/.rdf/accounts` row whose directo
 matches `CLAUDE_CONFIG_DIR` (unset matches the `@primary` row). It is read from the
 registry, not `RDF_CLAUDE_ACCOUNT`, because a shell default for that variable can name
 a different account than the one `claude` actually runs on. Omitted when there is no
-registry or no matching row.
+registry or no matching row. When the account's Claude login has less than 3 days
+left, the time left follows in the alert color, then `login expired`.
 
 ```
 👤 work
-👤 personal
+👤 personal login 30h
+👤 personal login expired
 ```
 
 ### 3. Directory

@@ -92,10 +92,12 @@ See [Launchers and accounts](accounts.md).
 | `--here` | Only sessions under this checkout's git toplevel (else the current directory); from a linked worktree, that worktree only |
 | `--json` | JSON array, or one object with `<name>` |
 
-Table columns: `NAME` (`*` marks this session), `ACCOUNT`, `STATE`, `MODE` (the
-session's permission mode, `bypass` for `bypassPermissions`), `AGE`, `PROJECT`,
+Table columns: `NAME` (`*` marks this session), `ACCOUNT`, `LOGIN` (time left on
+the account's Claude login, `out` when expired, `-` when unknown), `STATE`, `MODE`
+(the session's permission mode, `bypass` for `bypassPermissions`), `AGE`, `PROJECT`,
 `BRANCH`, `TITLE`. JSON keys: `name`, `account`, `pid`, `session_id`,
-`status`, `mode`, `started_at`, `cwd`, `branch`, `title`, `last_prompt`, `self`;
+`status`, `mode`, `started_at`, `cwd`, `branch`, `title`, `last_prompt`,
+`login_expires_at` (epoch milliseconds, 0 when logged out, null when unknown), `self`;
 a card adds `last_reply`, `recent_files` and `rdf_progress`. `rdf peers` only
 reads. It exits 1 when `<name>` matches no live session, or more than one, and
 lists the candidates.

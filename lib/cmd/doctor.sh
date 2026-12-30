@@ -1019,6 +1019,17 @@ _harness_truthy() {
     return 1
 }
 
+# _check_logins — WARN for each rdf account whose Claude login has expired or is about to
+_check_logins() {
+    local name dir msg
+    # shellcheck source=lib/cmd/account.sh
+    source "${RDF_LIBDIR}/cmd/account.sh"
+    while IFS=$'\t' read -r name dir; do
+        msg="$(_account_login_notice "$name")"
+        [[ -z "$msg" ]] || _add_result "env" "$_WARN" "$msg"
+    done < <(_account_entries)
+}
+
 # _check_env path — offline rdf-env.sh assessment: machine checks once per run, WARN only, config/pricing left to /r-env
 _DOCTOR_ENV_MACHINE_DONE=0
 _check_env() {
@@ -1028,7 +1039,7 @@ _check_env() {
         _add_result "env" "$_WARN" "rdf-env.sh helper not found — run 'rdf deploy claude-code'"
         return 0
     fi
-    [[ "$_DOCTOR_ENV_MACHINE_DONE" -eq 1 ]] && extra=(--project-only)
+    if [[ "$_DOCTOR_ENV_MACHINE_DONE" -eq 1 ]]; then extra=(--project-only); else _check_logins; fi
     _DOCTOR_ENV_MACHINE_DONE=1
     out="$(bash "$helper" --json --offline "${extra[@]+"${extra[@]}"}" "$path" 2>/dev/null)" || rc=$?  # failure is reported below
     if [[ "$rc" -ne 0 ]] || ! jq -e '.summary' >/dev/null 2>&1 <<< "$out"; then  # unparsable output is the same failure

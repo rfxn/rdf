@@ -77,9 +77,9 @@ teardown() { rm -rf "$HOME" 2>/dev/null || true; }  # cleanup, ignore errors
     rm "${HOME}/.claude-spare/skills"
     run _rdf account list
     [ "$status" -eq 0 ]
-    [[ "$output" == *"* work           ~/.claude                primary      w@example.com (Work Org)"* ]]
-    [[ "$output" == *"  personal       ~/.claude-personal       5/5          p@example.com"* ]]
-    [[ "$output" == *"  spare          ~/.claude-spare          4/5          not logged in"* ]]
+    [[ "$output" == *"* work           ~/.claude                primary  -            w@example.com (Work Org)"* ]]
+    [[ "$output" == *"  personal       ~/.claude-personal       5/5      -            p@example.com"* ]]
+    [[ "$output" == *"  spare          ~/.claude-spare          4/5      -            not logged in"* ]]
     RDF_CLAUDE_ACCOUNT=personal run _rdf account list
     [[ "$output" == *"  work "* ]]
     [[ "$output" == *"* personal "* ]]
@@ -88,6 +88,72 @@ teardown() { rm -rf "$HOME" 2>/dev/null || true; }  # cleanup, ignore errors
     [[ "$output" == *"  work "* ]]
     CLAUDE_CONFIG_DIR=/elsewhere run _rdf account list
     [[ "$output" != *"* "* ]]
+}
+
+# _creds DIR SECONDS|out — a Claude login that expires SECONDS from now, or a logged-out one
+_creds() {
+    if [ "$2" = out ]; then
+        printf '{"claudeAiOauth":{"accessToken":"","refreshToken":"","expiresAt":0}}\n'
+    else
+        printf '{"claudeAiOauth":{"accessToken":"SECRET-A","refreshToken":"SECRET-R","expiresAt":1,"refreshTokenExpiresAt":%s}}\n' \
+            "$(( ($(date +%s) + $2) * 1000 + 500 ))"
+    fi > "$1/.credentials.json"
+}
+
+@test "login expiry: list shows time left, launch, use and doctor warn under 3 days or when out, and no token is printed" {
+    _rdf account add work --primary
+    for n in soon gone quiet; do _rdf account add "$n"; done
+    _creds "${HOME}/.claude" $((20 * 86400 + 60))
+    _creds "${HOME}/.claude-soon" $((30 * 3600 + 60))
+    _creds "${HOME}/.claude-gone" out
+    printf '{"claudeAiOauth":{"accessToken":"SECRET-A","refreshToken":"SECRET-R"}}\n' > "${HOME}/.claude-quiet/.credentials.json"
+    run _rdf account list
+    [ "$status" -eq 0 ]
+    [[ "$output" =~ work\ +~/.claude\ +primary\ +20d\ \([A-Z][a-z][a-z]\ [0-9]+\)\  ]]
+    [[ "$output" =~ soon\ +~/.claude-soon\ +[0-9/]+\ +30h\ \( ]]
+    [[ "$output" =~ gone\ +~/.claude-gone\ +[0-9/]+\ +logged\ out\  ]]
+    [[ "$output" =~ quiet\ +~/.claude-quiet\ +[0-9/]+\ +-\  ]]
+    [[ "$output" == *"warning: soon: Claude login expires in 30h ("*"); run /login"* ]]
+    [[ "$output" == *"warning: gone: Claude login has expired; run /login"* ]]
+    [[ "$output" != *"warning: work"* && "$output" != *"warning: quiet"* && "$output" != *SECRET* ]]
+    mkdir -p "${HOME}/bin"
+    printf '#!/bin/sh\necho UP\n' > "${HOME}/bin/claude"
+    cp "${HOME}/bin/claude" "${HOME}/bin/codex"
+    chmod +x "${HOME}/bin/claude" "${HOME}/bin/codex"
+    PATH="${HOME}/bin:${PATH}"
+    run _rdf c @soon
+    [[ "$output" == *"warning: soon: Claude login expires in 30h"*UP ]]
+    run _rdf c @work
+    [ "$output" = UP ]
+    run _rdf x @gone
+    [ "$output" = UP ]
+    run bash -c 'eval "$(bash "$0/bin/rdf" shell init)"; rdf use gone; echo "$RDF_ACCOUNT"' "$RDF_SRC"
+    [[ "$output" == *"warning: gone: Claude login has expired"*$'\n'gone ]]
+    run _rdf doctor --scope env "$HOME"
+    [[ "$output" == *"[WARN]"*"soon: Claude login expires in 30h"* ]]
+    [[ "$output" == *"[WARN]"*"gone: Claude login has expired"* ]]
+    _creds "${HOME}/.claude-soon" -5
+    run _rdf c @soon
+    [[ "$output" == *"warning: soon: Claude login has expired"* ]]
+}
+
+@test "status line: the account segment warns only when its login is out or has under 3 days left" {
+    _rdf account add work --primary
+    _bar() { printf '{"model":{"display_name":"M"},"cwd":"%s"}' "$HOME" | bash "${RDF_SRC}/canonical/scripts/context-bar.sh" | sed $'s/\033\\[[0-9;]*m//g'; }
+    run _bar
+    [[ "$output" == *"| 👤 work | "* ]]
+    _creds "${HOME}/.claude" $((4 * 86400))
+    run _bar
+    [[ "$output" == *"| 👤 work | "* ]]
+    _creds "${HOME}/.claude" $((60 * 3600))
+    run _bar
+    [[ "$output" == *"| 👤 work login 2d | "* ]]
+    _creds "${HOME}/.claude" $((5 * 3600 + 60))
+    run _bar
+    [[ "$output" == *"| 👤 work login 5h | "* ]]
+    _creds "${HOME}/.claude" out
+    run _bar
+    [[ "$output" == *"| 👤 work login expired | "* && "$output" != *SECRET* ]]
 }
 
 @test "list with no registry prints the setup hint" {
@@ -360,8 +426,8 @@ _mode() { stat -c %a "$1" 2>/dev/null || stat -f %Lp "$1"; }  # GNU stat, then B
     [ -z "$(_rdf account dir personal)" ]
     [ "$(_rdf account dir work)" = "$W" ]
     run _rdf account list
-    [[ "$output" == *"personal       ~/.claude                primary      p@example.com"* ]]
-    [[ "$output" == *"work           ~/.claude-work           6/6          w@example.com (Work Org)"* ]]
+    [[ "$output" == *"personal       ~/.claude                primary  -            p@example.com"* ]]
+    [[ "$output" == *"work           ~/.claude-work           6/6      -            w@example.com (Work Org)"* ]]
 }
 
 @test "primary --dry-run lists the moves and changes nothing; every refusal changes nothing" {

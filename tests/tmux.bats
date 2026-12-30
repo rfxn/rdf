@@ -81,7 +81,7 @@ teardown() {
     kill -0 "$pid"
     run _rdf attach --list
     [ "$status" -eq 0 ]
-    [[ "${lines[1]}" =~ ^my-app\ claude\ -\ +detached\ .*\ ~/my\.app\  ]]
+    [[ "${lines[1]}" =~ ^my-app\ claude\ -\ +-\ +detached\ .*\ ~/my\.app\  ]]
     _term b
     _type b "$RDF attach; echo rc=\$?"
     _see b "UP pid=${pid} "
@@ -152,6 +152,8 @@ teardown() {
     chmod +x "${HOME}/bin/codex"
     _rdf account add work --primary
     _rdf account add personal
+    printf '{"claudeAiOauth":{"refreshToken":"r","refreshTokenExpiresAt":%s000}}\n' "$(( $(date +%s) + 9 * 86400 + 600 ))" \
+        | tee "${HOME}/.claude/.credentials.json" > "${HOME}/.claude-personal/.credentials.json"
     _term a
     _type a "$RDF c @personal --tmux=one"
     _see a "UP pid"
@@ -166,10 +168,10 @@ teardown() {
     _see c "[three] claude 0:"
     _in split-window -t =one: "sleep 30"
     run _rdf attach --list
-    [[ "${lines[0]}" =~ ^NAME\ +TOOL\ +ACCOUNT\ +STATE\ +STARTED\ +DIRECTORY\ +TITLE$ ]]
-    [[ "$output" =~ one\ +claude\ +personal\ +attached ]]
-    [[ "$output" =~ two\ +codex\ +work\ +attached ]]
-    [[ "$output" =~ three\ +claude\ +-\ +attached ]]
+    [[ "${lines[0]}" =~ ^NAME\ +TOOL\ +ACCOUNT\ +LOGIN\ +STATE\ +STARTED\ +DIRECTORY\ +TITLE$ ]]
+    [[ "$output" =~ one\ +claude\ +personal\ +9d\ +attached ]]
+    [[ "$output" =~ two\ +codex\ +work\ +-\ +attached ]]
+    [[ "$output" =~ three\ +claude\ +-\ +-\ +attached ]]
     _in detach-client -s =one
     _see a "one (claude @personal) is still running; return to it with: rdf attach one"
 }
@@ -196,7 +198,7 @@ teardown() {
     _in send-keys -t =ivy: C-d
     sleep 0.3
     run _rdf attach --list
-    [[ "${lines[1]}" =~ ^ivy\ +claude\ -\ +exited\  ]]
+    [[ "${lines[1]}" =~ ^ivy\ +claude\ -\ +-\ +exited\  ]]
     _type b "clear; $RDF c --tmux=ivy again"
     _see b "ARGS=again|"
 }

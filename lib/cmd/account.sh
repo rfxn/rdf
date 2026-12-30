@@ -21,6 +21,7 @@ _ACCOUNT_SHARED=(projects history.jsonl paste-cache file-history tasks todos pla
 # Codex: an account's own home is ~/.codex-<name> when it exists, else ~/.codex; auth.json and Codex's state
 # databases stay per home, rollouts are shared so rdf tokens reads them in one place.
 _ACCOUNT_CODEX_DIR="${_ACCOUNT_HOME}/.codex"
+_ACCOUNT_LOGIN_SOON=259200
 _ACCOUNT_CODEX_SHARED=(config.toml AGENTS.md history.jsonl prompts rules skills sessions archived_sessions)
 
 _account_usage() {
@@ -35,7 +36,8 @@ history and config. Each extra account keeps its own Claude Code login in
 Subcommands:
   add <name> --primary   Name the account already logged in to ~/.claude
   add <name>             Create ~/.claude-<name> (and ~/.codex-<name>) linked to shared state
-  list                   Show accounts, logins and shared-link health (* = active)
+  list                   Show accounts, logins, when each Claude login expires and
+                         shared-link health (* = active)
   link [<name>]          Re-link shared state for one or all accounts, merging each account's
                          session registry into ~/.claude/sessions; re-links existing
                          Codex homes but creates none (mkdir ~/.codex-<name> to add one)
@@ -324,16 +326,61 @@ _account_link() {
     done < <(_account_entries)
 }
 
+# _account_login_until NAME — epoch second the account's Claude login runs out; 0 when logged out, empty when unknown
+# (macOS keeps logins in the keychain; API keys have no date). Reads only the date, never a token.
+_account_login_until() {
+    local dir
+    dir="$(_account_lookup "$1")" || return 0
+    [[ "$dir" != "$_ACCOUNT_PRIMARY_MARK" ]] || dir="$_ACCOUNT_PRIMARY_DIR"
+    [[ -f "${dir}/.credentials.json" ]] || return 0
+    jq -r '.claudeAiOauth | objects | if (.refreshToken // "") == "" then 0
+        else .refreshTokenExpiresAt | numbers | . / 1000 | floor end' "${dir}/.credentials.json" 2>/dev/null || true  # unreadable: unknown
+}
+
+# _account_login_left UNTIL — time left as 21d, 30h or 5m; "out" when it has passed, "-" when unknown
+_account_login_left() {
+    local left
+    [[ -n "$1" ]] || { echo "-"; return 0; }
+    left=$(( $1 - $(command date +%s) ))
+    if [[ "$left" -le 0 ]]; then echo out
+    elif [[ "$left" -lt 3600 ]]; then echo "$((left / 60))m"
+    elif [[ "$left" -lt 172800 ]]; then echo "$((left / 3600))h"
+    else echo "$((left / 86400))d"; fi
+}
+
+# _account_login_date UNTIL — local date, e.g. Jan 20
+_account_login_date() { jq -nr --argjson t "$1" '$t | strflocaltime("%b %e") | gsub(" +"; " ")'; }
+
+# _account_login_notice NAME — one line when the login is out or has less than 3 days left; nothing otherwise
+_account_login_notice() {
+    local ends left
+    ends="$(_account_login_until "$1")"
+    left="$(_account_login_left "$ends")"
+    [[ "$left" != - ]] || return 0
+    if [[ "$left" == out ]]; then
+        echo "$1: Claude login has expired; run /login in a session on it (rdf c @$1)"
+    elif [[ $((ends - $(command date +%s))) -lt "$_ACCOUNT_LOGIN_SOON" ]]; then
+        echo "$1: Claude login expires in ${left} ($(_account_login_date "$ends")); run /login in a session on it to renew"
+    fi
+}
+
+# _account_login_warn NAME — the notice on stderr
+_account_login_warn() {
+    local msg
+    msg="$(_account_login_notice "$1")"
+    [[ -z "$msg" ]] || rdf_warn "$msg"
+}
+
 _account_list() {
     rdf_require_bin jq
-    local entries name dir mark shared active_dir default
+    local entries name dir mark shared active_dir default ends left
     entries="$(_account_entries)"
     if [[ -z "$entries" ]]; then
         echo "No accounts registered. Start with: rdf account add <name> --primary"
         return 0
     fi
     active_dir="${CLAUDE_CONFIG_DIR:-$_ACCOUNT_PRIMARY_MARK}"
-    printf '  %-14s %-24s %-12s %-32s %s\n' "ACCOUNT" "DIR" "SHARED" "LOGIN" "CODEX"
+    printf '  %-14s %-24s %-8s %-12s %-32s %s\n' "ACCOUNT" "DIR" "SHARED" "EXPIRES" "LOGIN" "CODEX"
     while IFS=$'\t' read -r name dir; do
         mark=" "
         if [[ -n "${RDF_ACCOUNT:-${RDF_CLAUDE_ACCOUNT:-}}" ]]; then
@@ -346,11 +393,21 @@ _account_list() {
         else
             shared="$(_account_linked_count "$dir")"
         fi
-        printf '%s %-14s %-24s %-12s %-32s %s\n' "$mark" "$name" "$(_account_display "$dir")" "$shared" \
+        ends="$(_account_login_until "$name")"
+        left="$(_account_login_left "$ends")"
+        case "$left" in
+            -) ;;
+            out) left="logged out" ;;
+            *) left="${left} ($(_account_login_date "$ends"))" ;;
+        esac
+        printf '%s %-14s %-24s %-8s %-12s %-32s %s\n' "$mark" "$name" "$(_account_display "$dir")" "$shared" "$left" \
             "$(_account_login "$dir")" "$(_account_codex_state "$name")"
     done <<< "$entries"
     default="$(_account_default_name)"
     [[ -z "$default" ]] || printf 'default: %s (launches without @name or rdf use)\n' "$default"
+    while IFS=$'\t' read -r name dir; do
+        _account_login_warn "$name"
+    done <<< "$entries"
 }
 
 _account_remove() {
@@ -652,7 +709,7 @@ cmd_account() {
         remove) shift; _account_remove "$@" ;;
         default) shift; _account_default "$@" ;;
         primary) shift; _account_primary "$@" ;;
-        dir)    shift; _account_dir "$@" ;;
+        dir)    shift; _account_dir "$@"; [[ "${2:-}" == --codex ]] || _account_login_warn "$1" ;;
         help|--help|-h) _account_usage ;;
         "")     rdf_die "missing subcommand — run 'rdf account help'" ;;
         *)      rdf_die "unknown subcommand: $1 — run 'rdf account help'" ;;

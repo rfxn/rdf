@@ -4,10 +4,8 @@
 # GNU GPL v2
 # Sourced by bin/rdf — do not execute directly
 
-# shellcheck source=lib/cmd/account.sh
-source "${RDF_LIBDIR}/cmd/account.sh"
 # shellcheck source=lib/cmd/tmux.sh
-source "${RDF_LIBDIR}/cmd/tmux.sh"
+source "${RDF_LIBDIR}/cmd/tmux.sh"  # and account.sh
 
 _run_usage() {
     cat <<'USAGE'
@@ -189,6 +187,7 @@ _run_launch() {
         _run_sandbox_guard "$tool" "$@"
     fi
     _run_account
+    [[ "$tool" != claude || -z "$_RUN_ACCT" ]] || _account_login_warn "$_RUN_ACCT"
     if [[ "$tool" == claude && "$sandbox" -eq 1 ]]; then
         _run_env "$tool" IS_SANDBOX
     else

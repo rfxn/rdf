@@ -114,7 +114,7 @@ _fixture() {
     run _rdf peers
     [ "$status" -eq 0 ]
     [ "${#lines[@]}" -eq 3 ]
-    [[ "${lines[0]}" == "  NAME"*"ACCOUNT"*"STATE"*"MODE"*"AGE"*"PROJECT"*"BRANCH"*"TITLE" ]]
+    [[ "${lines[0]}" == "  NAME"*"ACCOUNT"*"LOGIN"*"STATE"*"MODE"*"AGE"*"PROJECT"*"BRANCH"*"TITLE" ]]
     [[ "${lines[1]}" == "  alpha-two "*"personal"*"busy"*"default"*"1m"*"other"*"main"*"Second session" ]]
     [[ "${lines[2]}" == "* alpha "*"work"*"busy"*"bypass"*"2h"*"repo"*"feat/x"*"Alpha work title" ]]
     [[ "$output" != *ghost* ]]
@@ -154,14 +154,14 @@ _fixture() {
     run _out peers --json
     [ "$status" -eq 0 ]
     [ "$(jq -c 'map(keys) | unique' <<< "$output")" \
-        = '[["account","branch","cwd","last_prompt","mode","name","pid","self","session_id","started_at","status","title"]]' ]
+        = '[["account","branch","cwd","last_prompt","login_expires_at","mode","name","pid","self","session_id","started_at","status","title"]]' ]
     [ "$(jq -c '[.[] | [.name, .pid, .self, .session_id, .status, .cwd, .started_at]]' <<< "$output")" \
         = "[[\"alpha-two\",${P2},false,\"${S2}\",\"busy\",\"${HOME}/other\",$(( NOW_MS - 60000 ))],[\"alpha\",${P1},true,\"${S1}\",\"busy\",\"${HOME}/repo\",$(( NOW_MS - 7200000 ))]]" ]
     run _out peers alpha --json
     [ "$status" -eq 0 ]
     [ "$(jq -r 'type' <<< "$output")" = "object" ]
     [ "$(jq -c 'keys' <<< "$output")" \
-        = '["account","branch","cwd","last_prompt","last_reply","mode","name","pid","rdf_progress","recent_files","self","session_id","started_at","status","title"]' ]
+        = '["account","branch","cwd","last_prompt","last_reply","login_expires_at","mode","name","pid","rdf_progress","recent_files","self","session_id","started_at","status","title"]' ]
     [ "$(jq -c '.recent_files' <<< "$output")" = '["/r/5","/r/6","/r/4.ipynb","/r/3","/r/2"]' ]
     [ "$(jq -c '.rdf_progress' <<< "$output")" = "[\"${HOME}/repo/.rdf/work-output/phase-1-${S1}.md\"]" ]
     [ "$(jq -r '.last_reply | length' <<< "$output")" = "300" ]
@@ -221,6 +221,20 @@ _fixture() {
     [ "$(jq -c '.[] | select(.name == "alpha-two") | [.account, .title, .mode, .branch]' <<< "$output")" = '["personal","","",""]' ]
     run _err peers --json
     [ -z "$output" ]
+}
+
+@test "LOGIN is the time left on the account's login: out when logged out, - when unknown" {
+    _fixture
+    printf '{"claudeAiOauth":{"refreshToken":"r","refreshTokenExpiresAt":%s}}\n' "$(( NOW_MS + 12 * 86400000 + 60000 ))" \
+        > "${HOME}/.claude-personal/.credentials.json"
+    run _rdf peers
+    [[ "${lines[1]}" =~ alpha-two\ +personal\ +12d\ +busy ]]
+    [[ "${lines[2]}" =~ alpha\ +work\ +-\ +busy ]]
+    printf '{"claudeAiOauth":{"refreshToken":""}}\n' > "${HOME}/.claude-personal/.credentials.json"
+    run _rdf peers
+    [[ "${lines[1]}" =~ alpha-two\ +personal\ +out\ +busy ]]
+    run _out peers --json
+    [ "$(jq -cS 'map({(.name): .login_expires_at}) | add' <<< "$output")" = '{"alpha":null,"alpha-two":0}' ]
 }
 
 @test "the account is the one the process runs on, not the one that created the transcript" {

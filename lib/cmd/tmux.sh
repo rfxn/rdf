@@ -4,6 +4,9 @@
 # GNU GPL v2
 # Sourced by bin/rdf and lib/cmd/run.sh — do not execute directly
 
+# shellcheck source=lib/cmd/account.sh
+source "${RDF_LIBDIR}/cmd/account.sh"
+
 _attach_usage() {
     cat <<'USAGE'
 Usage: rdf attach [NAME | -l|--list]
@@ -14,7 +17,8 @@ dropped connection. Any other terminal still attached to it is detached.
   NAME         the session to attach. Without it: the only session, or the only
                detached one; otherwise the list
   -l, --list   list sessions: name, tool (claude, codex), account (- = none picked),
-               state (attached, detached, exited), start time, directory, title
+               time left on the account's Claude login (out = expired), state
+               (attached, detached, exited), start time, directory, title
 
 A session whose tool has exited prints its last screen and is removed.
 Detach with your tmux prefix, then d (Ctrl+B d unless your tmux config changes it).
@@ -197,24 +201,26 @@ _tmux_attach() {
 }
 
 _tmux_rows() {
-    local rc clients name tool acct started dir title state
-    printf 'NAME|TOOL|ACCOUNT|STATE|STARTED|DIRECTORY|TITLE\n'
+    local rc clients name tool acct started dir title state login
+    printf 'NAME|TOOL|ACCOUNT|LOGIN|STATE|STARTED|DIRECTORY|TITLE\n'
     while IFS='|' read -r rc clients name tool acct started dir title; do
         state=detached
         [[ "$clients" -eq 0 ]] || state=attached
         [[ -z "$rc" ]] || state=exited
         case "$dir" in "$HOME"|"$HOME"/*) dir="~${dir#"$HOME"}" ;; esac
-        printf '%s|%s|%s|%s|%s|%s|%s\n' "$name" "${tool:--}" "${acct:--}" "$state" "$started" "$dir" "$title"
+        login=-
+        [[ "$tool" != claude || -z "$acct" ]] || login="$(_account_login_left "$(_account_login_until "$acct")")"
+        printf '%s|%s|%s|%s|%s|%s|%s|%s\n' "$name" "${tool:--}" "${acct:--}" "$login" "$state" "$started" "$dir" "$title"
     done < <(_tmux list-sessions -F '#{@rdf_exit}|#{session_attached}|#{session_name}|#{@rdf_tool}|#{RDF_ACCOUNT}|#{t/p:session_created}|#{session_path}|#{=60:pane_title}' 2>/dev/null)  # no server = empty list
 }
 
 # _tmux_list — the rows with each column but the title padded to its widest value
 _tmux_list() {
     _tmux_rows | command awk -F'|' '
-        { for (i = 1; i <= 6; i++) { c[NR, i] = $i; if (length($i) > w[i]) w[i] = length($i) }
-          t[NR] = $7; for (i = 8; i <= NF; i++) t[NR] = t[NR] "|" $i }
+        { for (i = 1; i <= 7; i++) { c[NR, i] = $i; if (length($i) > w[i]) w[i] = length($i) }
+          t[NR] = $8; for (i = 9; i <= NF; i++) t[NR] = t[NR] "|" $i }
         END { for (r = 1; r <= NR; r++) {
-                line = ""; for (i = 1; i <= 6; i++) line = line sprintf("%-" w[i] "s ", c[r, i])
+                line = ""; for (i = 1; i <= 7; i++) line = line sprintf("%-" w[i] "s ", c[r, i])
                 print line t[r] } }'
 }
 

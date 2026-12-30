@@ -65,7 +65,7 @@ rdf c -t -y              # session named after the directory: api, then api-2, .
 rdf c --tmux=billing     # your own name; if billing is running, attaches to it
 rdf attach               # after a drop: back to the only detached session
 rdf attach billing       # back to that one, taking it over from a stale terminal
-rdf attach --list        # name, tool, account, state, start time, directory, title
+rdf attach --list        # name, tool, account, login time left, state, start time, ...
 ```
 
 It needs tmux 3.2 or later. To leave a session running, press your tmux prefix and
@@ -134,7 +134,7 @@ rdf account add work --primary   # name the login ~/.claude already holds
 rdf account add personal         # create ~/.claude-personal (and ~/.codex-personal if ~/.codex exists)
 rdf run claude @personal         # first launch asks you to log in
 rdf run codex @personal          # with ~/.codex-personal, Codex asks for its login too
-rdf account list                 # logins and link health; * = active
+rdf account list                 # logins, when they expire, and link health; * = active
 ```
 
 ### Choose an account
@@ -171,6 +171,22 @@ account's rollouts.
   `rdf run help` lists them all.
 - **Codex:** sets `CODEX_HOME` to `~/.codex-<name>` when it exists, otherwise unsets
   it to use `~/.codex`, and drops `CODEX_API_KEY` and `CODEX_ACCESS_TOKEN`.
+
+### When a login expires
+
+A Claude Code login lasts about a month, then sessions on that account stop until
+you run `/login`. RDF reads the date Claude Code stores with
+the login, never the tokens, and shows it here:
+
+| Where | What you see |
+|-------|--------------|
+| `rdf account list` | `EXPIRES`: `21d (Jan 20)`, or `logged out` |
+| `rdf attach --list`, `rdf peers` | `LOGIN`: `21d`, `30h`, or `out` |
+| `rdf c`, `rdf use <name>`, `rdf account list`, `rdf doctor` | A warning in the last 3 days, and once it has expired |
+| [Status line](context-bar.md) | `👤 work login 30h` in the last 3 days, then `login expired` |
+
+`-` means RDF cannot tell: macOS keeps logins in the keychain, and Codex and API keys
+have no stored date.
 
 ### Things to know
 
@@ -240,13 +256,14 @@ files and Claude Code's socket directory. Example output from a fixture with two
 accounts:
 
 ```text
-  NAME          ACCOUNT  STATE MODE        AGE PROJECT BRANCH            TITLE
-  docs-pass     personal busy  acceptEdits 14m site    main              Rewrite the install guide
-* release-check work     idle  default     41m api     release/2.4       Check release notes against the diff
-  api-retries   work     busy  bypass      2h  api     fix/retry-backoff Fix flaky retry backoff test
+  NAME          ACCOUNT  LOGIN STATE MODE        AGE PROJECT BRANCH            TITLE
+  docs-pass     personal 41h   busy  acceptEdits 14m site    main              Rewrite the install guide
+* release-check work     21d   idle  default     41m api     release/2.4       Check release notes against the diff
+  api-retries   work     21d   busy  bypass      2h  api     fix/retry-backoff Fix flaky retry backoff test
 ```
 
-`*` marks the session you ran it from. `rdf peers <name>` prints one session's
+`*` marks the session you ran it from. `LOGIN` is the time left on that account's
+[login](#when-a-login-expires). `rdf peers <name>` prints one session's
 card, `--here` keeps sessions in this repository, and `--json` prints JSON. See
 [Parallel sessions](concurrent-sessions.md#see-what-other-sessions-are-doing) for
 the card, and the [CLI reference](cli.md#sessions) for flags.

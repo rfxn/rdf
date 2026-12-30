@@ -40,13 +40,15 @@ _PEERS_JQ='def str: if type == "string" then . else "" end;
     branch: ([$recs[] | .gitBranch | strings | select(. != "")] | last // ""),
     title: (lastof("ai-title").aiTitle | str),
     last_prompt: (lastof("last-prompt").lastPrompt | str),
+    login_expires_at: null,
     self: ($self != "" and ($reg.sessionId | str) == $self),
     last_reply: ([$blocks[] | select(.type == "text") | .text | str | select(. != "")] | last // "" | .[0:300]),
     recent_files: ([$blocks[]
         | select(.type == "tool_use" and (.name == "Edit" or .name == "Write" or .name == "MultiEdit" or .name == "NotebookEdit"))
         | (.input.file_path? // .input.notebook_path?) | strings]
         | reverse | reduce .[] as $f ([]; if any(.[]; . == $f) then . else . + [$f] end) | .[0:5])
-  }'
+  }
+| .account as $a | .login_expires_at = ([$accts[] | select(.name == $a) | .l] | first)'
 
 # Display helpers; wide is the East Asian Wide/Fullwidth and emoji blocks, two terminal columns each.
 # shellcheck disable=SC2016
@@ -54,6 +56,10 @@ _PEERS_FMT_JQ='def age: if type == "number" then ((now - . / 1000) | floor | if 
         | if . < 60 then "\(.)s" elif . < 3600 then "\(. / 60 | floor)m"
           elif . < 86400 then "\(. / 3600 | floor)h" else "\(. / 86400 | floor)d" end)
     else "" end;
+def left: if type == "number" then (. / 1000 - now | floor
+        | if . <= 0 then "out" elif . < 3600 then "\(. / 60 | floor)m"
+          elif . < 172800 then "\(. / 3600 | floor)h" else "\(. / 86400 | floor)d" end)
+    else "-" end;
 def flat: tostring | gsub("[\\s\u0000-\u001f\u007f-\u009f]+"; " ") | sub("^ "; "") | sub(" $"; "");
 def safe: tostring | gsub("[\u0000-\u001f\u007f-\u009f]"; "?");
 def project: (split("/") | map(select(. != "")) | last) // "";
@@ -67,7 +73,7 @@ def cut($n): reduce explode[] as $c ({w: 0, s: [], full: false};
     | .s | implode;
 def pad($n): . + (($n - cols) as $k | if $k > 0 then " " * $k else "" end);'
 
-_PEERS_LIST_KEYS='{name, account, pid, session_id, status, mode, started_at, cwd, branch, title, last_prompt, self}'
+_PEERS_LIST_KEYS='{name, account, pid, session_id, status, mode, started_at, cwd, branch, title, last_prompt, login_expires_at, self}'
 
 _peers_usage() {
     cat <<'USAGE'
@@ -82,7 +88,8 @@ and transcripts and writes nothing.
   --here   Only sessions in this repo (git toplevel, else the current dir)
   --json   JSON array (one object with <name>)
 
-Columns: NAME (* = this session) ACCOUNT STATE MODE AGE PROJECT BRANCH TITLE.
+Columns: NAME (* = this session) ACCOUNT LOGIN (time left on the account's
+login, out = expired) STATE MODE AGE PROJECT BRANCH TITLE.
 From a Claude Code session, message one with SendMessage to its name.
 
 Exit codes: 0 ok, 1 no live session matches <name>, 2 usage error
@@ -130,7 +137,7 @@ _peers_add_cfg() {
     fi
 }
 
-# _peers_accounts_json: [{name, a, o}] from each registered account's .claude.json oauthAccount
+# _peers_accounts_json: [{name, a, o, l}] per registered account: ids from .claude.json oauthAccount, login expiry in ms
 _peers_accounts_json() {
     local name dir conf one lines=""
     while IFS=$'\t' read -r name dir; do
@@ -138,8 +145,9 @@ _peers_accounts_json() {
         conf="${dir}/.claude.json"
         [[ "$dir" != "$_ACCOUNT_PRIMARY_MARK" ]] || conf="${_ACCOUNT_HOME}/.claude.json"
         [[ -f "$conf" ]] || continue
-        one="$(jq -c --arg n "$name" \
-            '{name: $n, a: (.oauthAccount.accountUuid // ""), o: (.oauthAccount.organizationUuid // "")}' \
+        one="$(jq -c --arg n "$name" --arg l "$(_account_login_until "$name")" \
+            '{name: $n, a: (.oauthAccount.accountUuid // ""), o: (.oauthAccount.organizationUuid // ""),
+              l: (if $l == "" then null else ($l | tonumber) * 1000 end)}' \
             "$conf" 2>/dev/null)" || continue  # unreadable .claude.json: this account is never matched
         lines="${lines}${one}"$'\n'
     done <<< "$_PEERS_ENTRIES"
@@ -321,16 +329,16 @@ _peers_footer() {
 # _peers_table ROWS: one line per session, title cut to keep lines within 120 terminal columns
 _peers_table() {
     printf '%s\n' "$1" | jq -r "${_PEERS_FMT_JQ}"'
-        [[" ", "NAME", "ACCOUNT", "STATE", "MODE", "AGE", "PROJECT", "BRANCH", "TITLE"]]
+        [[" ", "NAME", "ACCOUNT", "LOGIN", "STATE", "MODE", "AGE", "PROJECT", "BRANCH", "TITLE"]]
           + [.[] | [(if .self then "*" else " " end)]
-              + ([.name, .account, .status, .mode, (.started_at | age), (.cwd | project), .branch, .title] | map(flat))]
+              + ([.name, .account, (.login_expires_at | left), .status, .mode, (.started_at | age), (.cwd | project), .branch, .title] | map(flat))]
         | . as $rows
-        | [20, 14, 5, 11, 4, 18, 20] as $cap
-        | [range(1; 8) as $i | [$rows[][$i] | cols] | max | if . > $cap[$i - 1] then $cap[$i - 1] else . end] as $w
+        | [20, 14, 5, 5, 11, 4, 18, 20] as $cap
+        | [range(1; 9) as $i | [$rows[][$i] | cols] | max | if . > $cap[$i - 1] then $cap[$i - 1] else . end] as $w
         | ([120 - 2 - ($w | map(. + 1) | add), 10] | max) as $tw
         | $rows[]
-        | .[0] + " " + ([range(1; 8) as $i | .[$i] | cut($w[$i - 1]) | pad($w[$i - 1])] | join(" ")) + " "
-          + (.[8] | if cols > $tw then cut($tw - 3) + "..." else . end)
+        | .[0] + " " + ([range(1; 9) as $i | .[$i] | cut($w[$i - 1]) | pad($w[$i - 1])] | join(" ")) + " "
+          + (.[9] | if cols > $tw then cut($tw - 3) + "..." else . end)
         | sub(" +$"; "")'
 }
 

@@ -276,12 +276,25 @@ fi
 # Account from the rdf registry by config dir: RDF_CLAUDE_ACCOUNT can be a stale shell default
 acct_dir="${CLAUDE_CONFIG_DIR%/}"
 acct_name=$(awk -F'\t' -v d="${acct_dir:-@primary}" '$2 == d { print $1; exit }' "$HOME/.rdf/accounts" 2>/dev/null)  # no registry = no account segment
+login_note=""
+if [[ -n "$acct_name" ]]; then
+    login_left=$(jq -r '.claudeAiOauth | objects | if (.refreshToken // "") == "" then 0
+        else .refreshTokenExpiresAt | numbers | . / 1000 - now | floor end' \
+        "${acct_dir:-$HOME/.claude}/.credentials.json" 2>/dev/null)  # macOS keychain or API key: no date
+    if [[ -n "$login_left" && "$login_left" -le 0 ]]; then
+        login_note="login expired"
+    elif [[ -n "$login_left" && "$login_left" -lt 172800 ]]; then
+        login_note="login $((login_left / 3600))h"
+    elif [[ -n "$login_left" && "$login_left" -lt 259200 ]]; then
+        login_note="login 2d"
+    fi
+fi
 
 model_label="${model}${effort:+ · ${effort}}"
 
 # Build output: Model · Effort | Account | Dir | Branch (uncommitted) | Health | Context
 output="${C_ACCENT}${model}${C_GRAY}${effort:+ · ${effort}}"
-[[ -n "$acct_name" ]] && output+=" | 👤 ${acct_name}"
+[[ -n "$acct_name" ]] && output+=" | 👤 ${acct_name}${login_note:+ ${C_ALERT}${login_note}${C_GRAY}}"
 output+=" | 📁 ${dir}"
 [[ -n "$branch" ]] && output+=" | 🔀 ${branch} ${git_status}"
 [[ -n "$health_indicator" ]] && output+="${health_indicator}"
@@ -292,7 +305,7 @@ printf '%b\n' "$output"
 # Get user's last message (text only, not tool results, skip unhelpful messages)
 if [[ -n "$transcript_path" && -f "$transcript_path" ]]; then
     # Calculate visible length (without ANSI codes) - 10 chars for bar + content
-    plain_output="${model_label}${acct_name:+ | 👤 ${acct_name}} | 📁 ${dir}"
+    plain_output="${model_label}${acct_name:+ | 👤 ${acct_name}${login_note:+ ${login_note}}} | 📁 ${dir}"
     [[ -n "$branch" ]] && plain_output+=" | 🔀 ${branch} ${git_status}"
     cost_plain=""
     [[ -n "$cost_usd" ]] && cost_plain=" $(printf '$%.2f' "$cost_usd") \$0.00/t"

@@ -11,6 +11,9 @@
 [New] rdf attach [NAME] [--list]: return to one of those sessions, or see its last screen if the tool has exited;
       tab completion of session names; the list, the messages and the tmux status line name each session's tool
       (claude, codex) and account
+[New] Claude login expiry, read from the date Claude Code stores (never the tokens): rdf account list EXPIRES, a LOGIN
+      column in rdf attach --list and rdf peers (login_expires_at in --json), and a warning in the last 3 days or once
+      logged out from rdf c, rdf use, rdf account list, rdf doctor and the status line's account segment
 
 -- Bug Fixes --
 
