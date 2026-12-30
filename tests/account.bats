@@ -124,9 +124,9 @@ _creds() {
     run _rdf c @soon
     [[ "$output" == *"warning: soon: Claude login expires in 30h"*UP ]]
     run _rdf c @work
-    [ "$output" = UP ]
+    [ "$output" = UP ] || { echo "got: $output"; false; }
     run _rdf x @gone
-    [ "$output" = UP ]
+    [ "$output" = UP ] || { echo "got: $output"; false; }
     run bash -c 'eval "$(bash "$0/bin/rdf" shell init)"; rdf use gone; echo "$RDF_ACCOUNT"' "$RDF_SRC"
     [[ "$output" == *"warning: gone: Claude login has expired"*$'\n'gone ]]
     run _rdf doctor --scope env "$HOME"
@@ -135,6 +135,16 @@ _creds() {
     _creds "${HOME}/.claude-soon" -5
     run _rdf c @soon
     [[ "$output" == *"warning: soon: Claude login has expired"* ]]
+}
+
+@test "account lookups print nothing extra where SIGPIPE is ignored, as under CI runners and some services" {
+    local i
+    mkdir -p "${HOME}/.rdf"
+    { printf 'work\t@primary\n'; for ((i = 0; i < 400; i++)); do printf 'acct%s\t/x/.claude-%s\n' "$i" "$i"; done; } > "${HOME}/.rdf/accounts"
+    run bash -c 'trap "" PIPE; bash "$0/bin/rdf" account dir acct0 2>&1 | sort | uniq -c' "$RDF_SRC"
+    [[ "$output" != *"Broken pipe"* ]] || { echo "${output:0:300}"; false; }
+    run bash -c 'trap "" PIPE; source "$0/lib/rdf_common.sh"; source "$0/lib/cmd/account.sh"; _account_lookup work; _account_name_for_dir /x/.claude-0' "$RDF_SRC"
+    [ "$output" = $'@primary\nacct0' ] || { echo "got: ${output:0:300}"; false; }
 }
 
 @test "status line: the account segment warns only when its login is out or has under 3 days left" {

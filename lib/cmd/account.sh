@@ -73,27 +73,24 @@ _account_entries() {
 }
 
 # _account_lookup NAME — print NAME's dir (or the primary marker); 1 if unregistered
+# Reads every row: on bash 5.3 an early return makes _account_entries print "Broken pipe" where SIGPIPE is ignored.
 _account_lookup() {
-    local name dir
+    local name dir hit=""
     while IFS=$'\t' read -r name dir; do
-        if [[ "$name" == "$1" ]]; then
-            printf '%s\n' "$dir"
-            return 0
-        fi
+        [[ -n "$hit" || "$name" != "$1" ]] || hit="$dir"
     done < <(_account_entries)
-    return 1
+    [[ -n "$hit" ]] || return 1
+    printf '%s\n' "$hit"
 }
 
 # _account_name_for_dir DIR — print the account registered at DIR (or the marker); 1 if none
 _account_name_for_dir() {
-    local name dir
+    local name dir hit=""
     while IFS=$'\t' read -r name dir; do
-        if [[ "$dir" == "${1%/}" ]]; then
-            printf '%s\n' "$name"
-            return 0
-        fi
+        [[ -n "$hit" || "$dir" != "${1%/}" ]] || hit="$name"
     done < <(_account_entries)
-    return 1
+    [[ -n "$hit" ]] || return 1
+    printf '%s\n' "$hit"
 }
 
 # _account_unknown NAME — exit 2 (invalid usage); the launchers treat only rc 2 as "not an account"

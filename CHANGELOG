@@ -25,6 +25,7 @@
 [Fix] docs: options, exit codes, uninstall steps, state files and repository trees that had drifted from the code
 [Fix] rdf profile status: counts agents and commands instead of printing 6 and 23
 [Fix] rdf use help shows the shell integration help
+[Fix] rdf account, rdf c and rdf x: no stray "printf: write error: Broken pipe" line on bash 5.3 where SIGPIPE is ignored
 [Fix] rdf peers: ACCOUNT is the account the process runs on (its CLAUDE_CONFIG_DIR, from /proc) and no longer the one
       that created the transcript, which was wrong after resuming on another account; macOS still uses the transcript
 
