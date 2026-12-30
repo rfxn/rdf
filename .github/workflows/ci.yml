@@ -139,11 +139,11 @@ jobs:
 
       - name: Install test dependencies (Linux)
         if: runner.os == 'Linux'
-        run: sudo apt-get install -y bats shellcheck jq
+        run: sudo apt-get install -y bats shellcheck jq tmux
 
       - name: Install test dependencies (macOS)
         if: runner.os == 'macOS'
-        run: brew install bats-core shellcheck jq
+        run: brew install bats-core shellcheck jq tmux
 
       - name: Generate adapter output
         # derfxn.bats asserts on adapters/claude-code/output (gitignored, so

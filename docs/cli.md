@@ -71,6 +71,8 @@ state-helpers  content-drift  doc-stats  readme  doc-truth  harness  env
 |---------|--------------|
 | `rdf run claude\|codex [@account] [mode]` | Launch a tool for an account |
 | `rdf c`, `rdf x` | Short for `rdf run claude` and `rdf run codex` |
+| `rdf c --tmux[=NAME]`, `rdf c -t` | Launch in a tmux session that survives a dropped connection |
+| `rdf attach [NAME] [--list]` | Return to one of those sessions |
 | `rdf review [@account] PROMPT` | Run a read-only `codex exec` review |
 | `rdf use <name>\|-` | Set the account for this shell (needs `rdf shell init`) |
 | `rdf account add\|list\|link\|remove\|default\|primary\|dir` | Manage accounts that share projects, memory and config |
@@ -124,7 +126,10 @@ See [Token usage](token-usage.md) for recipes.
 |------|---------|
 | 0 | Success |
 | 1 | Failure: unknown command, missing dependency or file, a skipped deploy item, a FAIL from `rdf doctor`, or an `rdf peers <name>` that matches no single live session |
-| 2 | Invalid usage from `rdf run`, `rdf c`, `rdf x`, `rdf tokens` or `rdf peers`, or an unknown account name |
+| 2 | Invalid usage from `rdf run`, `rdf c`, `rdf x`, `rdf attach`, `rdf tokens` or `rdf peers`, or an unknown account name |
+
+`rdf c`, `rdf x` and `rdf attach` return the tool's own status when it exits
+(0 if you had split its tmux session and another pane is still open).
 
 `rdf migrate` has its own set: 0 migrated, 1 failed, 2 nothing to migrate, 3 conflict
 (both `.claude/governance/` and `.rdf/governance/` exist).

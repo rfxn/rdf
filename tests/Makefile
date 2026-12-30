@@ -32,7 +32,7 @@ test: _bats_check
 	        $(TESTS_DIR)doc-truth.bats $(TESTS_DIR)tokens.bats \
 	        $(TESTS_DIR)worktree-hook.bats $(TESTS_DIR)account.bats \
 	        $(TESTS_DIR)shell.bats $(TESTS_DIR)run.bats $(TESTS_DIR)env.bats \
-	        $(TESTS_DIR)peers.bats
+	        $(TESTS_DIR)peers.bats $(TESTS_DIR)tmux.bats
 
 lint: _bats_check
 	shellcheck $(TESTS_DIR)adapter.bats $(TESTS_DIR)plugin-adapter.bats \
@@ -50,7 +50,7 @@ lint: _bats_check
 	           $(TESTS_DIR)doc-truth.bats $(TESTS_DIR)tokens.bats \
 	           $(TESTS_DIR)worktree-hook.bats $(TESTS_DIR)account.bats \
 	           $(TESTS_DIR)shell.bats $(TESTS_DIR)run.bats $(TESTS_DIR)env.bats \
-	           $(TESTS_DIR)peers.bats
+	           $(TESTS_DIR)peers.bats $(TESTS_DIR)tmux.bats
 
 help:
 	@echo "Usage: make -C tests [target]"
@@ -63,6 +63,7 @@ help:
 	@echo "Requirements:"
 	@echo "  bats   apt install bats / brew install bats-core"
 	@echo "  jq     apt install jq"
+	@echo "  tmux   3.2+, for tmux.bats (skipped without it)"
 
 _bats_check:
 	@if [ -z "$(BATS)" ]; then \

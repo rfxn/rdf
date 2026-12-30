@@ -1,5 +1,16 @@
 # RDF 3.9.5 Release Notes
 
+## Unreleased
+
+-- New Features --
+
+[New] rdf c -t, rdf x -t and rdf run --tmux[=NAME]: run Claude Code or Codex in a named tmux session that survives a
+      dropped connection; own tmux server (tmux -L rdf) with extended keys, passthrough, focus events, clipboard and
+      mouse set for Claude Code on top of ~/.tmux.conf; every pane gets the launching shell's environment and the
+      picked account; the tool's last screen and exit status come back to the terminal
+[New] rdf attach [NAME] [--list]: return to one of those sessions, or see its last screen if the tool has exited;
+      tab completion of session names
+
 ## 3.9.5
 
 -- New Features --

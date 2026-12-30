@@ -6,10 +6,13 @@
 
 # shellcheck source=lib/cmd/account.sh
 source "${RDF_LIBDIR}/cmd/account.sh"
+# shellcheck source=lib/cmd/tmux.sh
+source "${RDF_LIBDIR}/cmd/tmux.sh"
 
 _run_usage() {
     cat <<'USAGE'
-Usage: rdf run <claude|codex> [@account] [-y|--yolo | --root | --sandbox] [tool args...]
+Usage: rdf run <claude|codex> [@account] [-y|--yolo | --root | --sandbox] [-t|--tmux[=NAME]]
+               [tool args...]
        rdf c ...   rdf x ...   (short for rdf run claude, rdf run codex)
        rdf review [@account] [--effort LEVEL] [-m MODEL] [-o FILE] [-C DIR] [--write]
                   [PROMPT... | -f FILE | -]
@@ -33,6 +36,12 @@ are rdf's; the rest go to the tool.
                asks. Linux needs bubblewrap and socat. codex: --sandbox
                workspace-write --ask-for-approval on-request. Not with --yolo or
                --root, nor with tool flags that would undo it
+  -t, --tmux[=NAME]
+               run in a tmux session that survives a dropped connection; return
+               to it with rdf attach. Named after the directory (app, app-2, ...)
+               unless NAME is given; if NAME is already running, attach to it.
+               Needs tmux 3.2+; inside tmux already, launches in the current pane.
+               Claude Code's own --tmux (with --worktree) goes after --
   --fs         claude: --fork-session (anywhere in the arguments)
   --chrome     claude: passed through; rdf options may follow it
 
@@ -59,6 +68,7 @@ rdf review runs 'codex exec' for an account with a read-only sandbox:
 Examples:
   rdf run claude @personal --yolo --resume
   rdf c -y --resume
+  rdf c -t -y                 # after a dropped connection: rdf attach
   rdf x @work
   rdf review --effort high -o /tmp/review.md "Review the diff in HEAD~1..HEAD"
   rdf review -f prompt.md -C ~/src/app > /dev/null &
@@ -140,7 +150,7 @@ _run_env() {
 
 # _run_launch TOOL ARGS... — rdf run
 _run_launch() {
-    local tool="${1:-}" yolo=0 root=0 sandbox=0 a
+    local tool="${1:-}" yolo=0 root=0 sandbox=0 tmux=0 name="" a
     local -a pre args
     case "$tool" in
         claude|codex) shift ;;
@@ -162,6 +172,8 @@ _run_launch() {
                 [[ "$tool" == claude ]] || { echo "rdf: error: --root is claude only; codex has no root check (--yolo, or --sandbox)" >&2; exit 2; }
                 root=1; shift ;;
             --sandbox) sandbox=1; shift ;;
+            -t|--tmux) tmux=1; shift ;;
+            --tmux=*) tmux=1; name="${1#*=}"; _tmux_check_name "$name"; shift ;;
             --chrome)
                 [[ "$tool" == claude ]] || break
                 pre+=(--chrome); shift ;;
@@ -206,6 +218,10 @@ _run_launch() {
         fi
     done
     rdf_require_bin "$tool"
+    if [[ "$tmux" -eq 1 ]]; then
+        _tmux_launch "$name" "$tool" ${args[@]+"${args[@]}"}
+        return
+    fi
     exec "${_RUN_ENV[@]}" "$tool" ${args[@]+"${args[@]}"}
 }
 

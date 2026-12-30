@@ -160,6 +160,8 @@ rdf use work; CLAUDE_CONFIG_DIR=/elsewhere rdf c "@src/a.ts hi"'
 @test "bash completion: subcommands, tools, per-tool options, @accounts split or not at @, account names and file names with spaces" {
     run _comp 1 rdf r
     [ "$output" = $'run\nreview\nrefresh' ]
+    run _comp 1 rdf a
+    [ "$output" = $'attach\naccount' ]
     run _comp 1 rdf u
     [ "$output" = "use" ]
     run _comp 2 rdf run c
@@ -175,11 +177,17 @@ _rdf_complete rdf p @; printf "%s|" "${COMPREPLY[@]}"; echo'
     run _comp 2 rdf c @w
     [ "$output" = "@work" ]
     run _comp 3 rdf run codex --
-    [ "$output" = $'--yolo\n--sandbox' ]
+    [ "$output" = $'--yolo\n--sandbox\n--tmux' ]
     run _comp 2 rdf x --
-    [ "$output" = $'--yolo\n--sandbox' ]
+    [ "$output" = $'--yolo\n--sandbox\n--tmux' ]
     run _comp 2 rdf c --
-    [ "$output" = $'--yolo\n--root\n--sandbox\n--chrome\n--fs' ]
+    [ "$output" = $'--yolo\n--root\n--sandbox\n--tmux\n--chrome\n--fs' ]
+    printf '#!/bin/sh\n[ "$1 $2 $3" = "-L rdf list-sessions" ] && printf "app\\napi\\nweb\\n"\n' > "${HOME}/bin/tmux"
+    chmod +x "${HOME}/bin/tmux"
+    run _comp 2 rdf attach a
+    [ "$output" = $'app\napi' ]
+    run _comp 2 rdf attach --
+    [ "$output" = "--list" ]
     run _comp 2 rdf use ""
     [ "$output" = $'work\npersonal\n-' ]
     run _comp 3 rdf use work ""

@@ -16,8 +16,8 @@ of ~/.bashrc or ~/.zshrc (a later alias or function named rdf wins):
   rdf use <name>   use account <name> for rdf run, rdf c, rdf x and rdf review
                    in this shell; 'rdf use -' clears it, 'rdf use' alone lists
                    accounts
-  completion       rdf subcommands and options, @accounts and account names (zsh:
-                   needs compinit)
+  completion       rdf subcommands and options, @accounts, account names and rdf
+                   attach sessions (zsh: needs compinit)
 
 Every other rdf command passes through to the rdf binary unchanged.
 Accounts: rdf account help. Launch options: rdf run help.
@@ -93,15 +93,15 @@ function _rdf_complete {
     _rdf_words "$@"
     COMPREPLY=()
     if [ "$COMP_CWORD" -le 1 ]; then
-        words="run review use account peers shell tokens state doctor generate deploy sync init refresh migrate profile github help version"
+        words="run attach review use account peers shell tokens state doctor generate deploy sync init refresh migrate profile github help version"
     else
         case "$_rdf_w1" in
             run|c|x)
                 if [ "$_rdf_w1" = run ] && [ "$COMP_CWORD" -eq 2 ]; then words="claude codex help"
                 else
                     _rdf_at && return 0
-                    words="--yolo --sandbox"
-                    case "$_rdf_w1 $_rdf_w2" in "c "*|"run claude") words="--yolo --root --sandbox --chrome --fs" ;; esac
+                    words="--yolo --sandbox --tmux"
+                    case "$_rdf_w1 $_rdf_w2" in "c "*|"run claude") words="--yolo --root --sandbox --tmux --chrome --fs" ;; esac
                 fi ;;
             review)
                 _rdf_at && return 0
@@ -112,6 +112,8 @@ function _rdf_complete {
                     -m|--model) return 0 ;;
                     *) words="--effort -m -o -C -f --write - --" ;;
                 esac ;;
+            attach)
+                [ "$COMP_CWORD" -eq 2 ] && words="$(command tmux -L rdf list-sessions -F '#{session_name}' 2>/dev/null) --list" ;;  # no server = no names
             use)
                 [ "$COMP_CWORD" -eq 2 ] && words="$(_rdf_accounts) -" ;;
             account)

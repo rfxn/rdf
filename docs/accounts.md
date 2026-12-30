@@ -2,7 +2,7 @@
 title: Launchers and Accounts
 parent: Guides
 nav_order: 5
-description: "Launch Claude Code and Codex with rdf run, choose permission and sandbox modes, run work and personal accounts against the same projects and memory, and let sessions on every account find each other."
+description: "Launch Claude Code and Codex with rdf run, choose permission and sandbox modes, keep sessions through dropped connections, run work and personal accounts against the same projects and memory, and let sessions on every account find each other."
 ---
 
 # Launchers and accounts
@@ -26,6 +26,7 @@ account.
 | Keep prompts but run in the tool's sandbox | `rdf c --sandbox` |
 | Resume on another account | `rdf c @personal -y --resume` |
 | Fork a session | `rdf c --fs --resume` |
+| Survive a dropped SSH connection | `rdf c --tmux`, then `rdf attach` to return |
 | Run a read-only Codex review | `rdf review --effort high "Review HEAD~1..HEAD for regressions"` |
 | See every live Claude Code session | `rdf peers` |
 | Message a session on another account | Ask Claude to `SendMessage` to its name |
@@ -53,6 +54,41 @@ anything else asks. Linux needs `bubblewrap` and `socat`.
 `--sandbox` does not combine with `--yolo` or `--root`, and it refuses tool flags
 that would undo it (`--settings`, `--permission-mode`, `-s`, `-a` and the bypass
 flags).
+
+## Sessions that survive a dropped connection
+
+With `-t` or `--tmux`, Claude Code or Codex runs inside a tmux session. When the
+network or the terminal goes away, it keeps working.
+
+```bash
+rdf c -t -y              # session named after the directory: api, then api-2, ...
+rdf c --tmux=billing     # your own name; if billing is running, attaches to it
+rdf attach               # after a drop: back to the only detached session
+rdf attach billing       # back to that one, taking it over from a stale terminal
+rdf attach --list        # name, state, start time, directory, title
+```
+
+It needs tmux 3.2 or later. To leave a session running, press your tmux prefix and
+then `d` (`Ctrl+B d` by default). When the tool exits, its last screen and exit
+status come back to your terminal. If it exited while you were away, `rdf attach`
+shows that screen.
+
+RDF runs these sessions on their own tmux server, `tmux -L rdf`:
+
+- **Set for Claude Code:** Shift+Enter, desktop notifications, clipboard and focus
+  events pass through tmux, and 24-bit color when `COLORTERM` says your terminal has
+  it. If your `TERM` does not start with `xterm`, Shift+Enter needs
+  `set -as terminal-features ',<your TERM>:extkeys'` in `~/.tmux.conf`.
+- **Your `~/.tmux.conf` still applies:** keys, status line and mouse are yours. RDF
+  overrides only what Claude Code needs and options that would end a session when
+  you disconnect.
+- **Each launch keeps its own environment:** the account, `PATH` and variables of the
+  shell you ran it from, in every pane of the session.
+
+Already inside tmux, `--tmux` launches in the current pane, because that session
+already survives. A session does not survive a reboot; use `rdf c -t --resume` after
+one. An `ssh-agent` forwarded from your machine stops working in a session once the
+connection that started it ends.
 
 ## Codex reviews
 

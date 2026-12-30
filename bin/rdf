@@ -42,6 +42,7 @@ Commands:
   tokens     Local token usage report from Claude Code and Codex sessions
   run        Launch Claude Code or Codex for an account (--yolo, @account)
   c, x       Short for run claude, run codex (rdf c -y --resume)
+  attach     Return to a session started with --tmux (rdf c -t)
   review     Read-only Codex review run (codex exec) for an account
   use        Account for this shell's launches (needs rdf shell init)
   account    Claude Code and Codex accounts that share projects and memory
@@ -75,6 +76,7 @@ case "${1:-}" in
     run)      shift; source "${RDF_LIBDIR}/cmd/run.sh";      cmd_run "$@" ;;
     c)        shift; source "${RDF_LIBDIR}/cmd/run.sh";      cmd_run claude "$@" ;;
     x)        shift; source "${RDF_LIBDIR}/cmd/run.sh";      cmd_run codex "$@" ;;
+    attach)   shift; source "${RDF_LIBDIR}/cmd/tmux.sh";     cmd_attach "$@" ;;
     use)      rdf_die "rdf use sets the account for this shell, so it needs the shell function: add eval \"\$(rdf shell init)\" to ~/.bashrc or ~/.zshrc (rdf c @name picks one for a single run)" ;;
     review)   shift; source "${RDF_LIBDIR}/cmd/run.sh";      cmd_review "$@" ;;
     github)   shift; source "${RDF_LIBDIR}/cmd/github.sh";   cmd_github "$@" ;;
