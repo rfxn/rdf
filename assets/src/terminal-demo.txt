@@ -1,0 +1,15 @@
+rdf init, then rdf doctor | A terminal: rdf init detects a Python project and writes CLAUDE.md and the .rdf directory, then rdf doctor confirms each piece is in place
+$ rdf init ~/projects/flask-api
+rdf: auto-detected profiles: python
+rdf: initializing: flask-api (profiles=python, version=0.1.0)
+rdf:   created CLAUDE.md (profiles=python, sections=18)
+rdf:   added 6 entries to .git/info/exclude
+rdf:   created .rdf/{governance,work-output,memory,scopes}
+rdf:   created .rdf/docs-level (floor)
+rdf:   copied reference docs from 2 profile(s)
+rdf:   created SECURITY.md
+rdf:   created CONTRIBUTING.md
+rdf:   created MEMORY.md placeholder
+rdf: init complete: flask-api
+$ rdf doctor --scope artifacts ~/projects/flask-api | tail -1
+  Summary: 6 OK, 0 WARN, 0 FAIL

@@ -1,6 +1,6 @@
 # Documentation Standard
 
-**Version:** 1.0.0
+**Version:** 1.1.0
 **Project:** RDF (rfxn Development Framework)
 **Scope:** README structure, section ordering, SVG asset specifications,
 badge conventions, documentation levels, and companion file requirements
@@ -144,8 +144,9 @@ The `<img>` fallback uses the dark variant. `width="830"` is set on the
 `<img>` element, not as an SVG attribute, to allow GitHub's renderer to
 scale correctly on narrow viewports.
 
-The `<picture>` element is placed before the badge row. Full above-the-fold
-order at Level 2:
+The `<picture>` element is placed before the badge row. A figure that explains the
+project may follow the one-liner, using the same `<picture>` pattern. Full
+above-the-fold order at Level 2:
 
 ```html
 <p align="center">
@@ -158,8 +159,21 @@ order at Level 2:
 
 **Bold one-liner**
 
+[hero figure: optional]
+
 > Copyright + License
 ```
+
+### Reader Journey
+
+A README is a landing page. In order, it answers: what is this, how does it work, how do
+I start, what do I run each day, and where is the rest.
+
+- Prefer a figure or a "When you want to | Run" table to a paragraph
+- Give each headline feature one row or one line, with the command that shows it
+- Link to a docs page for detail instead of repeating it
+- State only what a reader will see. A sample that passes because the example project is
+  unusual is misleading
 
 ---
 
@@ -175,15 +189,26 @@ exact filenames.
 |-------|------|------------|-------------|-----------|
 | Banner (dark) | `assets/banner-dark.svg` | 830×140-180px | Level 2 | Dark background, project name (monospace), project icon/glyph, one-line tagline |
 | Banner (light) | `assets/banner-light.svg` | 830×140-180px | Level 2 | Light background variant of the same layout |
-| Pipeline/architecture | `assets/pipeline.svg` | 830×250-350px | Level 3 | Tool workflow as node-and-arrow flow diagram, dark background |
-| Terminal demo | `assets/terminal-demo.svg` | 800×variable | Level 3 | CLI output screenshot (SVG or GIF accepted) |
+| Pipeline/architecture | `assets/pipeline-dark.svg`, `-light.svg` | 830×250-450px | Level 3 | Tool workflow as a left-to-right flow of cards |
+| Terminal demo | `assets/terminal-demo-dark.svg`, `-light.svg` | 830×variable | Level 3 | A terminal window with captured CLI output |
 
-The pipeline/architecture asset filename may vary (`pipeline.svg`,
-`architecture.svg`, `workflow.svg`). `rdf doctor` checks for any SVG file
-in `assets/` whose name contains `pipeline`, `architecture`, or `workflow`.
+`rdf doctor` accepts any `assets/pipeline*.svg` or `assets/architecture*.svg`, and any
+`assets/terminal-demo*` or `assets/demo*` file (SVG, GIF or PNG).
 
-The terminal demo may be `.svg`, `.gif`, or `.png`. `rdf doctor` checks
-for any asset in `assets/` whose name contains `terminal` or `demo`.
+### Figure Style
+
+- **One idea per figure,** with a title that says it in a few words
+- **Light and dark pairs** of every figure, served with `<picture>`
+- **Flat cards** on one panel, with an icon well, a name and at most two short lines each
+- **Color carries meaning:** the accent for what passes, amber for what goes back, red for
+  what fails. Never rely on color alone, so pair it with a shape or a word
+- **Readable text:** 11px or larger at 830px wide, with 4.5:1 contrast for body text. No glow
+- **Alt text and `<title>`** that tell the whole story to someone who can't see the figure
+- **Terminal figures show captured output.** Run the command on made-up data and draw what
+  it printed. Never write or edit the output by hand
+
+RDF builds its own figures this way: templates and captures in `assets/src/`, colors in one
+place, and `assets/src/build.sh` to write each pair.
 
 ### SVG Technical Constraints (GitHub camo proxy)
 
@@ -469,8 +494,8 @@ The level is read from `.rdf/docs-level`. Default if absent: `floor`.
 assets/
   banner-dark.svg       # Level 2+ required
   banner-light.svg      # Level 2+ required
-  pipeline.svg          # Level 3 required (name may vary)
-  terminal-demo.svg     # Level 3 required (SVG, GIF, or PNG accepted)
+  pipeline-*.svg        # Level 3 required (or architecture-*.svg)
+  terminal-demo-*       # Level 3 required (SVG, GIF, or PNG accepted)
 ```
 
 All SVGs are stored in the project root `assets/` directory and

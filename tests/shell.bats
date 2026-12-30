@@ -111,6 +111,9 @@ declare -F | cut -d" " -f3 | grep -v "^_rdf_"; type -t claude; type -t codex; co
     [ "${lines[5]}" = "CFG=unset ACCT=work SANDBOX=unset ARGS=" ]
     [ "${lines[6]}" = "CFG=${P} ACCT=personal SANDBOX=unset ARGS=" ]
     [[ "$output" == *"personal"*"${P}"* ]]
+    run _sh 'rdf use help | grep -c "rdf use"; echo "${RDF_ACCOUNT-unset}"'
+    [ "${lines[0]}" -ge 1 ]
+    [ "${lines[1]}" = unset ]
     run _sh '[ "$(rdf use list)" = "$(rdf use)" ] && rdf use work && rdf use list | grep -c "^\* work " && echo "$RDF_ACCOUNT"'
     [ "$output" = $'1\nwork' ]
     run _sh 'rdf use work; rdf use - extra; echo "rc=$? ${RDF_ACCOUNT-unset}"'

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 372" width="830" height="372" role="img" aria-label="A profile says what the project is made of: rdf init detects it and it stays with the project. A mode says what you are doing now: switch it with /r-mode for one session. Both shape how agents work.">
+<title>A profile says what the project is made of and stays with it. A mode says what you are doing now and lasts a session. Both shape how agents work.</title>
+<style>{{style}}</style>
+<rect x=".5" y=".5" width="829" height="371" rx="10" class="panel"/>
+<text x="28" y="42" class="t">What it is, and what you're doing</text>
+<rect x="28" y="64" width="376" height="222" rx="8" class="card"/><rect x="425" y="64" width="376" height="222" rx="8" class="card"/>
+<text x="46" y="96" class="h">Profile</text><text x="46" y="120" class="c sub">Stays with the project. rdf init detects it</text>
+<text x="443" y="96" class="h">Mode</text><text x="443" y="120" class="c sub">Lasts a session. Switch with /r-mode</text>
+<rect x="46" y="144" width="106" height="26" rx="5" class="soft"/><text x="99" y="161" class="m c accent">core</text>
+<rect x="160" y="144" width="106" height="26" rx="5" class="well"/><text x="213" y="161" class="m c">shell</text>
+<rect x="274" y="144" width="106" height="26" rx="5" class="well"/><text x="327" y="161" class="m c">python</text>
+<rect x="46" y="178" width="106" height="26" rx="5" class="well"/><text x="99" y="195" class="m c">frontend</text>
+<rect x="160" y="178" width="106" height="26" rx="5" class="well"/><text x="213" y="195" class="m c">database</text>
+<rect x="274" y="178" width="106" height="26" rx="5" class="well"/><text x="327" y="195" class="m c">go</text>
+<rect x="46" y="212" width="106" height="26" rx="5" class="well"/><text x="99" y="229" class="m c">rust</text>
+<rect x="160" y="212" width="106" height="26" rx="5" class="well"/><text x="213" y="229" class="m c">typescript</text>
+<rect x="274" y="212" width="106" height="26" rx="5" class="well"/><text x="327" y="229" class="m c">node</text>
+<rect x="46" y="246" width="106" height="26" rx="5" class="well"/><text x="99" y="263" class="m c">perl</text>
+<rect x="160" y="246" width="106" height="26" rx="5" class="well"/><text x="213" y="263" class="m c">php</text>
+<rect x="274" y="246" width="106" height="26" rx="5" class="well"/><text x="327" y="263" class="m c">infrastructure</text>
+<rect x="443" y="144" width="163" height="26" rx="5" class="soft"/><text x="524" y="161" class="m c accent">development</text>
+<rect x="614" y="144" width="163" height="26" rx="5" class="well"/><text x="695" y="161" class="m c">security</text>
+<rect x="443" y="178" width="163" height="26" rx="5" class="well"/><text x="524" y="195" class="m c">performance</text>
+<rect x="614" y="178" width="163" height="26" rx="5" class="well"/><text x="695" y="195" class="m c">migration</text>
+<rect x="443" y="212" width="163" height="26" rx="5" class="well"/><text x="524" y="229" class="m c">refactoring</text>
+<rect x="614" y="212" width="163" height="26" rx="5" class="well"/><text x="695" y="229" class="m c">debugging</text>
+<rect x="443" y="246" width="163" height="26" rx="5" class="well"/><text x="524" y="263" class="m c">documentation</text>
+<path d="M216 291v18m-5-5l5 5 5-5M613 291v18m-5-5l5 5 5-5" class="ls"/>
+<rect x="28" y="314" width="773" height="34" rx="8" class="card" style="stroke:{{accent}};stroke-width:1.600"/><text x="46" y="336" class="b s">Agents</text><text x="118" y="336" class="c sub">work by your stack's rules, with the focus this session needs</text>
+</svg>

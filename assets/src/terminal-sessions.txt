@@ -1,0 +1,11 @@
+every session, tool and account | A terminal: rdf attach list shows three tmux sessions with tool, account and login time left, and rdf peers shows what each live Claude Code session is doing
+$ rdf attach list
+NAME    TOOL   ACCOUNT  EXPIRES STATE    STARTED DIRECTORY     TITLE
+api     claude work     21d     detached 10:08   ~/src/api     Fix flaky retry backoff test
+billing codex  work     -       detached 10:09   ~/src/billing Review the refund path
+site    claude personal 41h     detached 10:08   ~/src/site    Rewrite the install guide
+
+$ rdf peers
+  NAME ACCOUNT  EXPIRES STATE MODE        AGE PROJECT BRANCH      TITLE
+  site personal 41h     idle  acceptEdits 14m site    main        Rewrite the install guide
+  api  work     21d     busy  bypass      2h  api     fix/backoff Fix flaky retry backoff test

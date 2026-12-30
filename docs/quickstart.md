@@ -193,11 +193,12 @@ This adds `.agents/skills/` with the 11 lifecycle commands and composes
 
 | Goal | Read |
 |------|------|
-| See a real change go from spec to ship | [Demo walkthrough](demo-walkthrough.md) |
+| See a change go from spec to ship | [Demo walkthrough](demo-walkthrough.md) |
 | Understand gates and pick a tier | [Pipeline and quality gates](pipeline.md) |
 | Look up a command | [Slash commands](commands.md) · [CLI](cli.md) |
 | See what your sessions cost | [Token usage](token-usage.md) |
 | Run work and personal accounts | [Launchers and accounts](accounts.md) |
+| Keep a session through a dropped connection | `rdf c -t`, then `rdf attach` ([details](accounts.md#sessions-that-survive-a-dropped-connection)) |
 | Fix something | [FAQ and troubleshooting](faq.md) |
 
 Something broke in the first five minutes? That's a bug:

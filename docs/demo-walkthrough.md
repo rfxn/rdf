@@ -1,22 +1,23 @@
 ---
 title: Demo Walkthrough
 nav_order: 2
-description: "A real production change from spec to ship with RDF and Claude Code: the session output, review findings and quality gates from an LMD release."
+description: "One change from spec to ship with RDF and Claude Code: what each command shows, what review finds and how the quality gates run."
 ---
 
 # RDF workflow demo
 
-A walkthrough of the spec-plan-build-ship pipeline using a real
-development scenario on Linux Malware Detect (LMD), a production
-malware scanner deployed on ~350,000 servers.
+A walkthrough of the spec-plan-build-ship pipeline, based on work done on
+Linux Malware Detect (LMD), a production malware scanner deployed on
+~350,000 servers.
 
 RDF is the governance layer, not a runtime. Claude Code is the
 runtime. RDF tells it how to behave via governance files, agent
 definitions, and quality gates.
 
 {: .note }
-This session was captured on an earlier RDF release. The flow is the
-same, but gates are now selected from each phase's
+The change is based on real work, but the output is illustrative: commit hashes, the
+pull request number and test counts are examples. It follows an earlier RDF release. The
+flow is the same, but gates are now selected from each phase's
 [change scope](pipeline.md#quality-gates) instead of plan metadata, and plans
 now live in `docs/plans/`.
 
@@ -30,7 +31,7 @@ separate HEX and CSIG batch workers. We need to merge them into a
 single pass that extracts hex once and runs both matching stages on
 the same buffer.
 
-This is a real change that shipped in LMD v2.0.1.
+LMD 2.0.1 shipped the merged pass. Its changelog puts HEX and CSIG scanning at 43x faster.
 
 ---
 
@@ -507,7 +508,7 @@ The next `/r-start` dashboard surfaces this history automatically.
 |---------|---------|-----------|
 | `/r-start` | Load context, display dashboard | none |
 | `/r-spec` | Design: discover → brainstorm → write → challenge | reviewer (challenge) |
-| `/r-plan` | Decompose spec into phases | planner + reviewer (challenge) |
+| `/r-plan` | Decompose spec into phases | reviewer (challenge) |
 | `/r-build [N]` | Execute phase N (or next pending) | dispatcher → engineer + qa + sentinel + uat |
 | `/r-ship` | Release: preflight → verify → prep → publish | qa + reviewer (sentinel) |
 | `/r-review` | On-demand adversarial review | reviewer |
@@ -516,11 +517,4 @@ The next `/r-start` dashboard surfaces this history automatically.
 
 ## Agent Roster
 
-| Agent | Model | Role | Read-only? |
-|-------|-------|------|------------|
-| Planner | fable · high | Research, brainstorm, spec/plan authoring | No |
-| Dispatcher | opus · high | Phase orchestration, gate selection, finding resolution | No |
-| Engineer | opus · xhigh (focused variant: medium) | TDD implementation, follows governance | No |
-| QA | opus · medium | Lint, tests, convention checks | Yes |
-| Reviewer | opus · xhigh (challenge variant: high) | Adversarial: challenge (design) or sentinel (code) | Yes |
-| UAT | opus · medium | End-user scenarios, real-world testing | Yes |
+See [Agents](agents.md) for each agent, its model and what it may change.

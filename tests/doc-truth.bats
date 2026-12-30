@@ -435,21 +435,44 @@ FOOMD
     [ -z "$broken" ] || { echo "broken links:${broken}"; false; }
 }
 
-@test "README stays a landing page: short paragraphs and bullets, under 900 words" {
+@test "README meets the strictest level of RDF's own documentation standard" {
+    local p; p="$(mktemp -d)"
+    mkdir -p "${p}/.rdf"
+    ln -s "$RDF_SRC"/README.md "$RDF_SRC"/SECURITY.md "$RDF_SRC"/CONTRIBUTING.md "$RDF_SRC"/assets "$p/"
+    echo level-3 > "${p}/.rdf/docs-level"
+    run _run_doc_truth _check_readme "$p"
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"readme|OK|## Troubleshooting present"* ]]
+    [[ "$output" != *"|FAIL|"* ]] || { echo "$output"; false; }
+}
+
+@test "figures match their sources: assets/src/build.sh reproduces every committed SVG" {
+    local out f; out="$(mktemp -d)"
+    mkdir -p "$out"
+    bash "$RDF_SRC/assets/src/build.sh" "$out"
+    for f in "$out"/assets/*.svg "$out"/docs/assets/*.svg; do
+        cmp -s "$f" "${RDF_SRC}/${f#"$out"/}" || { echo "stale: ${f#"$out"/} (run bash assets/src/build.sh)"; false; }
+    done
+    for f in "$RDF_SRC"/assets/*.svg; do
+        [ -f "${out}/assets/$(basename "$f")" ] || { echo "no source for $f"; false; }
+    done
+}
+
+@test "README stays a landing page: short paragraphs and bullets, under 650 words" {
     local report
     report="$(awk '
         function para_end() {
             if (n > 40) print "paragraph of " n " words: " head
             n = 0; head = ""
         }
-        function words(s) { gsub(/\]\([^)]*\)/, "]", s); return split(s, w, " ") }
+        function words(s) { gsub(/\]\([^)]*\)/, "]", s); gsub(/[|·]|:?--+:?/, " ", s); return split(s, w, " ") }
         /^```/ { para_end(); fence = !fence; next }
-        fence { next }
-        { total += NF }
+        fence || /^[[:space:]]*</ { next }
+        { total += words($0) }
         /^- / { para_end(); if (words($0) > 30) print "bullet over 30 words: " $0; next }
         /^[[:space:]]*$/ || /^[|#<]/ || /^!?\[!?\[/ { para_end(); next }
         { if (n == 0) head = $0; n += words($0) }
-        END { para_end(); if (total > 900) print "README is " total " words" }
+        END { para_end(); if (total > 650) print "README is " total " words" }
     ' "$RDF_SRC/README.md")"
     [ -z "$report" ] || { echo "$report"; false; }
 }
@@ -457,4 +480,15 @@ FOOMD
 @test "docs/_config.yml: no unquoted value holds ': ' (Jekyll rejects it and Pages stops deploying)" {
     run grep -nE "^[A-Za-z_]+: [^\"'|>].*: " "${RDF_SRC}/docs/_config.yml"
     [ "$status" -eq 1 ]
+}
+
+@test "rdf profile status counts the agents and commands on disk" {
+    local home agents commands
+    home="$(mktemp -d)"
+    agents=("$RDF_SRC"/canonical/agents/*.md)
+    commands=("$RDF_SRC"/canonical/commands/r-*.md)
+    run env HOME="$home" bash "$RDF_SRC/bin/rdf" profile status
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"Agents: ${#agents[@]} universal"* ]]
+    [[ "$output" == *"Commands: ${#commands[@]} (all profiles)"* ]]
 }

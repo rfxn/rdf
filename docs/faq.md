@@ -119,6 +119,25 @@ installing or updating the plugin.
 Hooks and the status line need `jq` on your `PATH`, and the symlink deploy needs the hooks
 merge. See the [status line reference](context-bar.md).
 
+### `rdf doctor` fails my README
+
+`rdf doctor` also checks your README against RDF's
+[documentation standard](https://github.com/rfxn/rdf/blob/main/reference/documentation-standard.md):
+badges, a Quick Start, numbered sections and an exit codes table. An ordinary README fails
+several of those rows, and nothing else depends on them. To check only what RDF set up, run
+`rdf doctor --scope artifacts`.
+
+### My SSH connection dropped
+
+If you launched with `rdf c -t`, the session is still running: `rdf attach` returns to it
+([details](accounts.md#sessions-that-survive-a-dropped-connection)). If not, `rdf c --resume`
+picks up from the last saved turn.
+
+### Claude Code says I am logged out
+
+A Claude Code login lasts about a month. Run `/login` in that session. `rdf account list`
+[shows the time left](accounts.md#when-a-login-expires) for each account.
+
 ### `rdf doctor` shows WARNs
 
 WARNs are advisory, and a fresh install usually has a few. Only FAIL findings set a
@@ -156,6 +175,10 @@ rm ~/.claude/skills/r-* ~/.claude/skills/reference
 rm ~/.claude/agents ~/.claude/scripts ~/.claude/reference ~/.claude/governance
 rm -rf ~/.rdf
 ```
+
+Also remove `~/.claude/rules` if you deployed with `--rules` or `--lite`,
+`~/.local/bin/rdf`, and the `rdf shell init` line in your shell's rc file. Deleting `~/.rdf`
+forgets account names, but each `~/.claude-<name>` directory and its login stays.
 
 If you merged hooks, remove the `hooks` entries and `statusLine` that point at
 `~/.claude/scripts/` from `~/.claude/settings.json`.

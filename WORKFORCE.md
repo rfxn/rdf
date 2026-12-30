@@ -98,7 +98,7 @@ planner protocol); direct dispatch via the Agent tool is also available.
 
 ### dispatcher (opus · high)
 
-Plan execution orchestrator. Reads PLAN.md, executes phases via TDD,
+Plan execution orchestrator. Reads the active plan, executes phases via TDD,
 dispatches engineer/qa/uat/reviewer subagents, enforces quality gates.
 Invoked via `/r-build`.
 
@@ -230,7 +230,7 @@ claim about the codebase, `/r-verify-claim` is lighter.
 
 ### Adversarial Review
 ```
-/r-review --challenge PLAN.md    # Pre-implementation challenge
+/r-review --challenge docs/plans/<plan>.md   # Pre-implementation challenge
 /r-review --sentinel             # Post-implementation sentinel review (2-3 pass)
 ```
 

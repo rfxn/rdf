@@ -78,6 +78,8 @@ rdf/
 |-- bin/rdf                             # CLI dispatcher
 |-- lib/
 |   |-- rdf_common.sh                   # Shared helpers, profile system
+|   |-- adapter_common.sh               # Shared adapter helpers
+|   |-- tmux.conf                       # tmux settings for rdf c -t sessions
 |   +-- cmd/                            # One file per rdf subcommand
 |-- canonical/
 |   |-- agents/                         # 7 universal agents (pure markdown)
@@ -102,6 +104,11 @@ rdf/
 |   |-- rdf-tokens.sh                   # Local token usage report
 |   |-- rdf-env.sh                      # Environment assessment
 |   |-- context-audit.sh                # Context weight audit
+|   |-- rdf-bus.sh                      # Session identity and phase scope
+|   |-- rdf-lessons.sh                  # Lessons index and consolidation scan
+|   |-- rdf-overhead.sh                 # Per-session token overhead
+|   |-- rdf-consistency.sh              # Consistency checks
+|   |-- git-hooks/pre-commit            # Phase scope guard
 |   +-- rotate-work-output.sh           # Age and size based rotation
 +-- reference/                          # Diagrams and architecture docs
 ```

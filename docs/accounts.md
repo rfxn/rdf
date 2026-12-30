@@ -60,6 +60,8 @@ flags).
 With `-t` or `--tmux`, Claude Code or Codex runs inside a tmux session. When the
 network or the terminal goes away, it keeps working.
 
+![The network drops and your terminal ends, but the session keeps working until rdf attach brings you back](assets/sessions.svg)
+
 ```bash
 rdf c -t -y              # session named after the directory: api, then api-2, ...
 rdf c --tmux=billing     # your own name; if billing is running, attaches to it
@@ -67,6 +69,9 @@ rdf attach               # after a drop: back to the only detached session
 rdf attach billing       # back to that one, taking it over from a stale terminal
 rdf attach list          # name, tool, account, login time left, state, start time, ...
 ```
+
+Names use letters, digits, `-` and `_`, and `list` and `help` are reserved. `rdf attach`
+does not run inside another tmux, so detach from that first.
 
 It needs tmux 3.2 or later. To leave a session running, press your tmux prefix and
 then `d` (`Ctrl+B d` by default). When the tool exits, its last screen and exit

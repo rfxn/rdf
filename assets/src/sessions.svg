@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 232" width="830" height="232" role="img" aria-label="rdf c -t starts Claude Code in a tmux session. The network drops and the terminal ends, but the session keeps working. rdf attach returns to it, from the same machine or another.">
+<title>rdf c -t starts Claude Code in a tmux session. The network drops and the terminal ends, but the session keeps working. rdf attach returns to it.</title>
+<style>{{style}}</style>
+<rect x=".5" y=".5" width="829" height="231" rx="10" class="panel"/>
+<text x="28" y="42" class="t">The connection drops. The work doesn't.</text>
+<text x="28" y="108" class="b s">Your terminal</text><text x="28" y="168" class="b s">The session</text>
+<rect x="154" y="66" width="82" height="24" rx="5" class="card"/><text x="195" y="82" class="m c s">rdf c -t</text>
+<rect x="556" y="66" width="98" height="24" rx="5" class="card"/><text x="605" y="82" class="m c s">rdf attach</text>
+<path d="M170 104H372" class="lt"/><path d="M400 104H590" class="ln" stroke-dasharray="2 8"/><path d="M605 104H800" class="lt"/>
+<path d="M378 97l14 14m0-14l-14 14" class="lb"/><text x="400" y="82" class="m c bad">network drops</text>
+<path d="M170 164H800" class="la" style="stroke-width:5"/>
+<path d="M170 104V164M605 104V164" class="ls" stroke-dasharray="3 5"/>
+<circle cx="170" cy="104" r="5" class="ft"/><circle cx="605" cy="104" r="5" class="ft"/>
+<g><circle cx="170" cy="164" r="6" class="fa"/><circle cx="605" cy="164" r="6" class="fa"/></g>
+<text x="488" y="150" class="m c accent">still working</text>
+<text x="28" y="208" class="c sub">Claude Code or Codex · your own tmux settings apply · attach from any terminal on the host</text>
+</svg>

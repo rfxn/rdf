@@ -21,7 +21,9 @@ All content starts in `canonical/`. Never edit generated output, because
    deploy step, because each skill is its own symlink.
 3. Add it to [`docs/commands.md`](commands.md). `rdf doctor` fails until you do.
 4. Update the counts in `WORKFORCE.md`, `RDF.md`, `canonical/reference/framework.md`,
-   `docs/index.md` and the README banner. `rdf doctor` reports each one that drifted.
+   `docs/index.md` and the README footer. `rdf doctor` reports each one that drifted. It does
+   not check the counts in `docs/commands.md`, `faq.md`, `reference.md`,
+   `multi-tool-parity.md` and `architecture.md`, or the README's tables.
 
 Commands use `/r-<name>` for lifecycle work and `/r-util-<subject>-<verb>` for
 utilities.

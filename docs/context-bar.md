@@ -112,7 +112,7 @@ Set `COLOR=` at the top of the script. Default: `blue`.
 | `slate` | `38;5;60` | Blue-gray |
 | `cyan` | `38;5;37` | Cool cyan |
 
-Preview all themes: `bash claude/scripts/color-preview.sh`
+Preview all themes: `bash ~/.claude/scripts/color-preview.sh`
 
 ### Threshold Coloring
 
@@ -217,7 +217,7 @@ Dirty working tree (N pending):
 ### 5. Project Health
 
 Read from a cache file at `${XDG_RUNTIME_DIR:-/tmp}/rfxn-health-${project}.cache`.
-Written by `/r-status` (or legacy `/proj-health`). Omitted when no cache exists.
+No RDF command writes this file, so the segment appears only if your own tooling creates it.
 
 ```
 H:GREEN
@@ -337,7 +337,8 @@ The script reads JSON from stdin (piped by Claude Code). Required fields:
 
 ## Configuration
 
-Edit the top of `context-bar.sh`:
+Edit the top of `canonical/scripts/context-bar.sh` in your checkout, then run
+`rdf generate claude-code`. The deployed copy is generated, so edits there are lost:
 
 ```bash
 COLOR="blue"    # Theme: gray, orange, blue, teal, green, lavender, rose, gold, slate, cyan

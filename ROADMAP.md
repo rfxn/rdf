@@ -33,6 +33,13 @@ carried in this release:
       built-in profiles; see `profiles/registry.json`)
 - [ ] Additional adapter targets as new AI runtimes stabilize
 
+## On main, for the next release: sessions that outlive the connection
+
+- [x] `rdf c -t`, `rdf x -t` and `--tmux=NAME`: Claude Code or Codex in a named tmux session that
+      survives a dropped connection; `rdf attach` returns to it
+- [x] Claude login expiry in every account list, with warnings in the last three days
+- [x] README and figures rebuilt to RDF's own documentation standard, in light and dark
+
 ## Shipped in 3.9.5: sessions on every account see each other, docs site
 
 Claude Code sessions already message each other with `ListAgents` and `SendMessage`, but each one
@@ -185,7 +192,7 @@ From a full product-quality pass (architecture, docs, assumptions, measured
 usage, industry landscape; every item below verified against source before
 it earned a slot):
 
-1. [x] **Core-seam reliability**: shipped in 3.6.4 (see below)
+1. [x] **Core-seam reliability**: shipped in 3.6.4 (see above)
 2. [x] **Make "drop it on any repo" true**: shipped in 3.6.5. rfxn content
        extracted to the opt-in `rfxn-workspace` profile (hooks, `/r-init`
        output, commands, reference docs all generic + grep-guarded),
@@ -231,10 +238,6 @@ it earned a slot):
   survives, since the read-only peer view shipped as `rdf peers` in 3.9.5)
 - Debt cleanup follow-ups beyond the executed 3.2 T5 cuts (shipped in 3.3.1)
 
----
-
-*This file tracks direction, not promises. The changelog records what
-actually shipped.*
 ## Shipped: the public surface
 
 - [x] LICENSE file, dynamic badges, accurate command inventory
@@ -270,3 +273,8 @@ Full plugin-marketplace citizenship:
       `~/.rdf/state` helpers, so the full pipeline runs on plugin installs
       (3.6.4)
 - [x] Submission to the community plugin marketplace
+
+---
+
+*This file tracks direction, not promises. The changelog records what
+actually shipped.*

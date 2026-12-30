@@ -23,7 +23,7 @@ to the work.
 
 **7 agents · 38 commands · 13 profiles · 5 adapters · 7 modes**
 
-![Replay of a real terminal session: clone RDF, generate, deploy, initialize a Flask project and run doctor, ending at 0 FAIL](assets/demo.gif)
+![rdf init detects a Python project and writes CLAUDE.md and .rdf, then rdf doctor confirms each piece is in place](assets/terminal-demo.svg)
 
 ## Install
 
@@ -62,16 +62,24 @@ Then run `/r-init` in your project to generate its governance. The
 Four commands take a change from idea to release. Enter at any stage, or skip them
 for small changes. See [Pipeline and quality gates](pipeline.md).
 
+## Sessions that outlive the connection
+
+![The network drops and your terminal ends, but the session keeps working until rdf attach brings you back](assets/sessions.svg)
+
+`rdf peers` shows every live session, on every account. See
+[Launchers and accounts](accounts.md).
+
 ## Find your way
 
 | I want to | Go to |
 |-----------|-------|
 | Try it on a repo | [Quickstart](quickstart.md) |
-| See a real production change, spec to ship | [Demo walkthrough](demo-walkthrough.md) |
+| See a change go from spec to ship | [Demo walkthrough](demo-walkthrough.md) |
 | Look up a command | [Slash commands](commands.md) · [CLI](cli.md) |
 | Use Codex or Antigravity CLI | [Multi-tool parity](multi-tool-parity.md) |
 | Measure what my sessions cost | [Token usage](token-usage.md) |
 | Run several accounts | [Launchers and accounts](accounts.md) |
+| Keep a session through a dropped connection | `rdf c -t`, then `rdf attach` ([details](accounts.md#sessions-that-survive-a-dropped-connection)) |
 | Decide whether RDF fits | [FAQ](faq.md) |
 
 ## Proven in production

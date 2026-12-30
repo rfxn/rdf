@@ -14,5 +14,5 @@ description: "Task-focused guides for running RDF day to day: the pipeline, prof
 | [Profiles and modes](profiles-modes.md) | Teach RDF your stack, or change how agents work for a session |
 | [Token usage and context cost](token-usage.md) | See what sessions cost and what RDF adds to them |
 | [Memory and context](memory-context.md) | Understand how RDF sits alongside native auto-memory |
-| [Launchers and accounts](accounts.md) | Launch Claude Code or Codex in a set mode, or run several accounts |
+| [Launchers and accounts](accounts.md) | Launch in a set mode, keep sessions through dropped connections, or run several accounts |
 | [Parallel sessions](concurrent-sessions.md) | Run several sessions against one repository safely |

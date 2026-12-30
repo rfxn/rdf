@@ -69,7 +69,7 @@ Antigravity CLI, or AGENTS.md environments (+ Gemini CLI legacy).
   `cc_generate_rules()` emits context-scoped governance into `output/rules/`
   (core unscoped so it survives compaction; language rules `paths:`-scoped and
   dormant until a matching file is read), deployed opt-in via
-  `rdf deploy --rules` or the minimal `rdf generate --lite --deploy` (condensed governance,
+  `rdf deploy --rules claude-code` or the minimal `rdf generate --lite --deploy claude-code` (condensed governance,
   lifecycle commands only, hooks skipped). Deterministic state helpers
   `state/rdf-lessons.sh` (lessons index + consolidation scan) and
   `state/rdf-overhead.sh` (per-session token overhead) own the delta; native
@@ -103,6 +103,8 @@ rdf/                                 # Repository root
 |
 |-- lib/
 |   |-- rdf_common.sh                # Shared init, version, config, cleanup
+|   |-- adapter_common.sh            # Shared adapter helpers
+|   |-- tmux.conf                    # tmux settings for rdf c -t sessions
 |   +-- cmd/                         # Subcommand handlers (sourced, not executed)
 |       |-- deploy.sh                # rdf deploy <claude-code|gemini-cli|codex|antigravity|agent-skills|agents-md>
 |       |-- generate.sh              # rdf generate <claude-code|claude-plugin|codex|agent-skills|antigravity|agents-md|gemini-cli|all> [--rules|--lite]
@@ -119,7 +121,7 @@ rdf/                                 # Repository root
 |       |-- account.sh               # rdf account <add|list|link|remove|default|primary|dir>
 |       |-- peers.sh                 # rdf peers [list|<name>] [--here] [--json] -> live sessions on every account
 |       |-- shell.sh                 # rdf shell init -> rdf function (rdf use) and tab completion
-|       +-- github.sh                # rdf github <setup|sync-labels|ecosystem-init|ecosystem-add>
+|       +-- github.sh                # rdf github <setup|sync-labels|ecosystem-init|ecosystem-add|ecosystem-sync>
 |
 |-- canonical/                       # Tool-agnostic framework content
 |   |-- agents/                      # 7 universal agents (pure markdown)
@@ -150,6 +152,10 @@ rdf/                                 # Repository root
 |   |   |-- r-verify.md              # QA verification
 |   |   |-- r-test.md                # UAT acceptance
 |   |   |-- r-review.md              # Adversarial review
+|   |   |-- r-review-answer.md       # Route review findings: fix, rebut, defer
+|   |   |-- r-verify-claim.md        # Check one falsifiable claim
+|   |   |-- r-audit-slop.md          # Dead code and orphan helpers
+|   |   |-- r-context-audit.md       # Context weight audit
 |   |   |-- r-util-code-map.md       # 16 r-util-* utility commands
 |   |   +-- templates/               # Governance template docs
 |   |

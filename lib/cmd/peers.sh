@@ -93,7 +93,7 @@ Columns: NAME (* = this session) ACCOUNT EXPIRES (time left on the
 account's login) STATE MODE AGE PROJECT BRANCH TITLE.
 From a Claude Code session, message one with SendMessage to its name.
 
-Exit codes: 0 ok, 1 no live session matches <name>, 2 usage error
+Exit codes: 0 ok, 1 <name> matches no live session or more than one, 2 usage error
 USAGE
 }
 

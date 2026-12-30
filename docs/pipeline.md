@@ -97,5 +97,5 @@ Every gate is available on demand:
 
 ## See it run
 
-The [demo walkthrough](demo-walkthrough.md) follows a real production change
-through every stage, with the actual gate results.
+The [demo walkthrough](demo-walkthrough.md) follows a change through every
+stage, with sample output from each command and gate.

@@ -239,8 +239,9 @@ _profile_status() {
 
     echo ""
     echo "Governance templates: ${total_gov}"
-    echo "Agents: 6 universal (all profiles)"
-    echo "Commands: 23 (all profiles)"
+    local agents=("${RDF_HOME}"/canonical/agents/*.md) commands=("${RDF_HOME}"/canonical/commands/r-*.md)
+    echo "Agents: ${#agents[@]} universal (all profiles)"
+    echo "Commands: ${#commands[@]} (all profiles)"
 }
 
 cmd_profile() {

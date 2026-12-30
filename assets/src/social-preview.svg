@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="RDF: your project's rules on every agent task">
+<title>RDF: your project's rules on every agent task</title>
+<style>{{style}}</style>
+<rect width="1280" height="640" class="panel" style="stroke:none"/>
+<g transform="translate(26 26) scale(1.9)"><g transform="translate(28 28)"><rect width="78" height="78" rx="16" class="card"/><path d="M43.5 37.6L47.0 41.4L44.2 44.8L39.8 42.0L36.5 44.1L37.1 49.2L32.8 50.3L30.9 45.5L27.0 45.2L24.4 49.7L20.3 48.1L21.6 43.0L18.6 40.5L13.9 42.7L11.6 38.9L15.5 35.6L14.6 31.8L9.5 30.8L9.8 26.4L15.0 26.0L16.5 22.4L13.0 18.6L15.8 15.2L20.2 18.0L23.5 15.9L22.9 10.8L27.2 9.7L29.1 14.5L33.0 14.8L35.6 10.3L39.7 11.9L38.4 17.0L41.4 19.5L46.1 17.3L48.4 21.1L44.5 24.4L45.4 28.2L50.5 29.2L50.2 33.6L45.0 34.0ZM24.0 30.0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z" class="ft" fill-rule="evenodd"/><path d="M47.0 41.9L45.4 37.1L49.6 35.2L52.1 39.6L55.8 39.7L58.5 35.4L62.6 37.5L60.7 42.2L62.9 45.2L67.9 44.6L68.8 49.1L64.0 50.6L63.1 54.2L66.7 57.7L63.7 61.3L59.6 58.4L56.2 59.9L55.6 64.9L51.0 64.8L50.6 59.8L47.3 58.1L43.1 60.8L40.3 57.1L44.0 53.7L43.3 50.1L38.5 48.4L39.7 43.9L44.6 44.7ZM49.5 49.9a4.2 4.2 0 1 0 8.4 0a4.2 4.2 0 1 0 -8.4 0Z" class="fa" fill-rule="evenodd"/></g></g>
+<text x="258" y="196" style="font-size:132px" class="s">RDF</text>
+<text x="78" y="292" style="font-size:34px">Your project's rules on every agent task</text>
+<text x="560" y="362" class="m sub s" style="font-size:20px">self-report</text>
+<text x="760" y="362" class="m sub s" style="font-size:20px">QA</text>
+<text x="960" y="362" class="m sub s" style="font-size:20px">review</text>
+<text x="1165" y="362" class="m sub s" style="font-size:20px">ship</text>
+<text x="78" y="414" class="s" style="font-size:25px">docs edit</text><path d="M310 406H1142" class="la" style="stroke-width:4"/><circle cx="310" cy="406" r="8" class="fa"/>
+<rect x="550" y="384" width="20" height="44" rx="6" class="soft" style="stroke-width:2"/>
+<circle cx="1165" cy="406" r="21" class="soft" style="stroke-width:2"/><path d="M1156 406l7 7 12-14" class="la" style="stroke-width:4"/>
+<text x="78" y="476" class="s" style="font-size:25px">one file</text><path d="M310 468H1142" class="la" style="stroke-width:4"/><circle cx="310" cy="468" r="8" class="fa"/>
+<rect x="550" y="446" width="20" height="44" rx="6" class="soft" style="stroke-width:2"/>
+<rect x="750" y="446" width="20" height="44" rx="6" class="soft" style="stroke-width:2"/>
+<circle cx="1165" cy="468" r="21" class="soft" style="stroke-width:2"/><path d="M1156 468l7 7 12-14" class="la" style="stroke-width:4"/>
+<text x="78" y="538" class="s" style="font-size:25px">credentials</text><path d="M310 530H1142" class="la" style="stroke-width:4"/><circle cx="310" cy="530" r="8" class="fa"/>
+<rect x="550" y="508" width="20" height="44" rx="6" class="soft" style="stroke-width:2"/>
+<rect x="750" y="508" width="20" height="44" rx="6" class="soft" style="stroke-width:2"/>
+<rect x="950" y="508" width="20" height="44" rx="6" class="soft" style="stroke-width:2"/>
+<circle cx="1165" cy="530" r="21" class="soft" style="stroke-width:2"/><path d="M1156 530l7 7 12-14" class="la" style="stroke-width:4"/>
+<text x="78" y="608" class="sub" style="font-size:22px">Claude Code · Codex · Antigravity CLI</text><text x="1202" y="608" text-anchor="end" class="sub" style="font-size:22px">github.com/rfxn/rdf</text>
+</svg>

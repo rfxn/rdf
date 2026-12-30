@@ -67,7 +67,15 @@ Write improved or new content following governance conventions and any
 design system reference. Surface-specific standards:
 
 - **man-page**: `man-pages(7)` section order, mandatory EXAMPLES section
-- **readme**: one-sentence description first, install instructions, top 3 invocations
+- **readme**: a landing page, in the order a reader asks: what it is, how it
+  works, how to start, what to run each day, where the rest is.
+  - Structure `rdf doctor --scope readme` checks: badge row, `## Quick Start`,
+    numbered sections, `## N. Configuration`, `## N. Usage`, an exit codes table,
+    `## License`. `.rdf/docs-level` may ask for more; run the check when done
+  - A figure or a "When you want to | Run" table beats a paragraph. Give each
+    headline feature one row with its command, and link to detail elsewhere
+  - Figures come in light and dark pairs served with `<picture>`, with alt text
+    that tells the whole story, and terminal figures show captured output
 - **help-text**: 80-column limit, grouped by task
 - **config-comments**: what, why, valid values, default for each variable
 - **email-template**: summary at top, action before detail
@@ -178,7 +186,9 @@ End with a confirmation gate:
 ## Rules
 - Always consult governance documentation standards before writing
 - Cross-surface consistency is mandatory — flag contradictions
-- Never hallucinate command output — use plausible representative examples
+- Never invent command output. Run the command, on made-up data if needed, and
+  paste what it prints. If it cannot be run, label the sample as illustrative
+- Check every count, limit, option and path against the source before writing it
 - Content must be publication-ready — no TODOs, no TBDs, no stubs
 - Respect existing content structure — improve and extend, don't rewrite
 - Do NOT modify files without explicit user approval

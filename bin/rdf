@@ -59,7 +59,7 @@ Options:
   help       Show this help
   version    Show version
 
-Run 'rdf <command> help' for subcommand details.
+Run 'rdf <command> help' for subcommand details ('rdf run help' covers c and x).
 USAGE
 }
 

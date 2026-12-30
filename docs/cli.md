@@ -8,7 +8,7 @@ description: "Reference for the rdf command line: generate, deploy, init, doctor
 # CLI reference
 {: .no_toc }
 
-Run `rdf <command> help` for full options on any command. If `rdf` is not on your
+Run `rdf <command> help` for full options (`rdf run help` covers `rdf c` and `rdf x`). If `rdf` is not on your
 `PATH`, use `bin/rdf` from your checkout or see the
 [Quickstart](quickstart.md#option-a-from-source-recommended).
 
@@ -23,13 +23,16 @@ Run `rdf <command> help` for full options on any command. If `rdf` is not on you
 | `rdf deploy <target>` | Deploy generated output to its destination |
 | `rdf init <path>` | Scaffold a project: `CLAUDE.md`, `.rdf/`, profile reference docs |
 | `rdf profile list\|install\|remove\|status` | Manage active profiles, resolving dependencies |
-| `rdf migrate [path]` | Move a project from `.claude/` and `work-output/` to `.rdf/` |
+| `rdf migrate [path]` | Move a project from `.claude/` and `work-output/` to `.rdf/` (`--dry-run`, or `--all` for every project in the workspace) |
 
 **Targets** for `generate`: `claude-code`, `claude-plugin`, `codex`, `antigravity`,
 `agent-skills`, `agents-md`, `gemini-cli` (legacy), `all`.
 
 **Targets** for `deploy`: `claude-code`, `gemini-cli`, `codex`, `antigravity`,
 `agent-skills`, `agents-md`. All but the first two take `--project-root`.
+
+`rdf generate` also takes `--deploy` to deploy in the same step, with `--rules`, `--lite`
+and `--project-root DIR` as in the table below.
 
 | `rdf deploy` option | Effect |
 |---------------------|--------|
@@ -55,8 +58,8 @@ Run `rdf <command> help` for full options on any command. If `rdf` is not on you
 |---------|--------------|
 | `rdf doctor [path]` | Check project health and convention drift |
 | `rdf state [path]` | Print a JSON project snapshot in under a second, with no model calls |
-| `rdf refresh [path]` | Update `MEMORY.md`, plans and GitHub state from git (`--scope memory\|plan\|github\|all`) |
-| `rdf sync` | Pull emergency edits in `~/.claude/` back to canonical (`--dry-run`) |
+| `rdf refresh [path]` | Update `MEMORY.md`, plans and GitHub state from git (`--scope memory\|plan\|github\|all`, `--dry-run`, `--json`) |
+| `rdf sync` | Pull emergency edits in `~/.claude/` back to canonical (`--dry-run`, `--target ADAPTER`) |
 
 `rdf doctor` takes `--all`, `--json`, `--quiet` and `--scope SCOPE`. The 16 scopes:
 

@@ -34,6 +34,11 @@ anywhere. It works only with files on your machine:
   parent-thread ids, service tier and sandbox kind) and Codex plan quota samples,
   never message content. It is safe to delete, and `--no-cache` skips it.
 
+`rdf peers` and the login expiry checks are local too. `rdf peers` reads the session
+registry, transcripts and the account ids in `.claude.json`. The expiry checks open
+`.credentials.json` for the date and whether a login exists, and never print, store or
+send a token.
+
 `/r-env` (the environment assessment) is the one exception, and only when you
 run it without `--offline`. It then:
 
@@ -50,7 +55,7 @@ run it without `--offline`. It then:
 
 All state RDF creates stays local to your machine:
 
-- `~/.rdf/`: session logs, insights, and lessons-learned you generate
+- `~/.rdf/`: session logs, insights, lessons-learned, account names and the token cache
 - `.rdf/` inside your projects: governance files, work output, memory
 - `~/.claude/` (or equivalent): deployed adapter content
 

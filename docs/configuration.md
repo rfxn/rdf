@@ -28,12 +28,16 @@ live in plain files you can edit.
 | `.rdf/governance/constraints.md` | `/r-init` | Hard limits, which also raise a phase's gate scope |
 | `.rdf/governance/anti-patterns.md` | `/r-init` | Patterns to reject, which can mark paths security-sensitive |
 | `.rdf/governance/ignore.md` | `/r-init` | Paths agents should skip |
+| `.rdf/docs-level` | `rdf init` | How strictly `rdf doctor` checks the README: `floor`, `level-2` or `level-3` |
 | `.rdf/work-output/` | Agents | Session state and agent results |
 | `.git/info/exclude` | `rdf init` | Keeps working files out of commits |
 
 After the code changes, run `/r-refresh` to update governance. It preserves your
 edits. `/r-init --force` deletes `.rdf/governance/`, including the reference docs
 `rdf init` copied there, and starts over.
+
+Machine-wide state sits in `~/.rdf/`: `accounts` and `accounts.default`,
+`lessons-learned.md`, `env-ignore` and `cache/tokens/`.
 
 ## Convention inheritance
 

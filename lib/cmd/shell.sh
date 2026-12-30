@@ -46,6 +46,7 @@ _shell_init() {
     fi
     case "${2:-}" in
         ""|list) "$bin" account list ;;
+        help|-h|--help) "$bin" shell help ;;
         -)  unset RDF_ACCOUNT RDF_CLAUDE_ACCOUNT ;;
         *)  "$bin" account dir "$2" >/dev/null && export RDF_ACCOUNT="$2" RDF_CLAUDE_ACCOUNT="$2" ;;
     esac

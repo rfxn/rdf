@@ -14,13 +14,25 @@
 [New] Claude login expiry, read from the date Claude Code stores (never the tokens): an EXPIRES column in rdf
       account list, rdf attach list and rdf peers (login_expires_at in --json), and a warning in the last 3 days
       or once expired from rdf c, rdf use, rdf account list, rdf doctor and the status line's account segment
+[New] README rebuilt as a landing page: figures in light and dark for the pipeline, first run and sessions, tables in
+      place of prose, and every section of the documentation standard's strictest level
+[New] assets/src: figure sources and build.sh; tests check the committed figures and the README's level
 [New] rdf peers list and rdf use list, so every command that lists takes the same word: rdf account, profile, attach,
       peers and use
 
 -- Bug Fixes --
 
+[Fix] docs: options, exit codes, uninstall steps, state files and repository trees that had drifted from the code
+[Fix] rdf profile status: counts agents and commands instead of printing 6 and 23
+[Fix] rdf use help shows the shell integration help
 [Fix] rdf peers: ACCOUNT is the account the process runs on (its CLAUDE_CONFIG_DIR, from /proc) and no longer the one
       that created the transcript, which was wrong after resuming on another account; macOS still uses the transcript
+
+-- Changes --
+
+[Change] documentation standard 1.1.0 and /r-util-doc-gen: reader journey, figure style, light and dark pairs, the README
+         checks rdf doctor runs, and no invented command output
+[Change] demo walkthrough: labelled illustrative; its commit hashes, pull request and test counts were examples
 
 ## 3.9.5
 

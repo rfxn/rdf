@@ -59,7 +59,8 @@ case that exercises the non-GNU / older-bash path (see `tests/portability.bats`)
 ## Documentation
 
 The README is the landing page, so put detail on a site page. A test holds it under
-900 words, with no paragraph over 40 words and no bullet over 30.
+650 words, with no paragraph over 40 words and no bullet over 30. Another holds it to
+`level-3` of the [documentation standard](reference/documentation-standard.md).
 `docs/` builds the [docs site](https://rfxn.github.io/rdf/) with Jekyll and the
 just-the-docs theme:
 
@@ -67,9 +68,12 @@ just-the-docs theme:
   matter. The `description` becomes its search snippet
 - Link between pages with relative `.md` paths, which work on GitHub and on the site
 - Add new commands to `docs/commands.md`; `rdf doctor` fails until you do
-- Edit diagrams in `assets/`, copy them to `docs/assets/`, and rebuild
-  `social-preview.png` from `social-preview.svg` with `rsvg-convert`. The GitHub social
-  preview is uploaded by hand in the repository settings
+- Edit figures in `assets/src/`, then run `bash assets/src/build.sh`. It writes the light
+  and dark files in `assets/` and the copies the site uses. The `.txt` files are captured
+  terminal output: run the command again instead of editing them
+- After changing `social-preview.svg`, open it in a browser at 1280×640, save it as
+  `assets/social-preview.png` and `docs/assets/social-preview.png`, and upload it by hand
+  in the repository settings
 
 ## Commit and PR process
 

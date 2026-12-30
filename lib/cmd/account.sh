@@ -7,7 +7,6 @@
 # Registered dirs are never re-derived: the macOS keychain entry is keyed to the exact path string.
 _ACCOUNT_HOME="${HOME%/}"
 _ACCOUNT_REGISTRY="${_ACCOUNT_HOME}/.rdf/accounts"
-# rdf_launch (lib/cmd/shell.sh) reads this path directly so a launch costs no rdf call.
 _ACCOUNT_DEFAULT="${_ACCOUNT_REGISTRY}.default"
 _ACCOUNT_PRIMARY_DIR="${_ACCOUNT_HOME}/.claude"
 # The primary row stores a marker, not a path: it always launches with CLAUDE_CONFIG_DIR unset.

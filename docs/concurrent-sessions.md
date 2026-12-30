@@ -67,6 +67,8 @@ rdf progress: -
 message it: SendMessage to "api-retries"
 ```
 
+`rdf attach list` shows the tmux sessions you started with `rdf c -t`, Codex included.
+
 Before you edit files another session may be working on, check here first. To
 coordinate, ask Claude to `SendMessage` to that session's name.
 
