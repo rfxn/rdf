@@ -624,6 +624,10 @@ _check_readme() {
         esac
     fi
 
+    # floor is every project's default, so it only advises; a higher level is a choice
+    local miss="$_FAIL"
+    [[ "$docs_level" != floor ]] || miss="$_WARN"
+
     # --- Floor checks (always run) ---
 
     if [[ ! -f "${path}/README.md" ]]; then
@@ -642,19 +646,19 @@ _check_readme() {
         badge_count="$(grep -cE 'shields\.io|github\.com/.*badge\.svg|img\.shields' "$readme" 2>/dev/null)" || badge_count=0
         _add_result "readme" "$_OK" "badge row detected (${badge_count} badges)"
     else
-        _add_result "readme" "$_FAIL" "badge row not found (no shields.io or GitHub badge URLs)"
+        _add_result "readme" "$miss" "badge row not found (no shields.io or GitHub badge URLs)"
     fi
 
     if grep -qiE '^## ([0-9]+\. +)?Quick Start' "$readme" 2>/dev/null; then
         _add_result "readme" "$_OK" "## Quick Start present"
     else
-        _add_result "readme" "$_FAIL" "## Quick Start section missing"
+        _add_result "readme" "$miss" "## Quick Start section missing"
     fi
 
     if grep -qi '^## .*License' "$readme" 2>/dev/null; then
         _add_result "readme" "$_OK" "## License present"
     else
-        _add_result "readme" "$_FAIL" "## License section missing"
+        _add_result "readme" "$miss" "## License section missing"
     fi
 
     local numbered_count
@@ -662,26 +666,26 @@ _check_readme() {
     if [[ "$numbered_count" -gt 0 ]]; then
         _add_result "readme" "$_OK" "numbered sections (${numbered_count} found)"
     else
-        _add_result "readme" "$_FAIL" "no numbered sections (## N. format expected)"
+        _add_result "readme" "$miss" "no numbered sections (## N. format expected)"
     fi
 
     if grep -qiE '^## ([0-9]+\. +)?Configuration' "$readme" 2>/dev/null; then
         _add_result "readme" "$_OK" "## Configuration present"
     else
-        _add_result "readme" "$_FAIL" "## Configuration section missing"
+        _add_result "readme" "$miss" "## Configuration section missing"
     fi
 
     if grep -qiE '^## ([0-9]+\. +)?Usage' "$readme" 2>/dev/null; then
         _add_result "readme" "$_OK" "## Usage present"
     else
-        _add_result "readme" "$_FAIL" "## Usage section missing"
+        _add_result "readme" "$miss" "## Usage section missing"
     fi
 
     if grep -qiE 'exit.code|exit.status' "$readme" 2>/dev/null && \
        grep -qE '^\|.*\|.*\|' "$readme" 2>/dev/null; then
         _add_result "readme" "$_OK" "exit codes table found"
     else
-        _add_result "readme" "$_FAIL" "exit codes table not found in README"
+        _add_result "readme" "$miss" "exit codes table not found in README"
     fi
 
     # --- Level 2 checks ---

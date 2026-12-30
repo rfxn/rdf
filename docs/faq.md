@@ -119,13 +119,13 @@ installing or updating the plugin.
 Hooks and the status line need `jq` on your `PATH`, and the symlink deploy needs the hooks
 merge. See the [status line reference](context-bar.md).
 
-### `rdf doctor` fails my README
+### `rdf doctor` warns about my README
 
-`rdf doctor` also checks your README against RDF's
+`rdf doctor` compares your README with RDF's
 [documentation standard](https://github.com/rfxn/rdf/blob/main/reference/documentation-standard.md):
-badges, a Quick Start, numbered sections and an exit codes table. An ordinary README fails
-several of those rows, and nothing else depends on them. To check only what RDF set up, run
-`rdf doctor --scope artifacts`.
+badges, a Quick Start, numbered sections and an exit codes table. These are suggestions, and
+nothing else depends on them. To hold a project to the standard, opt in with
+`echo level-2 > .rdf/docs-level`. Missing parts then FAIL.
 
 ### My SSH connection dropped
 

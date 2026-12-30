@@ -1,6 +1,6 @@
 # Documentation Standard
 
-**Version:** 1.1.0
+**Version:** 1.2.0
 **Project:** RDF (rfxn Development Framework)
 **Scope:** README structure, section ordering, SVG asset specifications,
 badge conventions, documentation levels, and companion file requirements
@@ -16,7 +16,8 @@ source of truth for documentation requirements.
 
 Projects declare a documentation level in `.rdf/docs-level` (a single-line
 file containing `floor`, `level-2`, or `level-3`). Default if file absent:
-`floor`. Set by `rdf init` based on project type; manually adjustable.
+`floor`, which `rdf init` writes for every project. `floor` advises: a missing part
+is a WARN. Set `level-2` or `level-3` to opt in, and every missing part is a FAIL.
 
 ```
 echo "level-2" > .rdf/docs-level
@@ -424,9 +425,9 @@ See README.md for installation and configuration.
 ## 9. Enforcement
 
 `rdf doctor --scope readme` validates README structure against the
-project's declared documentation level. All checks at the declared level
-use FAIL severity (not WARN). Checks for levels above the declared level
-are skipped silently.
+project's declared documentation level. At `floor`, a missing part is a WARN.
+At `level-2` or `level-3`, every check up to that level, floor checks included,
+is a FAIL. Checks above the declared level are skipped silently.
 
 The level is read from `.rdf/docs-level`. Default if absent: `floor`.
 

@@ -28,7 +28,7 @@ live in plain files you can edit.
 | `.rdf/governance/constraints.md` | `/r-init` | Hard limits, which also raise a phase's gate scope |
 | `.rdf/governance/anti-patterns.md` | `/r-init` | Patterns to reject, which can mark paths security-sensitive |
 | `.rdf/governance/ignore.md` | `/r-init` | Paths agents should skip |
-| `.rdf/docs-level` | `rdf init` | How strictly `rdf doctor` checks the README: `floor`, `level-2` or `level-3` |
+| `.rdf/docs-level` | `rdf init` | README checks in `rdf doctor`: `floor` (default) warns, `level-2` and `level-3` fail |
 | `.rdf/work-output/` | Agents | Session state and agent results |
 | `.git/info/exclude` | `rdf init` | Keeps working files out of commits |
 

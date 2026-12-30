@@ -446,6 +446,26 @@ FOOMD
     [[ "$output" != *"|FAIL|"* ]] || { echo "$output"; false; }
 }
 
+@test "an ordinary README warns after rdf init, even with bin/<name>; opting in to level-2 makes it fail" {
+    local home p
+    home="$(mktemp -d)"
+    p="${home}/app"
+    mkdir -p "${p}/bin"
+    printf '# app\n\nA small tool.\n' > "${p}/README.md"
+    printf '#!/bin/sh\n' > "${p}/bin/app"
+    git -C "$p" init -q
+    HOME="$home" bash "$RDF_SRC/bin/rdf" init "$p" > /dev/null 2>&1
+    run env HOME="$home" bash "$RDF_SRC/bin/rdf" doctor --scope readme "$p"
+    [ "$status" -eq 0 ] || { echo "$output"; false; }
+    [[ "$output" == *"[WARN]  badge row not found"* ]]
+    [[ "$output" == *"7 WARN, 0 FAIL"* ]]
+    echo level-2 > "${p}/.rdf/docs-level"
+    run env HOME="$home" bash "$RDF_SRC/bin/rdf" doctor --scope readme "$p"
+    [ "$status" -ne 0 ]
+    [[ "$output" == *"[FAIL]  badge row not found"* ]]
+    [[ "$output" == *" 0 WARN, "* ]]
+}
+
 @test "figures match their sources: assets/src/build.sh reproduces every committed SVG" {
     local out f; out="$(mktemp -d)"
     mkdir -p "$out"

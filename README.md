@@ -186,7 +186,7 @@ RDF governs [APF](https://github.com/rfxn/advanced-policy-firewall),
 |---------|---------|
 | `/r-start` shows no governance | Run `/r-init` in the project |
 | A blank status line | Install `jq` and merge the [hooks](https://rfxn.github.io/rdf/quickstart.html#option-a-from-source-recommended) |
-| `rdf doctor` fails your README | It checks RDF's [README standard](https://rfxn.github.io/rdf/faq.html#rdf-doctor-fails-my-readme) |
+| `rdf doctor` warns about your README | Optional: those are [RDF's README suggestions](https://rfxn.github.io/rdf/faq.html#rdf-doctor-warns-about-my-readme) |
 | Your SSH connection dropped | `rdf attach`, if you launched with `-t` |
 
 More in the [FAQ](https://rfxn.github.io/rdf/faq.html).

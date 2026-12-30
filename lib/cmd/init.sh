@@ -647,16 +647,11 @@ _init_one() {
 
     # 3b. Documentation level
     if [[ ! -f "${rdf_dir}/docs-level" ]]; then
-        # Infer default: products (files/<name> or bin/<name>) → level-2, libraries → floor
-        local default_level="floor"
-        if [[ -f "${path}/files/${name}" ]] || [[ -f "${path}/bin/${name}" ]]; then
-            default_level="level-2"
-        fi
         if [[ "$dry_run" -eq 1 ]]; then
-            rdf_log "  WOULD CREATE: .rdf/docs-level (${default_level})"
+            rdf_log "  WOULD CREATE: .rdf/docs-level (floor)"
         else
-            echo "$default_level" > "${rdf_dir}/docs-level"
-            rdf_log "  created .rdf/docs-level (${default_level})"
+            echo floor > "${rdf_dir}/docs-level"
+            rdf_log "  created .rdf/docs-level (floor)"
         fi
     fi
 

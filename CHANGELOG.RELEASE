@@ -33,6 +33,8 @@
 
 [Change] documentation standard 1.1.0 and /r-util-doc-gen: reader journey, figure style, light and dark pairs, the README
          checks rdf doctor runs, and no invented command output
+[Change] rdf doctor: README checks WARN by default; they FAIL only where .rdf/docs-level is level-2 or level-3
+[Change] rdf init: always writes docs-level floor, where a project with bin/<name> or files/<name> used to get level-2
 [Change] demo walkthrough: labelled illustrative; its commit hashes, pull request and test counts were examples
 
 ## 3.9.5
