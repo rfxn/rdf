@@ -9,14 +9,14 @@ source "${RDF_LIBDIR}/cmd/account.sh"
 
 _attach_usage() {
     cat <<'USAGE'
-Usage: rdf attach [NAME | -l|--list]
+Usage: rdf attach [NAME | list]
 
 Return to a session started with rdf c --tmux or rdf x --tmux, for example after a
 dropped connection. Any other terminal still attached to it is detached.
 
   NAME         the session to attach. Without it: the only session, or the only
                detached one; otherwise the list
-  -l, --list   list sessions: name, tool (claude, codex), account (- = none picked),
+  list         list sessions: name, tool (claude, codex), account (- = none picked),
                when the account's Claude login expires (time left), state
                (attached, detached, exited), start time, directory, title
 
@@ -74,6 +74,9 @@ _tmux_check_name() {
         ""|-*|*[!A-Za-z0-9_-]*)
             echo "rdf: error: bad session name: '$1' (letters, digits, - and _; not starting with -)" >&2
             exit 2 ;;
+        list|help)
+            echo "rdf: error: '$1' cannot be a session name; rdf attach $1 already means something" >&2
+            exit 2 ;;
     esac
 }
 
@@ -103,7 +106,7 @@ _tmux_auto_name() {
     base="${base//[^A-Za-z0-9_-]/-}"
     base="${base#"${base%%[!-]*}"}"
     name="${base:=rdf}"
-    while _tmux_find "$name"; do
+    while [[ "$name" == list || "$name" == help ]] || _tmux_find "$name"; do
         n=$((n + 1))
         name="${base}-${n}"
     done
@@ -229,7 +232,7 @@ cmd_attach() {
     case "${1:-}" in
         help|--help|-h) _attach_usage; return 0 ;;
     esac
-    [[ $# -le 1 ]] || { echo "rdf: error: usage: rdf attach [NAME | --list]" >&2; exit 2; }
+    [[ $# -le 1 ]] || { echo "rdf: error: usage: rdf attach [NAME | list]" >&2; exit 2; }
     _tmux_require
     while IFS='|' read -r pane rc clients who name; do
         [[ -n "$name" ]] || continue
@@ -238,10 +241,14 @@ cmd_attach() {
             idle="$name"; n_idle=$((n_idle + 1))
         fi
     done < <(_tmux_sessions)
+    case "${1:-}" in
+        list)
+            if [[ "$n_all" -eq 0 ]]; then echo "No sessions. Start one with: rdf c --tmux"; else _tmux_list; fi
+            return 0 ;;
+        -*) echo "rdf: error: unknown option: $1 (usage: rdf attach [NAME | list])" >&2; exit 2 ;;
+    esac
     [[ "$n_all" -gt 0 ]] || rdf_die "no sessions; start one with: rdf c --tmux"
     case "${1:-}" in
-        -l|--list) _tmux_list; return 0 ;;
-        -*) echo "rdf: error: unknown option: $1 — run 'rdf attach help'" >&2; exit 2 ;;
         "")
             if [[ "$n_all" -eq 1 ]]; then
                 name="$all"
@@ -254,7 +261,7 @@ cmd_attach() {
             fi ;;
         *) name="$1" ;;
     esac
-    _tmux_find "$name" || rdf_die "no session named ${name} — run 'rdf attach --list'"
+    _tmux_find "$name" || rdf_die "no session named ${name} — run 'rdf attach list'"
     if [[ -n "$_TMUX_EXIT" ]]; then
         _tmux_finish "$_TMUX_ID"
         return

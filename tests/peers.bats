@@ -126,6 +126,16 @@ _fixture() {
     for l in "${lines[@]}"; do [ "${#l}" -le 120 ]; done
 }
 
+@test "peers list is peers without a name, with the same options, and takes no name" {
+    _fixture
+    want="$(_out peers --json | jq -c 'map(del(.started_at))')"
+    [ "$(_out peers list --json | jq -c 'map(del(.started_at))')" = "$want" ]
+    [ "$(jq 'length' <<< "$want")" -eq 2 ]
+    run _rdf peers list alpha
+    [ "$status" -eq 2 ]
+    [[ "$output" == *"unexpected argument: alpha"* ]]
+}
+
 @test "Linux: a live pid whose procStart does not match /proc is omitted" {
     [ -r /proc/self/stat ] || skip "no /proc: liveness is kill -0 only"
     _fixture

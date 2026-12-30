@@ -14,8 +14,8 @@ of ~/.bashrc or ~/.zshrc (a later alias or function named rdf wins):
   eval "$(rdf shell init)"
 
   rdf use <name>   use account <name> for rdf run, rdf c, rdf x and rdf review
-                   in this shell; 'rdf use -' clears it, 'rdf use' alone lists
-                   accounts
+                   in this shell; 'rdf use -' clears it, 'rdf use list' (or
+                   no name) lists accounts
   completion       rdf subcommands and options, @accounts, account names and rdf
                    attach sessions (zsh: needs compinit)
 
@@ -41,11 +41,11 @@ _shell_init() {
         return
     fi
     if [ "$#" -gt 2 ]; then
-        echo "rdf: error: usage: rdf use [<name> | -]" >&2
+        echo "rdf: error: usage: rdf use [<name> | list | -]" >&2
         return 2
     fi
     case "${2:-}" in
-        "") "$bin" account list ;;
+        ""|list) "$bin" account list ;;
         -)  unset RDF_ACCOUNT RDF_CLAUDE_ACCOUNT ;;
         *)  "$bin" account dir "$2" >/dev/null && export RDF_ACCOUNT="$2" RDF_CLAUDE_ACCOUNT="$2" ;;
     esac
@@ -113,9 +113,9 @@ function _rdf_complete {
                     *) words="--effort -m -o -C -f --write - --" ;;
                 esac ;;
             attach)
-                [ "$COMP_CWORD" -eq 2 ] && words="$(command tmux -L rdf list-sessions -F '#{session_name}' 2>/dev/null) --list" ;;  # no server = no names
+                [ "$COMP_CWORD" -eq 2 ] && words="$(command tmux -L rdf list-sessions -F '#{session_name}' 2>/dev/null) list" ;;  # no server = no names
             use)
-                [ "$COMP_CWORD" -eq 2 ] && words="$(_rdf_accounts) -" ;;
+                [ "$COMP_CWORD" -eq 2 ] && words="$(_rdf_accounts) list -" ;;
             account)
                 if [ "$COMP_CWORD" -eq 2 ]; then words="add list link remove default primary dir help"
                 else
@@ -127,7 +127,8 @@ function _rdf_complete {
                     esac
                 fi ;;
             peers)
-                words="--here --json" ;;
+                words="--here --json"
+                [ "$COMP_CWORD" -ne 2 ] || words="list $words" ;;
             shell)
                 [ "$COMP_CWORD" -eq 2 ] && words="init help" ;;
             tokens)

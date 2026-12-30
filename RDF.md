@@ -117,7 +117,7 @@ rdf/                                 # Repository root
 |       |-- run.sh                   # rdf run, rdf c, rdf x, rdf review -> launch a tool for an account
 |       |-- tmux.sh                  # rdf run --tmux, rdf attach -> sessions that survive a dropped connection
 |       |-- account.sh               # rdf account <add|list|link|remove|default|primary|dir>
-|       |-- peers.sh                 # rdf peers [<name>] [--here] [--json] -> live sessions on every account
+|       |-- peers.sh                 # rdf peers [list|<name>] [--here] [--json] -> live sessions on every account
 |       |-- shell.sh                 # rdf shell init -> rdf function (rdf use) and tab completion
 |       +-- github.sh                # rdf github <setup|sync-labels|ecosystem-init|ecosystem-add>
 |

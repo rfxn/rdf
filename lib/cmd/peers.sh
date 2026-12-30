@@ -77,12 +77,13 @@ _PEERS_LIST_KEYS='{name, account, pid, session_id, status, mode, started_at, cwd
 
 _peers_usage() {
     cat <<'USAGE'
-Usage: rdf peers [<name>] [--here] [--json]
+Usage: rdf peers [list | <name>] [--here] [--json]
 
 Show the live Claude Code sessions on this machine, on every rdf account, and
 what each one is working on. Read-only: it reads Claude Code's session registry
 and transcripts and writes nothing.
 
+  list     Every session; the same as no argument
   <name>   Card for one session (exact name, else a unique prefix): pid, cwd,
            last prompt and reply, recent files, RDF progress files
   --here   Only sessions in this repo (git toplevel, else the current dir)
@@ -393,14 +394,15 @@ _peers_card() {
 
 # cmd_peers args: list live Claude Code sessions on every account; read-only
 cmd_peers() {
-    local name="" here=0 json=0 arg top="" rows
+    local name="" here=0 json=0 arg top="" rows listed=0
+    [[ "${1:-}" != list ]] || { listed=1; shift; }
     for arg in "$@"; do
         case "$arg" in
             --here) here=1 ;;
             --json) json=1 ;;
             help|--help|-h) _peers_usage; return 0 ;;
             -*) _peers_usage_error "unknown option: ${arg}" ;;
-            *)  [[ -z "$name" ]] || _peers_usage_error "unexpected argument: ${arg}"
+            *)  [[ -z "$name" && "$listed" -eq 0 ]] || _peers_usage_error "unexpected argument: ${arg}"
                 name="$arg" ;;
         esac
     done

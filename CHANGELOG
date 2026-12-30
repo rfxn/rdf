@@ -8,12 +8,14 @@
       dropped connection; own tmux server (tmux -L rdf) with extended keys, passthrough, focus events, clipboard and
       mouse set for Claude Code on top of ~/.tmux.conf; every pane gets the launching shell's environment and the
       picked account; the tool's last screen and exit status come back to the terminal
-[New] rdf attach [NAME] [--list]: return to one of those sessions, or see its last screen if the tool has exited;
+[New] rdf attach [NAME | list]: return to one of those sessions, or see its last screen if the tool has exited;
       tab completion of session names; the list, the messages and the tmux status line name each session's tool
       (claude, codex) and account
 [New] Claude login expiry, read from the date Claude Code stores (never the tokens): an EXPIRES column in rdf
-      account list, rdf attach --list and rdf peers (login_expires_at in --json), and a warning in the last 3 days
+      account list, rdf attach list and rdf peers (login_expires_at in --json), and a warning in the last 3 days
       or once expired from rdf c, rdf use, rdf account list, rdf doctor and the status line's account segment
+[New] rdf peers list and rdf use list, so every command that lists takes the same word: rdf account, profile, attach,
+      peers and use
 
 -- Bug Fixes --
 

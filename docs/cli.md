@@ -72,9 +72,9 @@ state-helpers  content-drift  doc-stats  readme  doc-truth  harness  env
 | `rdf run claude\|codex [@account] [mode]` | Launch a tool for an account |
 | `rdf c`, `rdf x` | Short for `rdf run claude` and `rdf run codex` |
 | `rdf c --tmux[=NAME]`, `rdf c -t` | Launch in a tmux session that survives a dropped connection |
-| `rdf attach [NAME] [--list]` | Return to one of those sessions |
+| `rdf attach [NAME \| list]` | Return to one of those sessions, or list them |
 | `rdf review [@account] PROMPT` | Run a read-only `codex exec` review |
-| `rdf use <name>\|-` | Set the account for this shell (needs `rdf shell init`) |
+| `rdf use <name>\|list\|-` | Set the account for this shell (needs `rdf shell init`) |
 | `rdf account add\|list\|link\|remove\|default\|primary\|dir` | Manage accounts that share projects, memory and config |
 | `rdf shell init` | Print the `rdf` shell function and bash and zsh completion |
 
@@ -84,7 +84,7 @@ See [Launchers and accounts](accounts.md).
 
 | Command | What it does |
 |---------|--------------|
-| `rdf peers [<name>] [--here] [--json]` | Live Claude Code sessions on every account and what each is doing |
+| `rdf peers [list \| <name>] [--here] [--json]` | Live Claude Code sessions on every account and what each is doing |
 
 | `rdf peers` option | Effect |
 |--------------------|--------|

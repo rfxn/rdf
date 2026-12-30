@@ -111,6 +111,8 @@ declare -F | cut -d" " -f3 | grep -v "^_rdf_"; type -t claude; type -t codex; co
     [ "${lines[5]}" = "CFG=unset ACCT=work SANDBOX=unset ARGS=" ]
     [ "${lines[6]}" = "CFG=${P} ACCT=personal SANDBOX=unset ARGS=" ]
     [[ "$output" == *"personal"*"${P}"* ]]
+    run _sh '[ "$(rdf use list)" = "$(rdf use)" ] && rdf use work && rdf use list | grep -c "^\* work " && echo "$RDF_ACCOUNT"'
+    [ "$output" = $'1\nwork' ]
     run _sh 'rdf use work; rdf use - extra; echo "rc=$? ${RDF_ACCOUNT-unset}"'
     [[ "${lines[0]}" == *"usage: rdf use"* ]]
     [ "${lines[1]}" = "rc=2 work" ]
@@ -187,9 +189,15 @@ _rdf_complete rdf p @; printf "%s|" "${COMPREPLY[@]}"; echo'
     run _comp 2 rdf attach a
     [ "$output" = $'app\napi' ]
     run _comp 2 rdf attach --
-    [ "$output" = "--list" ]
+    [ "$output" = "" ]
+    run _comp 2 rdf attach l
+    [ "$output" = "list" ]
+    run _comp 2 rdf peers ""
+    [ "$output" = $'list\n--here\n--json' ]
+    run _comp 3 rdf peers list ""
+    [ "$output" = $'--here\n--json' ]
     run _comp 2 rdf use ""
-    [ "$output" = $'work\npersonal\n-' ]
+    [ "$output" = $'work\npersonal\nlist\n-' ]
     run _comp 3 rdf use work ""
     [ "$output" = "" ]
     run _comp 3 rdf account default ""

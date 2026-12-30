@@ -65,7 +65,7 @@ rdf c -t -y              # session named after the directory: api, then api-2, .
 rdf c --tmux=billing     # your own name; if billing is running, attaches to it
 rdf attach               # after a drop: back to the only detached session
 rdf attach billing       # back to that one, taking it over from a stale terminal
-rdf attach --list        # name, tool, account, login time left, state, start time, ...
+rdf attach list          # name, tool, account, login time left, state, start time, ...
 ```
 
 It needs tmux 3.2 or later. To leave a session running, press your tmux prefix and
@@ -144,7 +144,7 @@ RDF takes the first of these that is set:
 | Order | Source | Scope |
 |-------|--------|-------|
 | 1 | `@name` on the command line | One run |
-| 2 | `rdf use <name>` (sets `RDF_ACCOUNT`) | This shell. `rdf use -` clears it, and `rdf use` alone lists accounts |
+| 2 | `rdf use <name>` (sets `RDF_ACCOUNT`) | This shell. `rdf use -` clears it, and `rdf use list` lists accounts |
 | 3 | `rdf account default <name>` | Every launch. `rdf account default -` clears it |
 | 4 | None | The environment stays as it is |
 
@@ -181,7 +181,7 @@ the login, never the tokens, and shows it here:
 | Where | What you see |
 |-------|--------------|
 | `rdf account list` | `EXPIRES`: `21d (Jan 20)`, or `expired` |
-| `rdf attach --list`, `rdf peers` | `EXPIRES`: `21d`, `30h`, or `expired` |
+| `rdf attach list`, `rdf peers` | `EXPIRES`: `21d`, `30h`, or `expired` |
 | `rdf c`, `rdf use <name>`, `rdf account list`, `rdf doctor` | A warning in the last 3 days, and once it has expired |
 | [Status line](context-bar.md) | `👤 work login 30h` in the last 3 days, then `login expired` |
 

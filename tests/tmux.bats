@@ -79,7 +79,7 @@ teardown() {
     _drop a
     _until _clients my-app 0
     kill -0 "$pid"
-    run _rdf attach --list
+    run _rdf attach list
     [ "$status" -eq 0 ]
     [[ "${lines[1]}" =~ ^my-app\ claude\ -\ +-\ +detached\ .*\ ~/my\.app\  ]]
     _term b
@@ -167,13 +167,22 @@ teardown() {
     _see c "UP pid"
     _see c "[three] claude 0:"
     _in split-window -t =one: "sleep 30"
-    run _rdf attach --list
+    run _rdf attach list
     [[ "${lines[0]}" =~ ^NAME\ +TOOL\ +ACCOUNT\ +EXPIRES\ +STATE\ +STARTED\ +DIRECTORY\ +TITLE$ ]]
     [[ "$output" =~ one\ +claude\ +personal\ +9d\ +attached ]]
     [[ "$output" =~ two\ +codex\ +work\ +-\ +attached ]]
     [[ "$output" =~ three\ +claude\ +-\ +-\ +attached ]]
     _in detach-client -s =one
     _see a "one (claude @personal) is still running; return to it with: rdf attach one"
+}
+
+@test "a directory called list gives a session that rdf attach can reach" {
+    W="${HOME}/list"
+    mkdir -p "$W"
+    _term a
+    _type a "$RDF c -t"
+    _see a "UP pid"
+    [ "$(_in list-sessions -F '#{session_name}')" = list-2 ]
 }
 
 @test "--tmux=NAME: attaches when running, says so, survives a rename; detaching names the way back; an exited one is replaced" {
@@ -197,7 +206,7 @@ teardown() {
     sleep 0.3
     _in send-keys -t =ivy: C-d
     sleep 0.3
-    run _rdf attach --list
+    run _rdf attach list
     [[ "${lines[1]}" =~ ^ivy\ +claude\ -\ +-\ +exited\  ]]
     _type b "clear; $RDF c --tmux=ivy again"
     _see b "ARGS=again|"
@@ -299,6 +308,17 @@ teardown() {
         [ "$status" -eq 2 ]
         [[ "$output" == *"bad session name: '${n}'"* ]]
     done
+    for n in list help; do
+        run _rdf c "--tmux=${n}"
+        [ "$status" -eq 2 ]
+        [[ "$output" == *"'${n}' cannot be a session name"* ]]
+    done
+    run _rdf attach list
+    [ "$status" -eq 0 ]
+    [ "$output" = "No sessions. Start one with: rdf c --tmux" ]
+    run _rdf attach --list
+    [ "$status" -eq 2 ]
+    [[ "$output" == *"unknown option: --list (usage: rdf attach [NAME | list])"* ]]
     run _rdf c -t
     [ "$status" -eq 2 ]
     [[ "$output" == *"--tmux needs a terminal"* ]]
