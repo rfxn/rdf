@@ -117,9 +117,62 @@ _governed() {
     chmod -R u+w "$root"
     [ "$status" -eq 0 ]
     [ -f "$P/.rdf/governance/reference/profile-python.md" ]
+    chmod -R a-w "$root"
     PATH="$root/bin:$PATH" run rdf mode security "$P"
+    chmod -R u+w "$root"
     [ "$status" -eq 0 ]
     [ -s "$P/.rdf/governance/mode.md" ]
+    # the project's copies stay writable, whoever runs this
+    [ -z "$(find "$P/.rdf" ! -perm -200)" ]
+}
+
+@test "rdf mode changes nothing without an index that can name the mode" {
+    command mkdir -p "$P/.rdf/governance/reference"
+    run bash "$RDF" mode security "$P"
+    [ "$status" -eq 1 ]
+    [[ "$output" == *"/r-init"* ]]
+    [ "$(ls "$P/.rdf/governance")" = reference ]
+    printf '# Governance Index\n' > "$P/.rdf/governance/index.md"
+    run bash "$RDF" mode security "$P"
+    [ "$status" -eq 1 ]
+    [ ! -e "$P/.rdf/governance/mode.md" ]
+}
+
+@test "rdf mode and rdf profile apply replace a symlink instead of writing through it" {
+    _governed
+    command mkdir -p "$P/.rdf/governance/reference"
+    printf 'keep\n' > "$TEST_TMP/victim"
+    ln -s "$TEST_TMP/victim" "$P/.rdf/governance/mode.md"
+    ln -s "$TEST_TMP/victim" "$P/.rdf/governance/reference/profile-python.md"
+    bash "$RDF" mode security "$P"
+    bash "$RDF" profile apply "$P"
+    [ "$(cat "$TEST_TMP/victim")" = keep ]
+    [ ! -L "$P/.rdf/governance/mode.md" ]
+}
+
+@test "rdf profile apply again drops profiles that no longer match" {
+    bash "$RDF" profile apply --type rust "$P"
+    bash "$RDF" profile apply "$P"
+    [ ! -e "$P/.rdf/governance/reference/profile-rust.md" ]
+    [ -f "$P/.rdf/governance/reference/profile-python.md" ]
+}
+
+@test "detection skips ignored files in a subdirectory and in a git worktree" {
+    command rm -f "$P/requirements.txt"
+    command mkdir -p "$P/api/.venv"
+    printf 'module x\n' > "$P/api/go.mod"
+    printf 'x\n' > "$P/api/.venv/a.py"
+    printf '.venv/\n*.php\n' > "$P/.gitignore"
+    git -C "$P" add .gitignore api/go.mod
+    git -C "$P" -c user.email=t@t -c user.name=t commit -qm x
+    run bash "$RDF" profile apply "$P/api"
+    [[ "$output" == *"applied: core, go" ]]
+    git -C "$P" worktree add -q "$TEST_TMP/wt"
+    printf 'x\n' > "$TEST_TMP/wt/a.php"
+    run bash "$RDF" profile apply "$TEST_TMP/wt/api"
+    [[ "$output" == *"applied: core, go" ]]
+    run bash "$RDF" profile apply "$TEST_TMP/wt"
+    [[ "$output" != *php* ]]
 }
 
 @test "every governed agent reads mode.md, in the canonical text and in the plugin" {
@@ -140,5 +193,26 @@ _governed() {
     done
     for d in "$RDF_SRC/canonical/commands/r-mode.md" "$RDF_SRC/adapters/claude-plugin/output/skills/r-mode/SKILL.md"; do
         grep -q '^rdf mode ' "$d"
+    done
+}
+
+@test "a mode's checks hold at any scope, tier or execution mode, at full depth" {
+    local d="$RDF_SRC/canonical/agents/dispatcher.md" t="$RDF_SRC/canonical/reference/tiers.md" formula
+    formula='max(mode_floor, security_floor, min(scope_gate, tier_cap))'
+    grep -qF "$formula" "$d"
+    [ "$(grep -cF "$formula" "$t")" -eq 2 ]
+    ! grep -F 'max(security_floor, min(scope_gate' "$d" "$t" || false
+    tr -s '\n ' ' ' < "$d" | grep -q 'whatever the scope, the tier or the execution mode'
+    grep -q 'Gate 3 in that floor means sentinel-full' "$d"
+    grep -q 'dispatches the floor' "$d"
+    grep -q 'No mode is set' "$RDF_SRC/canonical/agents/reviewer.md"
+}
+
+@test "the mode survives a refresh, reaches the dispatcher, and is named to the user up front" {
+    local c
+    tr '\n' ' ' < "$RDF_SRC/canonical/commands/r-refresh.md" | grep -q 'Keep the `- Mode:`   line as it is, and leave `mode.md` alone'
+    grep -q '^MODE_RULES: ' "$RDF_SRC/canonical/commands/r-build.md"
+    for c in r-spec r-plan r-build; do
+        grep -q 'set until you run `/r-mode dev`' "$RDF_SRC/canonical/commands/$c.md" || { echo "$c"; false; }
     done
 }

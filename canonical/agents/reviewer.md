@@ -172,7 +172,7 @@ files, code-class defaults govern.
 
 ### Early-Exit Rubric (skip Pass 3)
 
-When ALL four conditions below are satisfied, skip Pass 3 (Security)
+When ALL five conditions below are satisfied, skip Pass 3 (Security)
 and emit the `pass_3_skipped` verdict marker in the report:
 
 1. **Pass 1 clean** — Pass 1 (Anti-Slop) produced zero MUST-FIX or
@@ -188,7 +188,10 @@ and emit the `pass_3_skipped` verdict marker in the report:
    `governance/anti-patterns.md` as security-sensitive; or the
    dispatcher marked the phase `scope:sensitive`.
 
-ALL four conditions must hold. If any condition fails, Pass 3
+5. **No mode is set** — `.rdf/governance/mode.md` does not exist. A mode
+   may raise any pass, so a review under one is always complete.
+
+ALL five conditions must hold. If any condition fails, Pass 3
 runs normally.
 
 Report format when Early-Exit applies:
@@ -198,7 +201,7 @@ Report format when Early-Exit applies:
     **Target:** [diff or branch]
     **Verdict:** APPROVE | MUST-FIX | CONCERNS
     **pass_3_skipped: true**
-    **early_exit_reason:** all four Early-Exit conditions met
+    **early_exit_reason:** all five Early-Exit conditions met
 
     ### Pass 1: Anti-Slop
     - [CLEAN] {details}
@@ -304,8 +307,10 @@ protocol. CLEAN findings and INFORMATIONAL-level findings are exempt.
 - Be specific — "this could be a problem" is not useful;
   "line 42 of auth.py passes unsanitized user input to SQL query" is
 - Every finding needs a "Why" and a suggested fix or alternative
-- If .rdf/governance/mode.md exists, read it first: apply its Reviewer Focus,
-  its extra checks and the severities it sets
+- If .rdf/governance/mode.md exists, read it first. In sentinel mode, apply
+  its Reviewer Focus, its extra checks and the severities it sets. In
+  challenge mode, use only its focus topics and evidence rules: the passes
+  it lists are for finished code
 - Read code by the ladder in `reference/read-discipline.md`: locate first
   (`grep -n`, glob, or the LSP tool when active), read files under 400
   lines whole, map or window larger ones (200-250 lines around the target),

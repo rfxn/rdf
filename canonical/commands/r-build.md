@@ -174,7 +174,8 @@ execution produces non-deterministic display order (e.g. Phase 1,
     anti-patterns.md, architecture.md
 - Read the current operational mode (if `.rdf/governance/index.md`
   has a Mode field other than "development"). Its rules are in
-  `.rdf/governance/mode.md`
+  `.rdf/governance/mode.md`. Tell the user before dispatching: "Mode: {mode},
+  set until you run `/r-mode dev`."
 
 ### 5. Assemble Dispatch Payload
 

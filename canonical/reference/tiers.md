@@ -38,7 +38,7 @@ auto-selects. On a bare Enter the prompt defaults to `[1] full`.
 
 The tier acts as a **Tier Cap**: a ceiling applied *after* the dispatcher's
 existing scope→gate selection, but the Security floor below always wins.
-Effective gate set is `max(security_floor, min(scope_gate, tier_cap))` — the
+Effective gate set is `max(mode_floor, security_floor, min(scope_gate, tier_cap))` — the
 cap only *removes* ceremony (security floor aside), never adds it. It can
 never raise a `scope:docs` phase's gates, and it can never lower gates below
 the security floor.
@@ -50,13 +50,18 @@ the security floor.
   matrix (run the single regression test), skip Gate 4, skip the End-of-Plan
   Sentinel. The engineer MUST land the failing test first (red→green).
 
+### Mode floor
+
+When a mode is set (`/r-mode`), its minimum gates run whatever the tier: see
+Operational Mode in the dispatcher.
+
 ### Security floor (overrides the cap — non-negotiable)
 
 The Security floor evaluates FIRST and the cap NEVER applies against it. When
 the dispatcher marks a phase `scope:sensitive`, OR any changed file matches the
 security-sensitive indicators, `bugfix`/`quick-plan` still run Gate 2 and a
 sentinel-full (3-pass, Security included) pass regardless of tier. Effective
-selection is `max(security_floor, min(scope_gate, tier_cap))`.
+selection is `max(mode_floor, security_floor, min(scope_gate, tier_cap))`.
 
 The indicator list is **reused verbatim** from the reviewer Early-Exit Rubric
 (`reviewer.md:183-187`) — do NOT define a second list:

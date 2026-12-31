@@ -21,7 +21,8 @@ Subcommands:
   apply [PATH] [--type LIST]
                          Write a project's profile rules to its
                          .rdf/governance/reference/ (default: detect the
-                         stack in the current directory). /r-init runs this
+                         stack in the current directory). Replaces the
+                         rules it wrote before. /r-init runs this
 
 Examples:
   rdf profile list
@@ -268,11 +269,12 @@ _profile_apply() {
 
     ref="${path}/.rdf/governance/reference"
     command mkdir -p "$ref"
+    command rm -f "$ref"/profile-*.md
     [[ "$types" == minimal ]] || all="core,${types}"
     for p in ${all//,/ }; do
         f="${RDF_HOME}/profiles/${p}/governance-template.md"
         [[ -f "$f" ]] || { rdf_warn "no rules for profile '${p}'"; continue; }
-        command cp -f "$f" "${ref}/profile-${p}.md"
+        command cp "$f" "${ref}/profile-${p}.md"
     done
     _copy_reference_docs "$path" "$types" 0
     command chmod -R u+w "$ref"  # a plugin's copy can be read-only

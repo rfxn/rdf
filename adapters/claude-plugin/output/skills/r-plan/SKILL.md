@@ -175,6 +175,8 @@ Extract:
 
 If `.rdf/governance/mode.md` exists, read it first and follow its Planner
 Behavior: it says what this kind of work starts from.
+If a mode other than `development` is set, tell the user before anything else:
+"Mode: {mode}, set until you run `/rdf:r-mode dev`."
 
 Before writing any phase, read every file that will be touched.
 Collect:

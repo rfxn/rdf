@@ -79,25 +79,21 @@ cmd_mode() {
     fi
 
     row="$(_mode_row "$name")" || rdf_die "unknown mode: ${name} — run 'rdf mode list'"
-    [[ -d "$gov" ]] || rdf_die "no governance in ${path} — run /r-init there first"
+    [[ -f "${gov}/index.md" ]] || rdf_die "no governance index in ${path} — run /r-init there first"
+    command grep -q '^- Mode:' "${gov}/index.md" || rdf_die "no 'Mode:' line in ${gov}/index.md — run /r-refresh to add it"
     name="${row%%|*}"
     dir="${row#*|}"; dir="${dir%%|*}"
     old="$(_mode_current "$gov")"
 
-    if [[ "$name" == development ]]; then
-        command rm -f "${gov}/mode.md"
-    else
-        rdf_require_file "${RDF_HOME}/modes/${dir}/context.md" "mode rules"
-        command cp -f "${RDF_HOME}/modes/${dir}/context.md" "${gov}/mode.md"
+    rdf_require_file "${RDF_HOME}/modes/${dir}/context.md" "mode rules"
+    command rm -f "${gov}/mode.md"
+    if [[ "$name" != development ]]; then
+        command cp "${RDF_HOME}/modes/${dir}/context.md" "${gov}/mode.md"
         command chmod u+w "${gov}/mode.md"  # a plugin's copy can be read-only
     fi
-    if [[ -f "${gov}/index.md" ]] && command grep -q '^- Mode:' "${gov}/index.md"; then
-        tmp="$(command mktemp "${gov}/.index.XXXXXX")"
-        command sed "s/^- Mode:.*/- Mode: ${name}/" "${gov}/index.md" > "$tmp"
-        command cat "$tmp" > "${gov}/index.md"
-        command rm -f "$tmp"
-    else
-        rdf_warn "no 'Mode:' line in ${gov}/index.md — run /r-refresh to add it"
-    fi
+    tmp="$(command mktemp "${gov}/.index.XXXXXX")"
+    command sed "s/^- Mode:.*/- Mode: ${name}/" "${gov}/index.md" > "$tmp"
+    command cat "$tmp" > "${gov}/index.md"
+    command rm -f "$tmp"
     rdf_log "mode: ${old} -> ${name}"
 }

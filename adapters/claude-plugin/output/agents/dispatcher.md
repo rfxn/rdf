@@ -347,7 +347,8 @@ indicators — **reuse the reviewer Early-Exit Rubric list verbatim**
 `governance/anti-patterns.md` — then the tier cap MUST NOT reduce Gate 3 below
 sentinel-full (3-pass, Security included) and MUST NOT skip Gate 2, regardless
 of tier. Effective selection is
-`max(security_floor, min(scope_gate, tier_cap))`. Rationale: the 3.3.0 C1 RCE
+`max(mode_floor, security_floor, min(scope_gate, tier_cap))` (mode_floor:
+see Operational Mode). Rationale: the 3.3.0 C1 RCE
 fix was a single-file change matching the `bugfix` heuristic exactly — a tier
 must never let a security patch skip the Security pass.
 
@@ -370,8 +371,12 @@ scope:docs phase's gates, and it can never lower below the security floor. If
 When `.rdf/governance/mode.md` exists (in a worktree dispatch, under
 `PROJECT_ROOT_MAIN`), apply its Quality Gate Overrides after the tier cap:
 
-- Its minimum gates are a floor. They run whatever the scope or the tier, so
-  effective selection is `max(mode_floor, security_floor, min(scope_gate, tier_cap))`.
+- Its minimum gates are a floor. They run whatever the scope, the tier or the
+  execution mode, so effective selection is
+  `max(mode_floor, security_floor, min(scope_gate, tier_cap))`.
+- Gate 3 in that floor means sentinel-full (3-pass, Security included), never
+  sentinel-lite. A `[serial-context]` phase dispatches the floor's gates too.
+- A gate it elevates, or adds a requirement to, runs.
 - A finding it calls MUST-FIX or blocking blocks the phase.
 - An evidence requirement sends a finding or a phase result back until it is met.
 - It never removes a gate.

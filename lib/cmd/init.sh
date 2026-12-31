@@ -48,7 +48,7 @@ _has_files() {
     local pattern="$2"
     local listing
 
-    if [[ -d "${path}/.git" ]]; then
+    if git -C "$path" rev-parse --is-inside-work-tree >/dev/null 2>&1; then  # also true in a subdirectory or a linked worktree
         # --cached --others --exclude-standard: tracked + untracked-but-not-ignored —
         # a repo initialised before its first commit still detects its sources
         listing="$(git -C "$path" ls-files --cached --others --exclude-standard -- "$pattern" 2>/dev/null)" || return 1  # stderr/rc: not a git repo is safe
@@ -67,7 +67,7 @@ _has_real_ts_files() {
     local path="$1"
     local listing
 
-    if [[ -d "${path}/.git" ]]; then
+    if git -C "$path" rev-parse --is-inside-work-tree >/dev/null 2>&1; then  # also true in a subdirectory or a linked worktree
         # --cached --others --exclude-standard mirrors _has_files: an untracked
         # app.ts in a not-yet-committed repo still activates the profile
         listing="$(git -C "$path" ls-files --cached --others --exclude-standard -- '*.ts' 2>/dev/null | grep -v '\.d\.ts$')" || return 1  # stderr/rc: not a git repo, or every .ts is a declaration
@@ -471,7 +471,7 @@ _copy_reference_docs() {
     for profile in ${all_profiles//,/ }; do
         local ref_dir="${RDF_HOME}/profiles/${profile}/reference"
         if [[ -d "$ref_dir" ]]; then
-            command cp -a "${ref_dir}/." "${ref_dest}/"
+            command cp -Rf "${ref_dir}/." "${ref_dest}/"  # not -a: a read-only plugin copy would make ref_dest read-only
             copied=$((copied + 1))
         fi
     done

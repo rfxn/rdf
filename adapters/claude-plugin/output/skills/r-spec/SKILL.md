@@ -172,6 +172,8 @@ Mark task "Discover project context and scope" as `in_progress`.
 Read `.rdf/governance/index.md` to understand the project. If
 `.rdf/governance/mode.md` exists, read it too and follow its Planner Behavior:
 it says what this kind of work starts from.
+If a mode other than `development` is set, tell the user before anything else:
+"Mode: {mode}, set until you run `/rdf:r-mode dev`."
 
 If governance exists, also load:
 - `architecture.md` from governance (system boundaries, components)

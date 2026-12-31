@@ -351,8 +351,9 @@ prior /rdf:r-init or /rdf:r-refresh):
 
 ### Stack Profiles
 
-RDF ships ready-made rules for common stacks. When
-`.rdf/governance/reference/` is missing, write the ones that match:
+RDF ships ready-made rules for common stacks. Write the ones that match,
+unless CLAUDE.md already holds them: `rdf init` puts them there when it
+creates the file, and its header then has a `**Profiles:**` entry.
 
 ```bash
 rdf profile apply <target path>
@@ -365,8 +366,8 @@ on the PATH for you. In a source install, use the checkout's `bin/rdf` if
 `rdf` isn't found. If neither works, carry on without profiles and say so
 in the output report.
 
-When `reference/` is already there, `rdf init` has merged the same rules
-into CLAUDE.md: skip this step.
+Run it when `reference/` exists without `profile-core.md`, too: `rdf init`
+leaves that behind when the project already had a CLAUDE.md.
 
 Read the profile files before generating. They are the lowest-priority
 source: use a rule where the project's own files and code are silent, mark

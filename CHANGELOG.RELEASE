@@ -29,7 +29,9 @@
 [Fix] rdf profile status: counts agents and commands instead of printing 6 and 23
 [Fix] rdf use help shows the shell integration help
 [Fix] /r-mode: the planner, dispatcher, engineer, QA, reviewer and user tester now read the mode's rules, from
-      .rdf/governance/mode.md; before, most were given only its name or nothing. Its minimum checks hold at any scope or tier
+      .rdf/governance/mode.md; before, most were given only its name or nothing. Its minimum checks hold at any scope or
+      tier and run in full, and /r-spec, /r-plan and /r-build say which mode is set
+[Fix] rdf init: stack detection skips ignored files in a subdirectory and in a linked worktree, as it did at a repo's root
 [Fix] rdf account, rdf c and rdf x: no stray "printf: write error: Broken pipe" line on bash 5.3 where SIGPIPE is ignored
 [Fix] rdf peers: ACCOUNT is the account the process runs on (its CLAUDE_CONFIG_DIR, from /proc) and no longer the one
       that created the transcript, which was wrong after resuming on another account; macOS still uses the transcript
