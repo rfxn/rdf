@@ -38,7 +38,7 @@ multi-domain repositories:
 
 ```bash
 rdf init ~/projects/app                          # auto-detect
-rdf profile apply ~/projects/app                 # only the rules, no other files
+rdf profile apply ~/projects/app                 # only rules and reference docs
 rdf init ~/projects/app --type rust,infrastructure   # force a set
 rdf profile list                                 # see what is available
 ```

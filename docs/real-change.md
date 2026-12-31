@@ -25,7 +25,7 @@ and no test covered that case.
 
 | Stage | What happened | Source |
 |-------|---------------|--------|
-| Spec | Review raised 6 must-fixes. Its simpler alternative replaced the first design | [Spec](https://github.com/rfxn/rdf/blob/3.8.1/docs/specs/2026-09-24-worktree-scope-guard-design.md) · [`8cce78d`](https://github.com/rfxn/rdf/commit/8cce78d) |
+| Spec | Review raised 6 must-fixes. Its simpler alternative replaced the first approach | [Spec](https://github.com/rfxn/rdf/blob/3.8.1/docs/specs/2026-09-24-worktree-scope-guard-design.md) · [`8cce78d`](https://github.com/rfxn/rdf/commit/8cce78d) |
 | Plan | 3 phases. Review found 2 must-fixes and 1 should-fix, all resolved | [Plan](https://github.com/rfxn/rdf/blob/3.8.1/docs/plans/2026-09-24-worktree-scope-guard-plan.md) · [`c04dd5c`](https://github.com/rfxn/rdf/commit/c04dd5c) |
 | Build | One commit per phase, from patches drafted with the plan. The suite grew from 423 tests to 443 | [`4fdc8bf`](https://github.com/rfxn/rdf/commit/4fdc8bf) · [`dad7868`](https://github.com/rfxn/rdf/commit/dad7868) · [`0fc2f0f`](https://github.com/rfxn/rdf/commit/0fc2f0f) |
 | Review | 0 must-fixes and 1 should-fix: allowed files with quotes or accents in their names were refused | [`f296d55`](https://github.com/rfxn/rdf/commit/f296d55) |

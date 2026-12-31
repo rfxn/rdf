@@ -16,7 +16,7 @@ permalink: /
 <header><h2>One real change, start to finish</h2>
 <p>RDF promised that an agent couldn't commit files outside its task. In other people's projects, that check never ran.</p></header>
 <ol>
-<li><b>spec</b><span>The reviewer's simpler design <em>replaced the first one</em></span></li>
+<li><b>spec</b><span>The reviewer's simpler idea <em>replaced the first approach</em></span></li>
 <li><b>plan</b><span>3 phases. Review found <em>2 serious problems</em>, both resolved</span></li>
 <li><b>build</b><span>3 commits. Tests went from 423 to 443</span></li>
 <li><b>review</b><span>File names with quotes were <em>wrongly refused</em>. Fixed</span></li>
@@ -103,7 +103,7 @@ permalink: /
 <h2>Challenged before it's built. Checked before it ships.</h2>
 <div class="grid two">
 <div class="card push"><p class="when">reviewing a design</p><h3>The first approach was dropped</h3><p>The reviewer raised six serious problems with a design for RDF's own commit guard. Its simpler idea is what shipped.</p><p><a href="{{ '/real-change.html' | relative_url }}">Follow the change</a></p></div>
-<div class="card push"><p class="when">reviewing the code</p><h3>A bug in 11 of 25 launches</h3><p>The reviewer started pairs of sessions at the same moment. In 11 of 25, one ran on the other's account. After the fix it was 0 of 25, and a test now guards it.</p><p><a href="{{ '/example-review.html' | relative_url }}">Read the full review</a></p></div>
+<div class="card push"><p class="when">reviewing the code</p><h3>A bug in 11 of 25 paired launches</h3><p>The reviewer started pairs of sessions at the same moment. In 11 of 25, one ran on the other's account. After the fix it was 0 of 25, and a test now guards it.</p><p><a href="{{ '/example-review.html' | relative_url }}">Read the full review</a></p></div>
 </div>
 </section>
 

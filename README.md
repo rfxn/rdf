@@ -80,8 +80,8 @@ The checks grow with the risk:
   </picture>
 </p>
 
-- **[One real change](https://rfxn.github.io/rdf/real-change.html):** the reviewer's simpler idea replaced the first design
-- **[A full review](https://rfxn.github.io/rdf/example-review.html):** a bug in 11 of 25 launches, 0 after the fix
+- **[One real change](https://rfxn.github.io/rdf/real-change.html):** the reviewer's simpler idea replaced the first approach
+- **[A full review](https://rfxn.github.io/rdf/example-review.html):** a bug in 11 of 25 paired launches, 0 after the fix
 
 ## 2. Installation
 
