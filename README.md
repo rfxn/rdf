@@ -34,9 +34,12 @@ your own terminal, [install from source](#quick-start).
 
 ## What's New
 
-- **Sessions outlive the connection:** `rdf run claude --tmux`, then `rdf attach`
-- **Logins warn before they expire:** `rdf account list` (Linux)
-- **Sessions find each other:** `rdf peers` shows live Claude Code sessions, on any account
+| New | Try it |
+|-----|--------|
+| Profiles in the plugin | `/rdf:r-init` detects your stack |
+| Modes every agent follows | `/rdf:r-mode security` |
+| Sessions that outlive the connection | `rdf run claude --tmux`, then `rdf attach` |
+| A warning before a login expires | `rdf account list` (Linux) |
 
 [Changelog](CHANGELOG)
 
@@ -69,8 +72,6 @@ Installed from source? Leave out the `rdf:` prefix.
 
 ## 1. Introduction
 
-The checks grow with the risk:
-
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-dark.svg">
@@ -79,8 +80,23 @@ The checks grow with the risk:
   </picture>
 </p>
 
-- **[One real change](https://rfxn.github.io/rdf/real-change.html):** the reviewer's simpler idea replaced the first approach
-- **[A full review](https://rfxn.github.io/rdf/example-review.html):** a bug in 11 of 25 paired launches, 0 after the fix
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/architecture-light.svg">
+    <img alt="How it fits together. You ask with a command, seven agents do the work, your rules go in from CLAUDE.md and .rdf/governance, and a record comes out: specs, plans, commits and a changelog" src="assets/architecture-dark.svg" width="830">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/change-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/change-light.svg">
+    <img alt="One real change in numbers. Spec: 6 must-fixes raised, first approach replaced. Plan: 2 must-fixes resolved. Build: 20 more tests. Review: 2 problems fixed. Ship: 3.8.1 with CI green" src="assets/change-dark.svg" width="830">
+  </picture>
+</p>
+
+[Follow that change](https://rfxn.github.io/rdf/real-change.html) · [Read a full review](https://rfxn.github.io/rdf/example-review.html) · [Architecture](https://rfxn.github.io/rdf/architecture.html)
 
 ## 2. Installation
 
@@ -90,11 +106,9 @@ The checks grow with the risk:
 | From source | [Quick Start](#quick-start). Adds `rdf` to your terminal |
 | Codex, Antigravity CLI and others | [Tool Integration](#6-tool-integration) |
 | Upgrade | `git pull`, then generate and deploy again |
-
-The default deploy adds ~0.1K always-loaded tokens,
-[before `CLAUDE.md` and skills](https://rfxn.github.io/rdf/token-usage.html#what-rdf-adds-to-every-session).
-The [Quickstart](https://rfxn.github.io/rdf/quickstart.html) covers hooks and `PATH`, and the
-[FAQ](https://rfxn.github.io/rdf/faq.html#update-and-uninstall) covers removal.
+| Hooks and `PATH` | [Quickstart](https://rfxn.github.io/rdf/quickstart.html) |
+| Context cost | The default deploy adds ~0.1K always-loaded tokens, [before `CLAUDE.md` and skills](https://rfxn.github.io/rdf/token-usage.html#what-rdf-adds-to-every-session) |
+| Remove | [FAQ](https://rfxn.github.io/rdf/faq.html#update-and-uninstall) |
 
 ## 3. Configuration
 
@@ -106,17 +120,22 @@ The [Quickstart](https://rfxn.github.io/rdf/quickstart.html) covers hooks and `P
   </picture>
 </p>
 
-You pick the mode, as in `/rdf:r-mode security`. RDF works out
-[the other two](https://rfxn.github.io/rdf/profiles-modes.html). Your rules are plain files:
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/rules-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/rules-light.svg">
+    <img alt="The most specific rule wins: core rules, then your stack profile, then the workspace CLAUDE.md, then the project CLAUDE.md" src="assets/rules-dark.svg" width="830">
+  </picture>
+</p>
 
-| To change | Edit |
-|-----------|------|
-| Project rules | `CLAUDE.md` |
-| Generated governance | `.rdf/governance/`, or run `/rdf:r-refresh` |
-| Detected stack | `rdf init <path> --type rust,infrastructure` |
+| To change | Do this |
+|-----------|---------|
+| Your focus | `/rdf:r-mode security` |
+| Your stack | `rdf init <path> --type rust,infrastructure` |
+| Project rules | Edit `CLAUDE.md` |
+| What RDF learned | Edit `.rdf/governance/`, or run `/rdf:r-refresh` |
 
-The most specific rule wins:
-[configuration reference](https://rfxn.github.io/rdf/configuration.html).
+[Profiles and modes](https://rfxn.github.io/rdf/profiles-modes.html) · [Configuration reference](https://rfxn.github.io/rdf/configuration.html)
 
 ## 4. Usage
 
@@ -128,8 +147,8 @@ The most specific rule wins:
 | A plan | `/rdf:r-build` | Tested commits, one phase at a time |
 | A finished branch | `/rdf:r-ship` | Checks, a changelog and a pull request |
 | Any diff | `/rdf:r-review` | A second opinion that tries to prove you wrong |
-
-`/rdf:r-start` picks up where you left off, and `/rdf:r-save` ends the day.
+| A new day | `/rdf:r-start` | Where you left off, and what is next |
+| The end of one | `/rdf:r-save` | Your progress saved for next time |
 
 All [38 commands](https://rfxn.github.io/rdf/commands.html) ·
 [CLI reference](https://rfxn.github.io/rdf/cli.html) ·
@@ -172,9 +191,25 @@ All [38 commands](https://rfxn.github.io/rdf/commands.html) ·
   </picture>
 </p>
 
-Accounts share projects, memory and `--resume` history: [details](https://rfxn.github.io/rdf/accounts.html).
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/accounts-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/accounts-light.svg">
+    <img alt="Two logins, one set of projects. Accounts named work and personal keep their own login and usage limits, and share projects, memory, resume history, settings, agents and commands" src="assets/accounts-dark.svg" width="830">
+  </picture>
+</p>
+
+[Accounts and launchers](https://rfxn.github.io/rdf/accounts.html)
 
 ## 6. Tool Integration
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/tools-light.svg">
+    <img alt="Written once, for every tool. RDF generates its agents, commands, profiles, modes and scripts for Claude Code, its plugin, Codex, Antigravity CLI, AGENTS.md tools and Gemini CLI" src="assets/tools-dark.svg" width="830">
+  </picture>
+</p>
 
 | Tool | Commands | Setup |
 |------|----------|-------|
@@ -188,10 +223,15 @@ Accounts share projects, memory and `--resume` history: [details](https://rfxn.g
 
 ## 7. Production Use
 
-RDF governs [APF](https://github.com/rfxn/advanced-policy-firewall),
-[LMD](https://github.com/rfxn/linux-malware-detect) and
-[BFD](https://github.com/rfxn/brute-force-detection), security tools on ~350,000 servers.
-[The numbers](https://rfxn.github.io/rdf/production.html).
+RDF builds three security tools that run on ~350,000 servers:
+
+| Tool | Its job | What a bug would do |
+|------|---------|---------------------|
+| [APF](https://github.com/rfxn/advanced-policy-firewall) | Firewall | Lock admins out of their own servers |
+| [LMD](https://github.com/rfxn/linux-malware-detect) | Malware scanner | Quarantine legitimate files |
+| [BFD](https://github.com/rfxn/brute-force-detection) | Login guard | Miss real attacks |
+
+[The numbers](https://rfxn.github.io/rdf/production.html)
 
 ## Troubleshooting
 

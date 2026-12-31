@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 398" width="830" height="398" role="img" aria-label="Three layers. You ask with commands such as /rdf:r-spec and /rdf:r-build. Seven agents do the work: planner, dispatcher and engineer make it; QA, reviewer, user tester and claims checker check it. Your project holds the rules that go in (CLAUDE.md and .rdf/governance, with your profile and mode) and the record that comes out (specs, plans, one commit a phase, a changelog)">
+<title>How it fits together</title>
+<style>{{style}}</style>
+<rect x="0.5" y="0.5" width="829" height="397" rx="10" class="panel"/>
+<text x="28" y="42" class="i w" style="font-size:22px">How it fits together</text>
+<text x="802" y="42" class="i sub" style="font-size:13px" text-anchor="end">Plain files. Nothing to host</text>
+<text x="28" y="88" class="i w" style="font-size:14.5px">You ask</text>
+<text x="28" y="107" class="i sub" style="font-size:12.5px">with a command</text>
+<rect x="168" y="64" width="634" height="54" rx="8" class="card"/>
+<rect x="182" y="78" width="95.2" height="26" rx="5" class="well"/>
+<text x="190" y="95.2" class="c" style="font-size:12px">/rdf:r-spec</text>
+<rect x="284.2" y="78" width="95.2" height="26" rx="5" class="well"/>
+<text x="292.2" y="95.2" class="c" style="font-size:12px">/rdf:r-plan</text>
+<rect x="386.4" y="78" width="102.4" height="26" rx="5" class="well"/>
+<text x="394.4" y="95.2" class="c" style="font-size:12px">/rdf:r-build</text>
+<rect x="495.8" y="78" width="95.2" height="26" rx="5" class="well"/>
+<text x="503.8" y="95.2" class="c" style="font-size:12px">/rdf:r-ship</text>
+<rect x="598.0" y="78" width="109.6" height="26" rx="5" class="well"/>
+<text x="606.0" y="95.2" class="c" style="font-size:12px">/rdf:r-review</text>
+<text x="718.6" y="95" class="i sub" style="font-size:12.5px">and more</text>
+<path d="M485 122L485 142M480 137L485 142L490 137" class="la" style="stroke-width:2"/>
+<text x="28" y="170" class="i w" style="font-size:14.5px">The team works</text>
+<text x="28" y="189" class="i sub" style="font-size:12.5px">seven agents</text>
+<rect x="168" y="146" width="634" height="54" rx="8" class="card"/>
+<rect x="182" y="160" width="71" height="26" rx="5" class="well"/>
+<circle cx="192.5" cy="173" r="3.500" class="fa"/>
+<text x="201" y="177.2" class="i" style="font-size:12.2px">Planner</text>
+<rect x="260" y="160" width="89" height="26" rx="5" class="well"/>
+<circle cx="270.5" cy="173" r="3.500" class="fa"/>
+<text x="279" y="177.2" class="i" style="font-size:12.2px">Dispatcher</text>
+<rect x="356" y="160" width="76" height="26" rx="5" class="well"/>
+<circle cx="366.5" cy="173" r="3.500" class="fa"/>
+<text x="375" y="177.2" class="i" style="font-size:12.2px">Engineer</text>
+<rect x="439" y="160" width="44" height="26" rx="5" class="well"/>
+<circle cx="449.5" cy="173" r="3.500" class="fw"/>
+<text x="458" y="177.2" class="i" style="font-size:12.2px">QA</text>
+<rect x="490" y="160" width="80" height="26" rx="5" class="well"/>
+<circle cx="500.5" cy="173" r="3.500" class="fw"/>
+<text x="509" y="177.2" class="i" style="font-size:12.2px">Reviewer</text>
+<rect x="577" y="160" width="89" height="26" rx="5" class="well"/>
+<circle cx="587.5" cy="173" r="3.500" class="fw"/>
+<text x="596" y="177.2" class="i" style="font-size:12.2px">User tester</text>
+<rect x="673" y="160" width="115" height="26" rx="5" class="well"/>
+<circle cx="683.5" cy="173" r="3.500" class="fw"/>
+<text x="692" y="177.2" class="i" style="font-size:12.2px">Claims checker</text>
+<path d="M318 236L318 206M313 211L318 206L323 211" class="lr" style="stroke-width:2"/>
+<text x="330" y="225" class="i sub" style="font-size:12.5px">your rules go in</text>
+<path d="M648 204L648 234M643 229L648 234L653 229" class="la" style="stroke-width:2"/>
+<text x="636" y="225" class="i sub" style="font-size:12.5px" text-anchor="end">a record comes out</text>
+<text x="28" y="264" class="i w" style="font-size:14.5px">Your project</text>
+<text x="28" y="283" class="i sub" style="font-size:12.5px">plain files</text>
+<rect x="168" y="240" width="311" height="134" rx="8" class="card"/>
+<text x="182" y="264" class="i w " style="font-size:14px">Your rules</text>
+<text x="182" y="288" class="c" style="font-size:12px">CLAUDE.md</text>
+<text x="310" y="288" class="i sub" style="font-size:12.5px">what you wrote</text>
+<text x="182" y="311" class="c" style="font-size:12px">.rdf/governance/</text>
+<text x="310" y="311" class="i sub" style="font-size:12.5px">what RDF learned</text>
+<text x="182" y="334" class="c" style="font-size:12px">  profile-*.md</text>
+<text x="310" y="334" class="i sub" style="font-size:12.5px">your stack</text>
+<text x="182" y="357" class="c" style="font-size:12px">  mode.md</text>
+<text x="310" y="357" class="i sub" style="font-size:12.5px">your focus right now</text>
+<rect x="491" y="240" width="311" height="134" rx="8" class="card"/>
+<text x="505" y="264" class="i w " style="font-size:14px">The record</text>
+<text x="505" y="288" class="c" style="font-size:12px">docs/specs/</text>
+<text x="633" y="288" class="i sub" style="font-size:12.5px">the design</text>
+<text x="505" y="311" class="c" style="font-size:12px">docs/plans/</text>
+<text x="633" y="311" class="i sub" style="font-size:12.5px">the phases</text>
+<text x="505" y="334" class="c" style="font-size:12px">git log</text>
+<text x="633" y="334" class="i sub" style="font-size:12.5px">one commit a phase</text>
+<text x="505" y="357" class="c" style="font-size:12px">CHANGELOG</text>
+<text x="633" y="357" class="i sub" style="font-size:12.5px">what shipped</text>
+</svg>

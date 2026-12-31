@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 240" width="830" height="240" role="img" aria-label="One real change from spec to release. Spec: 6 must-fixes raised and the first approach replaced. Plan: 2 must-fixes in a 3-phase plan, both resolved. Build: 20 more tests, from 423 to 443, one commit per phase. Review: 2 problems in the code, both fixed. Ship: version 3.8.1, with CI green on Linux and macOS">
+<title>One real change, start to finish</title>
+<style>{{style}}</style>
+<rect x="0.5" y="0.5" width="829" height="239" rx="10" class="panel"/>
+<text x="28" y="42" class="i w" style="font-size:22px">One real change, start to finish</text>
+<text x="802" y="42" class="i sub" style="font-size:13px" text-anchor="end">RDF's own commit guard</text>
+<rect x="28.0" y="64" width="138.7" height="152" rx="8" class="card"/>
+<text x="42.0" y="88" class="c s" style="font-size:13px">spec</text>
+<text x="42.0" y="130" class="i w warn" style="font-size:32px">6</text>
+<text x="42.0" y="158" class="i sub" style="font-size:12.5px">must-fixes raised.</text>
+<text x="42.0" y="176" class="i sub" style="font-size:12.5px">First approach</text>
+<text x="42.0" y="194" class="i sub" style="font-size:12.5px">replaced</text>
+<path d="M170.7 140L182.7 140M177.7 135L182.7 140L177.7 145" class="ls" style="stroke-width:2"/>
+<rect x="186.7" y="64" width="138.7" height="152" rx="8" class="card"/>
+<text x="200.7" y="88" class="c s" style="font-size:13px">plan</text>
+<text x="200.7" y="130" class="i w warn" style="font-size:32px">2</text>
+<text x="200.7" y="158" class="i sub" style="font-size:12.5px">must-fixes in a</text>
+<text x="200.7" y="176" class="i sub" style="font-size:12.5px">3-phase plan,</text>
+<text x="200.7" y="194" class="i sub" style="font-size:12.5px">both resolved</text>
+<path d="M329.4 140L341.4 140M336.4 135L341.4 140L336.4 145" class="ls" style="stroke-width:2"/>
+<rect x="345.4" y="64" width="138.7" height="152" rx="8" class="card"/>
+<text x="359.4" y="88" class="c s" style="font-size:13px">build</text>
+<text x="359.4" y="130" class="i w accent" style="font-size:32px">+20</text>
+<text x="359.4" y="158" class="i sub" style="font-size:12.5px">tests, 423 to 443,</text>
+<text x="359.4" y="176" class="i sub" style="font-size:12.5px">one commit</text>
+<text x="359.4" y="194" class="i sub" style="font-size:12.5px">per phase</text>
+<path d="M488.1 140L500.1 140M495.1 135L500.1 140L495.1 145" class="ls" style="stroke-width:2"/>
+<rect x="504.1" y="64" width="138.7" height="152" rx="8" class="card"/>
+<text x="518.1" y="88" class="c s" style="font-size:13px">review</text>
+<text x="518.1" y="130" class="i w warn" style="font-size:32px">2</text>
+<text x="518.1" y="158" class="i sub" style="font-size:12.5px">problems in the</text>
+<text x="518.1" y="176" class="i sub" style="font-size:12.5px">code, both fixed</text>
+<path d="M646.8 140L658.8 140M653.8 135L658.8 140L653.8 145" class="ls" style="stroke-width:2"/>
+<rect x="662.8" y="64" width="138.7" height="152" rx="8" class="card"/>
+<text x="676.8" y="88" class="c s" style="font-size:13px">ship</text>
+<text x="676.8" y="130" class="i w accent" style="font-size:32px">3.8.1</text>
+<text x="676.8" y="158" class="i sub" style="font-size:12.5px">released, CI green</text>
+<text x="676.8" y="176" class="i sub" style="font-size:12.5px">on Linux and</text>
+<text x="676.8" y="194" class="i sub" style="font-size:12.5px">macOS</text>
+</svg>

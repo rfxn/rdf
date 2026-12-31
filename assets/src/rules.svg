@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 260" width="830" height="260" role="img" aria-label="Four layers of rules, each overriding the one before: core rules that are always on, the profile detected for your stack, your workspace CLAUDE.md, and your project CLAUDE.md, which wins">
+<title>The most specific rule wins</title>
+<style>{{style}}</style>
+<rect x="0.5" y="0.5" width="829" height="259" rx="10" class="panel"/>
+<text x="28" y="42" class="i w" style="font-size:22px">The most specific rule wins</text>
+<text x="802" y="42" class="i sub" style="font-size:13px" text-anchor="end">Later steps override earlier ones</text>
+<rect x="28.0" y="136" width="178.4" height="100" rx="8" class="card"/>
+<path d="M36.0 136H198.4" class="ls" style="stroke-width:2.6"/>
+<text x="42.0" y="161" class="i w" style="font-size:14.5px">Core</text>
+<text x="192.4" y="161" class="i sub" style="font-size:12px" text-anchor="end">always on</text>
+<text x="42.0" y="182" class="i sub" style="font-size:12.5px">commits and checks</text>
+<rect x="42.0" y="198" width="124.0" height="26" rx="5" class="well"/>
+<text x="50.0" y="215.2" class="c" style="font-size:12px">profile-core.md</text>
+<path d="M210.4 211L222.4 211M217.4 206L222.4 211L217.4 216" class="ls" style="stroke-width:2"/>
+<rect x="226.4" y="112" width="178.4" height="124" rx="8" class="card"/>
+<path d="M234.4 112H396.8" class="la" style="stroke-width:2.6"/>
+<text x="240.4" y="137" class="i w" style="font-size:14.5px">Profile</text>
+<text x="390.8" y="137" class="i sub" style="font-size:12px" text-anchor="end">detected</text>
+<text x="240.4" y="158" class="i sub" style="font-size:12.5px">your stack</text>
+<rect x="240.4" y="198" width="138.4" height="26" rx="5" class="well"/>
+<text x="248.4" y="215.2" class="c" style="font-size:12px">profile-python.md</text>
+<path d="M408.8 211L420.8 211M415.8 206L420.8 211L415.8 216" class="ls" style="stroke-width:2"/>
+<rect x="424.8" y="88" width="178.4" height="148" rx="8" class="card"/>
+<path d="M432.8 88H595.2" class="lr" style="stroke-width:2.6"/>
+<text x="438.8" y="113" class="i w" style="font-size:14.5px">Workspace</text>
+<text x="589.2" y="113" class="i sub" style="font-size:12px" text-anchor="end">you write it</text>
+<text x="438.8" y="134" class="i sub" style="font-size:12.5px">shared by your repos</text>
+<rect x="438.8" y="198" width="102.4" height="26" rx="5" class="well"/>
+<text x="446.8" y="215.2" class="c" style="font-size:12px">../CLAUDE.md</text>
+<path d="M607.2 211L619.2 211M614.2 206L619.2 211L614.2 216" class="ls" style="stroke-width:2"/>
+<rect x="623.2" y="64" width="178.4" height="172" rx="8" class="card"/>
+<path d="M631.2 64H793.6" class="lw" style="stroke-width:2.6"/>
+<text x="637.2" y="89" class="i w" style="font-size:14.5px">Project</text>
+<text x="787.6" y="89" class="i sub" style="font-size:12px" text-anchor="end">you write it</text>
+<text x="637.2" y="110" class="i sub" style="font-size:12.5px">this repo only</text>
+<rect x="637.2" y="198" width="80.8" height="26" rx="5" class="well"/>
+<text x="645.2" y="215.2" class="c" style="font-size:12px">CLAUDE.md</text>
+</svg>

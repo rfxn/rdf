@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 314" width="830" height="314" role="img" aria-label="One source of agents, commands, profiles, modes and scripts. rdf generate builds each tool its own version: Claude Code gets the agents, every command and the hooks; the plugin gets the same as /rdf: commands; Codex and Antigravity CLI get the core commands as skills; AGENTS.md tools get your rules as instructions; Gemini CLI is a frozen legacy tier">
+<title>Written once, for every tool</title>
+<style>{{style}}</style>
+<rect x="0.5" y="0.5" width="829" height="313" rx="10" class="panel"/>
+<text x="28" y="42" class="i w" style="font-size:22px">Written once, for every tool</text>
+<text x="802" y="42" class="i sub" style="font-size:13px" text-anchor="end">One source, five adapters</text>
+<rect x="28" y="64" width="232" height="226" rx="8" class="card"/>
+<text x="42" y="90" class="i w" style="font-size:14.5px">One source</text>
+<text x="42" y="109" class="i sub" style="font-size:12.5px">plain files, written once</text>
+<rect x="42" y="124" width="63.2" height="26" rx="5" class="well"/><text x="52" y="141.2" class="c" style="font-size:12px">agents</text>
+<text x="130" y="141.2" class="i sub" style="font-size:12.5px">who does the work</text>
+<rect x="42" y="155" width="77.6" height="26" rx="5" class="well"/><text x="52" y="172.2" class="c" style="font-size:12px">commands</text>
+<text x="130" y="172.2" class="i sub" style="font-size:12.5px">what you type</text>
+<rect x="42" y="186" width="77.6" height="26" rx="5" class="well"/><text x="52" y="203.2" class="c" style="font-size:12px">profiles</text>
+<text x="130" y="203.2" class="i sub" style="font-size:12.5px">rules for your stack</text>
+<rect x="42" y="217" width="56.0" height="26" rx="5" class="well"/><text x="52" y="234.2" class="c" style="font-size:12px">modes</text>
+<text x="130" y="234.2" class="i sub" style="font-size:12.5px">rules for your focus</text>
+<rect x="42" y="248" width="70.4" height="26" rx="5" class="well"/><text x="52" y="265.2" class="c" style="font-size:12px">scripts</text>
+<text x="130" y="265.2" class="i sub" style="font-size:12.5px">hooks, status line</text>
+<rect x="296" y="146" width="120" height="62" rx="8" class="soft"/>
+<text x="356" y="173" class="c s" style="font-size:12.5px" text-anchor="middle">rdf generate</text>
+<text x="356" y="193" class="i sub" style="font-size:12px" text-anchor="middle">one adapter each</text>
+<path d="M266 177L290 177M285 172L290 177L285 182" class="la" style="stroke-width:2"/>
+<rect x="452" y="64" width="350" height="40" rx="8" class="card"/>
+<circle cx="468" cy="84" r="4" class="fa"/>
+<text x="481" y="88.5" class="i w" style="font-size:13px">Claude Code</text>
+<text x="790" y="88.5" class="i sub" style="font-size:12px" text-anchor="end">agents, every command, hooks</text>
+<path d="M420 177C442 177 428 84 448 84" class="la" style="stroke-width:1.8;opacity:.8"/>
+<rect x="452" y="110" width="350" height="40" rx="8" class="card"/>
+<circle cx="468" cy="130" r="4" class="fa"/>
+<text x="481" y="134.5" class="i w" style="font-size:13px">Claude Code plugin</text>
+<text x="790" y="134.5" class="i sub" style="font-size:12px" text-anchor="end">the same, as /rdf: commands</text>
+<path d="M420 177C442 177 428 130 448 130" class="la" style="stroke-width:1.8;opacity:.8"/>
+<rect x="452" y="156" width="350" height="40" rx="8" class="card"/>
+<circle cx="468" cy="176" r="4" class="fa"/>
+<text x="481" y="180.5" class="i w" style="font-size:13px">Codex · Antigravity CLI</text>
+<text x="790" y="180.5" class="i sub" style="font-size:12px" text-anchor="end">core commands, as skills</text>
+<path d="M420 177C442 177 428 176 448 176" class="la" style="stroke-width:1.8;opacity:.8"/>
+<rect x="452" y="202" width="350" height="40" rx="8" class="card"/>
+<circle cx="468" cy="222" r="4" class="fr"/>
+<text x="481" y="226.5" class="i w" style="font-size:13px">AGENTS.md tools</text>
+<text x="790" y="226.5" class="i sub" style="font-size:12px" text-anchor="end">your rules, as instructions</text>
+<path d="M420 177C442 177 428 222 448 222" class="ls" style="stroke-width:1.8;opacity:.8"/>
+<rect x="452" y="248" width="350" height="40" rx="8" class="card"/>
+<circle cx="468" cy="268" r="4" class="dot"/>
+<text x="481" y="272.5" class="i w" style="font-size:13px">Gemini CLI</text>
+<text x="790" y="272.5" class="i sub" style="font-size:12px" text-anchor="end">legacy, frozen</text>
+<path d="M420 177C442 177 428 268 448 268" class="ls" style="stroke-width:1.8;opacity:.8"/>
+</svg>
