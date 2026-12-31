@@ -92,7 +92,7 @@ rdf/
 |   |-- detection-rules.md              # Auto-detection signals per profile
 |   |-- core/                           # Always active
 |   +-- lite/                           # rdf-lite deploy source, not a registered profile
-|-- modes/                              # 7 session-scoped overlays
+|-- modes/                              # 7 modes: rules for what you are doing
 |-- adapters/
 |   |-- claude-code/                    # CC adapter, metadata and hooks
 |   |-- claude-plugin/                  # Plugin adapter (namespaced, committed output)

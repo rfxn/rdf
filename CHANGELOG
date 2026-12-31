@@ -19,12 +19,17 @@
 [New] assets/src: figure sources and build.sh; tests check the committed figures and the README's level
 [New] rdf peers list and rdf use list, so every command that lists takes the same word: rdf account, profile, attach,
       peers and use
+[New] Profiles in the plugin: /rdf:r-init detects the stack and applies the same profiles as rdf init, through the new
+      rdf profile apply [PATH] [--type LIST], which writes only to .rdf/governance/reference/
+[New] rdf mode [NAME | list] [PATH]: sets what you are doing in a project; tab completion for mode and profile
 
 -- Bug Fixes --
 
 [Fix] docs: options, exit codes, uninstall steps, state files and repository trees that had drifted from the code
 [Fix] rdf profile status: counts agents and commands instead of printing 6 and 23
 [Fix] rdf use help shows the shell integration help
+[Fix] /r-mode: the planner, dispatcher, engineer, QA, reviewer and user tester now read the mode's rules, from
+      .rdf/governance/mode.md; before, most were given only its name or nothing. Its minimum checks hold at any scope or tier
 [Fix] rdf account, rdf c and rdf x: no stray "printf: write error: Broken pipe" line on bash 5.3 where SIGPIPE is ignored
 [Fix] rdf peers: ACCOUNT is the account the process runs on (its CLAUDE_CONFIG_DIR, from /proc) and no longer the one
       that created the transcript, which was wrong after resuming on another account; macOS still uses the transcript

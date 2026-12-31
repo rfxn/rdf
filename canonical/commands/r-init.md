@@ -343,6 +343,30 @@ prior /r-init or /r-refresh):
   directory entirely, then proceed with fresh generation. Log the
   deletion: `Removed existing governance ({N} files)`.
 
+### Stack Profiles
+
+RDF ships ready-made rules for common stacks. When
+`.rdf/governance/reference/` is missing, write the ones that match:
+
+```bash
+rdf profile apply <target path>
+```
+
+It detects the stack and writes each profile's rules to
+`.rdf/governance/reference/profile-<name>.md`, with that profile's
+reference docs beside them. It writes nowhere else. The plugin puts `rdf`
+on the PATH for you. In a source install, use the checkout's `bin/rdf` if
+`rdf` isn't found. If neither works, carry on without profiles and say so
+in the output report.
+
+When `reference/` is already there, `rdf init` has merged the same rules
+into CLAUDE.md: skip this step.
+
+Read the profile files before generating. They are the lowest-priority
+source: use a rule where the project's own files and code are silent, mark
+it `(from the {name} profile)`, and drop it where they disagree. Leave out
+rules for tools the project doesn't use.
+
 ### Merge Logic
 
 For each governance file, apply this decision tree:
@@ -430,7 +454,8 @@ contains cross-references and supplements only.
 ### Generate: conventions.md
 
 Content sources: Phase 2 linter/formatter configs, Phase 1 convention
-sections from existing .md files, Phase 3 git commit patterns.
+sections from existing .md files, Phase 3 git commit patterns, then the
+stack profiles.
 
 Structure:
 ```
@@ -548,7 +573,7 @@ Merge behavior: if `ignore.md` already exists, treat as user-modified
 
 Content sources: Phase 1 anti-pattern sections from existing .md files,
 Phase 2 linter suppression comments, Phase 3 git history (reverted
-commits, frequent fix areas).
+commits, frequent fix areas), then the stack profiles.
 
 Structure:
 ```
@@ -599,7 +624,8 @@ Structure (must stay under 50 lines / ~100-150 tokens):
 {only list files that were actually generated with content}
 
 ## Reference
-{omit this section if no reference docs exist}
+- reference/profile-{name}.md — {name} rules from RDF's profile
+{one line per profile file and reference doc; omit this section if none exist}
 ```
 
 Rules for index.md:
@@ -693,6 +719,8 @@ Only show what was actually found — absence is not information.
 | {lang} {pct}%, {N} files, ~{N}k lines | {N} files ingested, {N} generated | {N} HIGH / {N} MED / {N} LOW |
 
 **Stack**: {language} {version} · {framework} · {test framework} ({N} tests) · {linters} · {CI platform}
+
+**Profiles**: {names from `rdf profile apply`, or "in CLAUDE.md, from rdf init"}
 
 **Governance** ({N} files, {total_lines} lines):
 - [x] `index.md` — project identity, always loaded

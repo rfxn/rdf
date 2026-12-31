@@ -18,6 +18,10 @@ Subcommands:
   install <name> [...]   Activate profiles + resolve dependencies
   remove <name>          Deactivate profile (warns if dependents active)
   status                 Show active profiles + component counts
+  apply [PATH] [--type LIST]
+                         Write a project's profile rules to its
+                         .rdf/governance/reference/ (default: detect the
+                         stack in the current directory). /r-init runs this
 
 Examples:
   rdf profile list
@@ -25,6 +29,7 @@ Examples:
   rdf profile install shell python
   rdf profile remove frontend
   rdf profile status
+  rdf profile apply ~/projects/my-app
 USAGE
 }
 
@@ -244,12 +249,43 @@ _profile_status() {
     echo "Commands: ${#commands[@]} (all profiles)"
 }
 
+# _profile_apply [PATH] [--type LIST] — a project's profile rules, and nothing outside .rdf/
+_profile_apply() {
+    local path="." types="" ref p f all=core
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            --type)
+                [[ -n "${2:-}" ]] || rdf_die "--type requires a value"
+                types="$2"; shift 2 ;;
+            -*) rdf_die "unknown option: $1 — run 'rdf profile help'" ;;
+            *)  path="$1"; shift ;;
+        esac
+    done
+    [[ -d "$path" ]] || rdf_die "directory not found: ${path}"
+    # shellcheck disable=SC1090,SC1091
+    source "${RDF_LIBDIR}/cmd/init.sh"
+    if [[ -n "$types" ]]; then _validate_profiles "$types"; types="${types//lib/shell}"; else types="$(_detect_profiles "$path")"; fi
+
+    ref="${path}/.rdf/governance/reference"
+    command mkdir -p "$ref"
+    [[ "$types" == minimal ]] || all="core,${types}"
+    for p in ${all//,/ }; do
+        f="${RDF_HOME}/profiles/${p}/governance-template.md"
+        [[ -f "$f" ]] || { rdf_warn "no rules for profile '${p}'"; continue; }
+        command cp -f "$f" "${ref}/profile-${p}.md"
+    done
+    _copy_reference_docs "$path" "$types" 0
+    command chmod -R u+w "$ref"  # a plugin's copy can be read-only
+    rdf_log "profiles applied: ${all//,/, }"
+}
+
 cmd_profile() {
     case "${1:-}" in
         list)    shift; _profile_list "$@" ;;
         install) shift; _profile_install "$@" ;;
         remove)  shift; _profile_remove "$@" ;;
         status)  shift; _profile_status "$@" ;;
+        apply)   shift; _profile_apply "$@" ;;
         help|--help|-h) _profile_usage ;;
         "")      rdf_die "missing subcommand — run 'rdf profile help'" ;;
         *)       rdf_die "unknown subcommand: $1 — run 'rdf profile help'" ;;

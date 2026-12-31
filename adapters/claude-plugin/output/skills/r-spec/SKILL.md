@@ -169,7 +169,9 @@ Mark task "Discover project context and scope" as `in_progress`.
 
 ### 1.1 Read Governance
 
-Read `.rdf/governance/index.md` to understand the project.
+Read `.rdf/governance/index.md` to understand the project. If
+`.rdf/governance/mode.md` exists, read it too and follow its Planner Behavior:
+it says what this kind of work starts from.
 
 If governance exists, also load:
 - `architecture.md` from governance (system boundaries, components)

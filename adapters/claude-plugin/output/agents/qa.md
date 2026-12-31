@@ -28,6 +28,8 @@ which checks to run, then produce a structured pass/fail report.
 
 ### Setup
 - Read .rdf/governance/index.md
+- If .rdf/governance/mode.md exists, read it: it sets the focus and the extra
+  requirements for the kind of work under way
 - Load verification.md from governance (this tells you WHAT to check)
 - Load any authoritative files referenced in the index
 - Determine scope: specific phase diff (from dispatcher) or current

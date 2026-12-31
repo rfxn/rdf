@@ -1,4 +1,5 @@
-Switch the operational mode for the current session.
+Switch the operational mode: what you are doing in this project until you
+switch again.
 
 ## Usage
 
@@ -21,22 +22,27 @@ Switch the operational mode for the current session.
 
 ## Behavior
 
-When invoked with a mode name:
+With a mode name, run:
 
-1. Read the mode context file from `modes/{name}/context.md` in the
-   RDF repository (resolve aliases per the table above)
+```bash
+rdf mode <name>
+```
 
-2. If `.rdf/governance/index.md` exists in the current project,
-   update the `Mode:` line to reflect the new mode
+It writes the mode's rules to `.rdf/governance/mode.md` and its name to the
+`Mode:` line of `.rdf/governance/index.md`. `development` removes `mode.md`.
+The plugin puts `rdf` on the PATH for you. In a source install, use the
+checkout's `bin/rdf` if `rdf` isn't found. If it reports no governance, tell
+the user to run `/r-init` first.
 
-3. Display a mode switch confirmation as a blockquote callout:
+Then read `.rdf/governance/mode.md`, follow it for the rest of this session,
+and confirm the switch as a blockquote callout:
 
 ```
 > **Mode switched**
 > `development` -> `security`
 >
-> - **Methodology:** threat-model-first assessment with STRIDE/DREAD
-> - **Gate overrides:** security review pass elevated to *blocking*
+> - **Methodology:** threat-model-first assessment
+> - **Gate overrides:** QA and review on every phase; security findings are *blocking*
 > - **Reviewer focus:** input validation, auth boundaries, secret handling
 ```
 
@@ -46,26 +52,17 @@ When invoked with a mode name:
    - **Gate overrides** -- what changes from default (italic for emphasis)
    - **Reviewer focus** -- which review passes are elevated
 
-4. The mode context is now active for this session. All subsequent
-   agent dispatches (`/r-build`, `/r-verify`, `/r-review`, etc.) will
-   include the mode context in their prompts
-
-When invoked without arguments:
-
-1. Check `.rdf/governance/index.md` for the current mode
-2. Display current mode with bold label and inline code value:
+When invoked without arguments, run `rdf mode`, display the result with a bold
+label and inline code value, then show the Available Modes table (see above):
 
 ```
 **Current mode:** `development` *(default)*
 ```
 
-3. Display the Available Modes table (see above)
+## How the Mode Reaches Agents
 
-## Mode Context Loading
-
-The mode context file is appended to agent dispatch prompts. It does
-NOT modify governance files permanently -- it is session-scoped context
-that changes how agents interpret their existing governance.
+Every governed agent reads `.rdf/governance/mode.md` when it exists. It adds to
+the project's governance files and never edits them.
 
 **Agents affected:**
 
@@ -91,7 +88,8 @@ that changes how agents interpret their existing governance.
 
 ## Constraints
 
-- Mode switching is session-scoped -- it does not persist across sessions
-- Mode does not change project governance files (architecture.md, etc.)
-- Mode cannot be set to a name that has no context.md in modes/
-- The governance index Mode: line is the only persistent artifact updated
+- A mode lasts until you switch: it stays set in the project across sessions
+- A mode changes only `mode.md` and the index `Mode:` line, never another
+  governance file
+- A mode adds checks or raises a finding's severity. It never removes a check
+- Mode cannot be set to a name that `rdf mode list` doesn't show

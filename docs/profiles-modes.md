@@ -20,11 +20,12 @@ differently on a bash firewall and a Python pipeline.
 ## Profiles
 
 Profiles seed governance for a stack. `rdf init` detects them from project
-structure, and they stay with the project. Several stack automatically on
+structure, `/rdf:r-init` does the same in the plugin, and they stay with the project. Several stack automatically on
 multi-domain repositories:
 
 ```bash
 rdf init ~/projects/app                          # auto-detect
+rdf profile apply ~/projects/app                 # only the rules, no other files
 rdf init ~/projects/app --type rust,infrastructure   # force a set
 rdf profile list                                 # see what is available
 ```
@@ -50,9 +51,9 @@ Detection signals live in [`profiles/detection-rules.md`](https://github.com/rfx
 
 ## Modes
 
-Modes are session-scoped overlays. They change how agents think, and the only
-governance edit is the `Mode:` line in `.rdf/governance/index.md`. Switch with
-`/r-mode <name>`:
+A mode lasts until you switch. `/r-mode <name>`, or `rdf mode <name>` in a terminal,
+writes its rules to `.rdf/governance/mode.md`, where every agent that designs, builds or
+checks reads them:
 
 | Mode | Use it for |
 |------|-----------|
@@ -66,8 +67,8 @@ governance edit is the `Mode:` line in `.rdf/governance/index.md`. Switch with
 
 Short aliases work too: `dev`, `refactor`, `debug` and `docs`.
 
-Modes affect gates. In `security` mode, for example, the security review pass
-becomes blocking.
+A mode only adds. In `security` mode, for example, QA and the reviewer run on every
+phase and security findings block. No mode removes a check.
 
 ## Which rules win
 

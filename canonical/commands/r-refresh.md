@@ -133,7 +133,8 @@ For each governance file in .rdf/governance/:
   - Overwrite with regenerated content
 
 ### 3b. Update Each File
-- index.md — regenerate from current scan (always updated)
+- index.md — regenerate from current scan (always updated). Keep the `- Mode:`
+  line as it is, and leave `mode.md` alone: `/r-mode` owns both
 - architecture.md — update component map, boundaries
 - conventions.md — update coding patterns from scan
 - verification.md — update check list from detected tools

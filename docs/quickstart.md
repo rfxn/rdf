@@ -79,8 +79,12 @@ Restart Claude Code once. Hooks register themselves, and a SessionStart hook
 installs the `~/.rdf/state/` helpers; 11 state-backed commands run degraded
 until that first restart ([details](multi-tool-parity.md#claude-code-plugin-or-symlink-deploy)).
 
-Plugin commands are namespaced, so `/r-start` becomes `/rdf:r-start`. This
-path has no `rdf` CLI, so skip Step 2 and start at Step 3 with `/rdf:r-init`.
+Plugin commands are namespaced, so `/r-start` becomes `/rdf:r-start`. Skip Step 2
+and start at Step 3 with `/rdf:r-init`: it detects your stack and applies the same
+[profiles](profiles-modes.md#profiles) `rdf init` would.
+
+The plugin carries the `rdf` command too. Claude can run it for you, so ask for
+`rdf doctor` or `rdf tokens`. To type `rdf` in your own terminal, install from source.
 
 ## Step 2: Scaffold your project
 

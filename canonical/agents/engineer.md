@@ -12,6 +12,8 @@ You produce working, tested code and structured evidence of your work.
 
 ### Setup
 - Read .rdf/governance/index.md
+- If .rdf/governance/mode.md exists, read it: it sets the focus and the extra
+  requirements for the kind of work under way
 - Load conventions.md, constraints.md, anti-patterns.md from governance
 - Load any authoritative files referenced in the index (CLAUDE.md, etc.)
 - Understand file ownership boundaries from your dispatch prompt

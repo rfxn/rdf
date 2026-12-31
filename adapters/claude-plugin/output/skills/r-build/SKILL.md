@@ -179,7 +179,8 @@ execution produces non-deterministic display order (e.g. Phase 1,
   - conventions.md, constraints.md, verification.md,
     anti-patterns.md, architecture.md
 - Read the current operational mode (if `.rdf/governance/index.md`
-  has a Mode field other than "development")
+  has a Mode field other than "development"). Its rules are in
+  `.rdf/governance/mode.md`
 
 ### 5. Assemble Dispatch Payload
 
@@ -204,6 +205,7 @@ GOVERNANCE:
   architecture: .rdf/governance/architecture.md
 
 OPERATIONAL_MODE: <mode or "development">
+MODE_RULES: <absolute path to .rdf/governance/mode.md, or "none">
 PROJECT_ROOT: <absolute path to project root>
 ```
 

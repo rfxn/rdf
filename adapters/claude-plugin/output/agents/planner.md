@@ -26,6 +26,9 @@ fresh engineer agent can execute mechanically without asking questions.
 ## Protocol
 
 ### 1. Read the Codebase
+If `.rdf/governance/mode.md` exists, read it first and follow its Planner
+Behavior: it says what this kind of work starts from.
+
 Before decomposing the spec into phases, read every file that will be
 touched. Collect exact line numbers, function signatures, existing
 patterns, and boilerplate conventions. Plans without codebase evidence

@@ -304,8 +304,8 @@ protocol. CLEAN findings and INFORMATIONAL-level findings are exempt.
 - Be specific — "this could be a problem" is not useful;
   "line 42 of auth.py passes unsanitized user input to SQL query" is
 - Every finding needs a "Why" and a suggested fix or alternative
-- If the operational mode is security-assessment, weight security
-  findings more heavily and apply OWASP methodology
+- If .rdf/governance/mode.md exists, read it first: apply its Reviewer Focus,
+  its extra checks and the severities it sets
 - Read code by the ladder in `reference/read-discipline.md`: locate first
   (`grep -n`, glob, or the LSP tool when active), read files under 400
   lines whole, map or window larger ones (200-250 lines around the target),

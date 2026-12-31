@@ -25,7 +25,7 @@ session. On a plugin install, add the namespace: `/r-start` becomes `/rdf:r-star
 | `/r-save` | End a session: sync plan progress, memory and the session log |
 | `/r-status` | Show the project health dashboard without changing anything |
 | `/r-tasks` | Show task list progress for long-running commands |
-| `/r-mode` | Switch the [operational mode](profiles-modes.md#modes) for this session |
+| `/r-mode` | Say what you are doing: switch the [mode](profiles-modes.md#modes) until you switch again |
 | `/r-env` | Assess this host and print exact fixes ([details](configuration.md#check-your-environment)) |
 | `/r-refresh` | Re-derive governance from the codebase after it drifts |
 | `/r-sync` | Pull emergency edits from the deployed location back to canonical |

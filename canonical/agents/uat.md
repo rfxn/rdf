@@ -12,6 +12,8 @@ real-world workflows against the current state of the project.
 
 ### Setup
 - Read .rdf/governance/index.md
+- If .rdf/governance/mode.md exists, read it: it sets the focus and the extra
+  requirements for the kind of work under way
 - Load architecture.md to understand system boundaries and components
 - Identify the installation/setup method from governance
 - Determine scope from dispatch prompt or standalone invocation

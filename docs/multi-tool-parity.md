@@ -32,7 +32,8 @@ is a frozen legacy tier for enterprise users.
 |---|----------------|----------------|
 | **Install** | `rdf deploy claude-code` | `/plugin install rdf@rdf` |
 | **Command names** | `/r-start` | `/rdf:r-start` |
-| **`rdf` CLI** | Yes | No |
+| **`rdf` CLI** | In your terminal | Claude can run it; not in your terminal |
+| **Profiles** | `rdf init` | `/rdf:r-init` |
 | **Hooks** | Manual merge into `settings.json` | Register automatically |
 | **`~/.rdf/state/` helpers** | Symlinked by deploy | Copied by a SessionStart hook |
 

@@ -167,6 +167,9 @@ Extract:
 
 ### 1.2 Read the Codebase
 
+If `.rdf/governance/mode.md` exists, read it first and follow its Planner
+Behavior: it says what this kind of work starts from.
+
 Before writing any phase, read every file that will be touched.
 Collect:
 - Exact line numbers for code that will be moved, modified, or deleted

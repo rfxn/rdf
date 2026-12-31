@@ -94,7 +94,7 @@ function _rdf_complete {
     _rdf_words "$@"
     COMPREPLY=()
     if [ "$COMP_CWORD" -le 1 ]; then
-        words="run attach review use account peers shell tokens state doctor generate deploy sync init refresh migrate profile github help version"
+        words="run attach review use account peers shell tokens state doctor generate deploy sync init refresh migrate mode profile github help version"
     else
         case "$_rdf_w1" in
             run|c|x)
@@ -139,6 +139,11 @@ function _rdf_complete {
                     --days|--since|--session|--top) return 0 ;;
                     *) words="--claude --codex --all --project --transcripts --session --days --since --by --top --json --summary --pricing --no-cache help" ;;
                 esac ;;
+            mode)
+                if [ "$COMP_CWORD" -eq 2 ]; then words="list development security performance migration refactoring debugging documentation help"
+                else _rdf_lines compgen -d -- "$_rdf_cur"; return 0; fi ;;
+            profile)
+                [ "$COMP_CWORD" -eq 2 ] && words="list install remove status apply help" ;;
             generate|deploy)
                 words="claude-code claude-plugin codex antigravity agent-skills agents-md gemini-cli all" ;;
         esac

@@ -33,6 +33,7 @@ dispatch engineer, qa, uat, and reviewer subagents as needed.
   if empty.
 - Read `$plan_path` — identify target phase (argument or next pending)
 - Read .rdf/governance/index.md — load relevant governance
+- If .rdf/governance/mode.md exists, read it (see Operational Mode)
 - Determine execution mode from phase tag
 - Parse `**Regression-case**` field from the target phase; pass
   verbatim to the engineer subagent in the dispatch payload so the
@@ -363,6 +364,19 @@ must never let a security patch skip the Security pass.
 The cap can only lower the gate set derived from scope; it can never raise a
 scope:docs phase's gates, and it can never lower below the security floor. If
 `TIER` is unrecognized, treat as `full`.
+
+### Operational Mode
+
+When `.rdf/governance/mode.md` exists (in a worktree dispatch, under
+`PROJECT_ROOT_MAIN`), apply its Quality Gate Overrides after the tier cap:
+
+- Its minimum gates are a floor. They run whatever the scope or the tier, so
+  effective selection is `max(mode_floor, security_floor, min(scope_gate, tier_cap))`.
+- A finding it calls MUST-FIX or blocking blocks the phase.
+- An evidence requirement sends a finding or a phase result back until it is met.
+- It never removes a gate.
+
+Give the path to every agent you dispatch, and name the mode in the phase result.
 
 ### Sentinel Dispatch Payload (target-class derivation)
 
