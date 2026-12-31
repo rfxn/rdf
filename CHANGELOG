@@ -36,6 +36,7 @@
 [Change] rdf doctor: README checks WARN by default; they FAIL only where .rdf/docs-level is level-2 or level-3
 [Change] rdf init: always writes docs-level floor, where a project with bin/<name> or files/<name> used to get level-2
 [Change] demo walkthrough: labelled illustrative; its commit hashes, pull request and test counts were examples
+[Change] CI: GitHub Actions pinned to commit SHAs; Dependabot proposes their updates weekly
 
 ## 3.9.5
 
