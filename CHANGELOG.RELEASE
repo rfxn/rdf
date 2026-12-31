@@ -17,6 +17,8 @@
 [New] README rebuilt as a landing page: figures in light and dark for the pipeline, first run and sessions, tables in
       place of prose, and every section of the documentation standard's strictest level
 [New] assets/src: figure sources and build.sh; tests check the committed figures and the README's level
+[New] docs: One Real Change (3.8.1's commit guard, stage by stage) and A Full Review (rdf-reviewer on rdf c -t);
+      Agents says who does what and how to call one; Profiles and Modes says what each mode changes
 [New] rdf peers list and rdf use list, so every command that lists takes the same word: rdf account, profile, attach,
       peers and use
 [New] Profiles in the plugin: /rdf:r-init detects the stack and applies the same profiles as rdf init, through the new
@@ -44,6 +46,8 @@
 [Change] rdf init: always writes docs-level floor, where a project with bin/<name> or files/<name> used to get level-2
 [Change] demo walkthrough: labelled illustrative; its commit hashes, pull request and test counts were examples
 [Change] CI: GitHub Actions pinned to commit SHAs; Dependabot proposes their updates weekly
+[Change] README and docs home: new headline, one-line plugin install, the seven agents, and how profile, mode and
+         checks combine; figures and docs site in the rfxn.com colors and fonts; documentation standard 1.3.0
 
 ## 3.9.5
 

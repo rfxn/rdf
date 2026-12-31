@@ -10,7 +10,7 @@ description: "Reference for the rdf command line: generate, deploy, init, doctor
 
 Run `rdf <command> help` for full options (`rdf run help` covers `rdf c` and `rdf x`). If `rdf` is not on your
 `PATH`, use `bin/rdf` from your checkout or see the
-[Quickstart](quickstart.md#option-a-from-source-recommended).
+[Quickstart](quickstart.md#option-a-from-source).
 
 1. TOC
 {:toc}
@@ -22,7 +22,7 @@ Run `rdf <command> help` for full options (`rdf run help` covers `rdf c` and `rd
 | `rdf generate <target>` | Build tool-specific files from canonical sources |
 | `rdf deploy <target>` | Deploy generated output to its destination |
 | `rdf init <path>` | Scaffold a project: `CLAUDE.md`, `.rdf/`, profile reference docs |
-| `rdf profile apply [path]` | Write the matching profiles' rules to `.rdf/governance/reference/` and nothing else (`--type LIST` to choose). `/r-init` runs it |
+| `rdf profile apply [path]` | Write the matching profiles' rules and reference docs to `.rdf/governance/reference/`, and nothing else (`--type LIST` to choose). `/r-init` runs it |
 | `rdf mode [name] [path]` | Show or set [what you are doing](profiles-modes.md#modes): `security`, `debugging` and so on. `rdf mode list` shows them all. `/r-mode` runs it |
 | `rdf profile list\|install\|remove\|status` | Manage active profiles, resolving dependencies |
 | `rdf migrate [path]` | Move a project from `.claude/` and `work-output/` to `.rdf/` (`--dry-run`, or `--all` for every project in the workspace) |

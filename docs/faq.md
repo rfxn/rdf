@@ -95,7 +95,7 @@ Make sure `~/.local/bin` is on your `PATH`, or use `bin/rdf` from the checkout.
 ### `manual merge required: hooks.json`
 
 This is expected on a symlink deploy and does not affect the exit status. RDF does not
-edit your `settings.json`. Follow [the merge step](quickstart.md#option-a-from-source-recommended)
+edit your `settings.json`. Follow [the merge step](quickstart.md#option-a-from-source)
 to turn on hooks and the status line.
 
 ### `/r-start` shows no governance

@@ -1,17 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 180" width="830" height="180" role="img" aria-label="RDF. Your project's rules on every agent task. A docs edit passes one check before it ships, a one-file change two, a credential change three.">
-<title>RDF. Your project's rules on every agent task. A docs edit passes one check before it ships, a one-file change two, a credential change three.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 276" width="830" height="276" role="img" aria-label="RDF: run your coding agent like an engineering team, by your project's rules from first idea to release. Spec and plan: a planner designs and a reviewer argues. Build: an engineer builds, then QA and review check. Ship: changelog and release, with QA and review again.">
+<title>RDF: run your coding agent like an engineering team, by your project's rules from first idea to release. Spec and plan: a planner designs and a reviewer argues. Build: an engineer builds, then QA and review check. Ship: changelog and release, with QA and review again.</title>
 <style>{{style}}</style>
-<rect x=".5" y=".5" width="829" height="179" rx="10" class="panel"/>
-<g transform="translate(28 28)"><rect width="78" height="78" rx="16" class="card"/><path d="M43.5 37.6L47.0 41.4L44.2 44.8L39.8 42.0L36.5 44.1L37.1 49.2L32.8 50.3L30.9 45.5L27.0 45.2L24.4 49.7L20.3 48.1L21.6 43.0L18.6 40.5L13.9 42.7L11.6 38.9L15.5 35.6L14.6 31.8L9.5 30.8L9.8 26.4L15.0 26.0L16.5 22.4L13.0 18.6L15.8 15.2L20.2 18.0L23.5 15.9L22.9 10.8L27.2 9.7L29.1 14.5L33.0 14.8L35.6 10.3L39.7 11.9L38.4 17.0L41.4 19.5L46.1 17.3L48.4 21.1L44.5 24.4L45.4 28.2L50.5 29.2L50.2 33.6L45.0 34.0ZM24.0 30.0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z" class="ft" fill-rule="evenodd"/><path d="M47.0 41.9L45.4 37.1L49.6 35.2L52.1 39.6L55.8 39.7L58.5 35.4L62.6 37.5L60.7 42.2L62.9 45.2L67.9 44.6L68.8 49.1L64.0 50.6L63.1 54.2L66.7 57.7L63.7 61.3L59.6 58.4L56.2 59.9L55.6 64.9L51.0 64.8L50.6 59.8L47.3 58.1L43.1 60.8L40.3 57.1L44.0 53.7L43.3 50.1L38.5 48.4L39.7 43.9L44.6 44.7ZM49.5 49.9a4.2 4.2 0 1 0 8.4 0a4.2 4.2 0 1 0 -8.4 0Z" class="fa" fill-rule="evenodd"/></g>
-<text x="124" y="86" style="font-size:56px" class="s">RDF</text>
-<text x="28" y="134" style="font-size:15px" class="sub">Your project's rules</text>
-<text x="28" y="156" style="font-size:15px" class="sub">on every agent task</text>
-<g class="x"><text x="520" y="34" class="m sub">self-report</text><text x="614" y="34" class="m sub">QA</text><text x="702" y="34" class="m sub">review</text><text x="782" y="34" class="m sub">ship</text></g>
-<g class="b s"><text x="300" y="68">docs edit</text><text x="300" y="108">one file</text><text x="300" y="148">credentials</text></g>
-<path d="M412 63H766M412 103H766M412 143H766" class="la"/>
-<rect x="514" y="49" width="12" height="28" rx="4" class="soft"/><rect x="514" y="89" width="12" height="28" rx="4" class="soft"/><rect x="514" y="129" width="12" height="28" rx="4" class="soft"/>
-<rect x="608" y="89" width="12" height="28" rx="4" class="soft"/><rect x="608" y="129" width="12" height="28" rx="4" class="soft"/>
-<rect x="696" y="129" width="12" height="28" rx="4" class="soft"/>
-<circle cx="412" cy="63" r="4.500" class="fa"/><circle cx="412" cy="103" r="4.500" class="fa"/><circle cx="412" cy="143" r="4.500" class="fa"/>
-<g><circle cx="782" cy="63" r="12" class="soft"/><circle cx="782" cy="103" r="12" class="soft"/><circle cx="782" cy="143" r="12" class="soft"/><path d="M777 63l4 4 7-8M777 103l4 4 7-8M777 143l4 4 7-8" class="la"/></g>
+<rect x=".5" y=".5" width="829" height="275" rx="10" class="panel"/>
+<text x="30" y="38" class="x sub" letter-spacing="1.500">RFXN / RDF</text>
+<text x="29" y="79" class="i w" style="font-size:32px" letter-spacing="-.8">Run your coding agent</text>
+<text x="29" y="115" class="i w accent" style="font-size:32px" letter-spacing="-.8">like an engineering team.</text>
+<text x="800" y="79" class="i sub" style="font-size:15px" text-anchor="end">Your project's rules,</text>
+<text x="800" y="101" class="i sub" style="font-size:15px" text-anchor="end">from first idea to release</text>
+<rect x="30" y="138" width="176" height="98" rx="8" class="card"/>
+<text x="44" y="163" class="h">spec</text>
+<circle cx="48" cy="183" r="4" class="fa"/>
+<text x="60" y="188" class="i" style="font-size:13px">planner designs</text>
+<path d="M43 212l5-8 5 8z" class="fw"/>
+<text x="60" y="213" class="i warn" style="font-size:13px">reviewer argues</text>
+<path d="M211 187h12m-5-5l5 5-5 5" class="ls"/>
+<rect x="228" y="138" width="176" height="98" rx="8" class="card"/>
+<text x="242" y="163" class="h">plan</text>
+<circle cx="246" cy="183" r="4" class="fa"/>
+<text x="258" y="188" class="i" style="font-size:13px">planner splits it up</text>
+<path d="M241 212l5-8 5 8z" class="fw"/>
+<text x="258" y="213" class="i warn" style="font-size:13px">reviewer argues</text>
+<path d="M409 187h12m-5-5l5 5-5 5" class="ls"/>
+<rect x="426" y="138" width="176" height="98" rx="8" class="card"/>
+<text x="440" y="163" class="h">build</text>
+<circle cx="444" cy="183" r="4" class="fa"/>
+<text x="456" y="188" class="i" style="font-size:13px">engineer builds</text>
+<path d="M439 212l5-8 5 8z" class="fw"/>
+<text x="456" y="213" class="i warn" style="font-size:13px">QA and review check</text>
+<path d="M607 187h12m-5-5l5 5-5 5" class="ls"/>
+<rect x="624" y="138" width="176" height="98" rx="8" class="card"/>
+<text x="638" y="163" class="h">ship</text>
+<circle cx="642" cy="183" r="4" class="fa"/>
+<text x="654" y="188" class="i" style="font-size:13px">changelog, release</text>
+<path d="M637 212l5-8 5 8z" class="fw"/>
+<text x="654" y="213" class="i warn" style="font-size:13px">QA and review again</text>
+<text x="30" y="258" class="i sub" style="font-size:12.5px">Someone builds. Someone else pushes back.</text>
 </svg>

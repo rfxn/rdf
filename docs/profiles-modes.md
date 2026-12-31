@@ -2,20 +2,33 @@
 title: Profiles and Modes
 parent: Guides
 nav_order: 2
-description: "RDF profiles teach agents your stack and modes change how they work: 13 governance profiles from Python to Terraform and 7 session modes."
+description: "What the code is, what you are doing and what you touch: how RDF's 13 profiles, 7 modes and automatic checks shape each agent's work."
 ---
 
 # Profiles and modes
 {: .no_toc }
 
-A **profile** says what the code is. A **mode** says how you are working right
-now. They compose independently, which is why the same agents behave
-differently on a bash firewall and a Python pipeline.
+A **profile** says what the code is. A **mode** says what you are doing right now. RDF
+then looks at what each change touches and picks the **checks**. You pick the mode, and can
+ask for a [lighter process](pipeline.md#pick-a-tier) on a small change.
 
 1. TOC
 {:toc}
 
-![Profiles describe what you work with and modes describe what you work on; together they shape agent behavior](assets/profiles-modes.svg)
+![Your stack sets the profile, your focus sets the mode, and what the change touches sets the checks](assets/profiles-modes.svg)
+
+## How they combine
+
+Take one change: a fix to the login code of a Python service.
+
+| What sets it | Value | What it brings |
+|--------------|-------|----------------|
+| Profile, from the project | `python` | Python conventions, and a watch for unsafe deserialization and SSRF |
+| Mode, from you | `debugging` | A test must reproduce the bug before a fix is accepted |
+| Checks, from the change | Credentials | Self-report, QA and a full review with a security pass |
+
+Switch to `/r-mode security` and the profile and the files stay the same, but the planner
+now starts from how someone would attack the login.
 
 ## Profiles
 
@@ -25,7 +38,7 @@ multi-domain repositories:
 
 ```bash
 rdf init ~/projects/app                          # auto-detect
-rdf profile apply ~/projects/app                 # only the rules, no other files
+rdf profile apply ~/projects/app                 # only rules and reference docs
 rdf init ~/projects/app --type rust,infrastructure   # force a set
 rdf profile list                                 # see what is available
 ```
@@ -52,8 +65,8 @@ Detection signals live in [`profiles/detection-rules.md`](https://github.com/rfx
 ## Modes
 
 A mode lasts until you switch. `/r-mode <name>`, or `rdf mode <name>` in a terminal,
-writes its rules to `.rdf/governance/mode.md`, where every agent that designs, builds or
-checks reads them:
+writes its rules to `.rdf/governance/mode.md`, where the agents that design, build and
+review read them:
 
 | Mode | Use it for |
 |------|-----------|
@@ -66,6 +79,21 @@ checks reads them:
 | `documentation` | Read-then-write work: README rewrites, API docs, man pages, guides |
 
 Short aliases work too: `dev`, `refactor`, `debug` and `docs`.
+
+### What each mode changes
+
+| Mode | The planner starts by asking | The work can't pass without |
+|------|------------------------------|-----------------------------|
+| `development` | What should this do, and what is best practice? | The checks that fit what you touched |
+| `security` | How would someone attack this? | QA and a review on every phase. Security findings block |
+| `debugging` | What are the likely causes, ranked by evidence? | A test that reproduces the bug, before the fix |
+| `refactoring` | What calls this, and what does it call? | Proof that behavior didn't change, and no old name left behind |
+| `performance` | What is slow, and how do we know? | Before and after measurements, with no measured path over 5% slower |
+| `migration` | What breaks, and how do we roll back? | All four checks, with the rollback tested too |
+| `documentation` | What is missing or out of date? | Each statement checked against the source, and a user test |
+
+Each mode is one file you can read:
+[`modes/`](https://github.com/rfxn/rdf/tree/main/modes).
 
 A mode only adds. In `security` mode, for example, QA and the reviewer run on every
 phase and security findings block. No mode removes a check.

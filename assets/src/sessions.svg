@@ -2,7 +2,7 @@
 <title>rdf c -t starts Claude Code in a tmux session. The network drops and the terminal ends, but the session keeps working. rdf attach returns to it.</title>
 <style>{{style}}</style>
 <rect x=".5" y=".5" width="829" height="231" rx="10" class="panel"/>
-<text x="28" y="42" class="t">The connection drops. The work doesn't.</text>
+<text x="28" y="42" class="t i">The connection drops. The work doesn't.</text>
 <text x="28" y="108" class="b s">Your terminal</text><text x="28" y="168" class="b s">The session</text>
 <rect x="154" y="66" width="82" height="24" rx="5" class="card"/><text x="195" y="82" class="m c s">rdf c -t</text>
 <rect x="556" y="66" width="98" height="24" rx="5" class="card"/><text x="605" y="82" class="m c s">rdf attach</text>
@@ -13,5 +13,5 @@
 <circle cx="170" cy="104" r="5" class="ft"/><circle cx="605" cy="104" r="5" class="ft"/>
 <g><circle cx="170" cy="164" r="6" class="fa"/><circle cx="605" cy="164" r="6" class="fa"/></g>
 <text x="488" y="150" class="m c accent">still working</text>
-<text x="28" y="208" class="c sub">Claude Code or Codex · your own tmux settings apply · attach from any terminal on the host</text>
+<text x="28" y="208" class="c sub i">Claude Code or Codex · your own tmux settings apply · attach from any terminal on the host</text>
 </svg>

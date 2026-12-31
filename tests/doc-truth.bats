@@ -435,6 +435,20 @@ FOOMD
     [ -z "$broken" ] || { echo "broken links:${broken}"; false; }
 }
 
+@test "docs home: every internal link and image exists, and none is left over" {
+    local f u target broken=""
+    while IFS= read -r u; do
+        target="$RDF_SRC/docs${u}"
+        case "$u" in /) target="$RDF_SRC/docs/index.md" ;; *.html) target="${target%.html}.md" ;; esac
+        [ -e "$target" ] || broken="${broken} ${u}"
+    done < <(grep -hoE "'/[^']*' \\| relative_url" "$RDF_SRC/docs/index.md" "$RDF_SRC"/docs/_layouts/*.html | cut -d"'" -f2 | sort -u)
+    [ -z "$broken" ] || { echo "broken:${broken}"; false; }
+    for f in "$RDF_SRC"/docs/assets/*.svg; do
+        case "$f" in */favicon.svg) continue ;; esac
+        grep -q "assets/$(basename "$f")" "$RDF_SRC"/docs/*.md || { echo "unused: $f"; false; }
+    done
+}
+
 @test "README meets the strictest level of RDF's own documentation standard" {
     local p; p="$(mktemp -d)"
     mkdir -p "${p}/.rdf"

@@ -2,27 +2,33 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-    <img alt="RDF: your project's rules on every agent task. A docs edit passes one check, a one-file change two, a credential change three" src="assets/banner-dark.svg" width="830">
+    <img alt="Run your coding agent like an engineering team, by your project's rules, from first idea to release. Someone builds and someone else pushes back: spec, plan, build and ship" src="assets/banner-dark.svg" width="830">
   </picture>
 </p>
 
 <p align="center">
   <a href="https://github.com/rfxn/rdf/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/rfxn/rdf/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
-  <a href="CHANGELOG"><img src="https://img.shields.io/github/v/release/rfxn/rdf?style=flat-square&label=version&color=15803d" alt="Version"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL_v2-15803d?style=flat-square" alt="License: GPL v2"></a>
-  <a href="#6-tool-integration"><img src="https://img.shields.io/badge/adapters-5-51607a?style=flat-square" alt="5 adapters"></a>
-  <a href="https://rfxn.github.io/rdf/profiles-modes.html"><img src="https://img.shields.io/badge/profiles-13-51607a?style=flat-square" alt="13 profiles"></a>
+  <a href="CHANGELOG"><img src="https://img.shields.io/github/v/release/rfxn/rdf?style=flat-square&label=version&color=0e7490" alt="Version"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL_v2-0e7490?style=flat-square" alt="License: GPL v2"></a>
+  <a href="#6-tool-integration"><img src="https://img.shields.io/badge/adapters-5-52525b?style=flat-square" alt="5 adapters"></a>
+  <a href="https://rfxn.github.io/rdf/profiles-modes.html"><img src="https://img.shields.io/badge/profiles-13-52525b?style=flat-square" alt="13 profiles"></a>
 </p>
 
-**RDF makes Claude Code, Codex and Antigravity CLI follow your project's rules on every task.**
-It learns your repo, writes the rules down, and takes each change from spec to release with
-checks sized to the risk.
+**RDF gives Claude Code a planner, an engineer, QA and a reviewer who pushes back, on the design
+as well as the code.** They work by your project's rules, from first idea to release.
+
+```bash
+claude plugin marketplace add rfxn/rdf && claude plugin install rdf@rdf
+```
+
+Start Claude Code in your project and run `/rdf:r-init`. For Codex, Antigravity CLI or `rdf` in
+your own terminal, [install from source](#quick-start).
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/pipeline-light.svg">
-    <img alt="The RDF pipeline: spec, plan, build and ship. Each build phase passes gates set by what it touches, and failed work goes back to be fixed" src="assets/pipeline-dark.svg" width="830">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/agents-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/agents-light.svg">
+    <img alt="The seven RDF agents. The planner designs and the reviewer argues with the design. The dispatcher runs the plan and the engineer builds test-first. QA, the reviewer, a user tester and a claims checker check the result" src="assets/agents-dark.svg" width="830">
   </picture>
 </p>
 
@@ -30,11 +36,11 @@ checks sized to the risk.
 
 ## What's New
 
-- **Sessions outlive the connection:** `rdf c -t` runs Claude Code in tmux, and `rdf attach` brings you back
-- **Logins warn before they expire:** account lists show the time left (Linux)
-- **Sessions find each other:** `rdf peers` shows each live session, on any account
+- **Sessions outlive the connection:** `rdf c -t`, then `rdf attach`
+- **Logins warn before they expire:** `rdf account list` (Linux)
+- **Sessions find each other:** `rdf peers` shows live Claude Code sessions, on any account
 
-Full history: [CHANGELOG](CHANGELOG).
+[Changelog](CHANGELOG)
 
 ## Contents
 
@@ -44,7 +50,7 @@ Full history: [CHANGELOG](CHANGELOG).
 
 ## Quick Start
 
-You need `git`, `bash` 3.2+, `jq` and an AI coding tool.
+From source, you need `git`, `bash` 3.2+, `jq` and an AI coding tool:
 
 ```bash
 git clone https://github.com/rfxn/rdf.git ~/rdf && cd ~/rdf
@@ -60,39 +66,49 @@ bin/rdf init ~/projects/my-app    # detects your stack, writes CLAUDE.md and .rd
   </picture>
 </p>
 
-Then open your project in Claude Code:
-
-```text
-/r-init      read the code and write its rules
-/r-start     see version, plan progress and warnings
-/r-spec      describe a change; each command names the next
-```
+Open your project in Claude Code and run `/r-init`, then pick a start from [Usage](#4-usage).
 
 ## 1. Introduction
 
-| You get | Because |
-|---------|---------|
-| Rules that stick | Agents read them before they work |
-| Mistakes caught early | A reviewer challenges the spec and the plan first |
-| Proof, not promises | Gates show test output and commit hashes |
-| Visible spend | `rdf tokens` reads transcripts on your machine and sends nothing |
-| A small footprint | The default deploy adds ~0.1K always-loaded tokens, [before `CLAUDE.md` and skills](https://rfxn.github.io/rdf/token-usage.html#what-rdf-adds-to-every-session) |
+The checks grow with the risk:
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/pipeline-light.svg">
+    <img alt="The RDF pipeline: spec, plan, build and ship. Each build phase passes gates set by what it touches, and failed work goes back to be fixed" src="assets/pipeline-dark.svg" width="830">
+  </picture>
+</p>
+
+- **[One real change](https://rfxn.github.io/rdf/real-change.html):** the reviewer's simpler idea replaced the first approach
+- **[A full review](https://rfxn.github.io/rdf/example-review.html):** a bug in 11 of 25 paired launches, 0 after the fix
 
 ## 2. Installation
 
 | Route | How |
 |-------|-----|
-| From source | [Quick Start](#quick-start), above |
-| Claude Code plugin | `/plugin marketplace add rfxn/rdf`, then `/plugin install rdf@rdf`. Commands become `/rdf:r-*` |
+| Claude Code plugin | The one line at the top. Commands start with `/rdf:`, as in `/rdf:r-spec` |
+| From source | [Quick Start](#quick-start). Adds `rdf` to your terminal |
 | Codex, Antigravity CLI and others | [Tool Integration](#6-tool-integration) |
 | Upgrade | `git pull`, then generate and deploy again |
 
+The default deploy adds ~0.1K always-loaded tokens,
+[before `CLAUDE.md` and skills](https://rfxn.github.io/rdf/token-usage.html#what-rdf-adds-to-every-session).
 The [Quickstart](https://rfxn.github.io/rdf/quickstart.html) covers hooks and `PATH`, and the
 [FAQ](https://rfxn.github.io/rdf/faq.html#update-and-uninstall) covers removal.
 
 ## 3. Configuration
 
-`rdf init` and `/r-init` cover most projects. Your rules are plain files:
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/profiles-modes-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/profiles-modes-light.svg">
+    <img alt="Your stack sets the profile, your focus sets the mode, and what the change touches sets the checks. In each mode the same planner starts from a different question" src="assets/profiles-modes-dark.svg" width="830">
+  </picture>
+</p>
+
+You pick the mode, as in `/r-mode security`. RDF works out
+[the other two](https://rfxn.github.io/rdf/profiles-modes.html). Your rules are plain files:
 
 | To change | Edit |
 |-----------|------|
@@ -105,17 +121,16 @@ The most specific rule wins. See the
 
 ## 4. Usage
 
-| When you want to | Run |
-|------------------|-----|
-| Pick up where you left off | `/r-start` |
-| Design a change | `/r-spec` |
-| Split it into phases | `/r-plan`, or `/r-plan --bugfix` for a small fix |
-| Build it through the gates | `/r-build` |
-| Release it | `/r-ship` |
-| Check any diff | `/r-verify` or `/r-review` |
-| Stop for the day | `/r-save` |
-| Check project health | `rdf doctor` |
-| See what sessions cost | `rdf tokens` |
+| You have | Run | You get |
+|----------|-----|---------|
+| An idea | `/r-spec` | A design that a reviewer has tried to break |
+| A spec | `/r-plan` | Small phases, each with its files and tests |
+| A bug | `/r-plan --bugfix` | A plan that starts with a failing test |
+| A plan | `/r-build` | Tested commits, one phase at a time |
+| A finished branch | `/r-ship` | Checks, a changelog and a pull request |
+| Any diff | `/r-review` | A second opinion that tries to prove you wrong |
+
+`/r-start` picks up where you left off, and `/r-save` ends the day.
 
 All [38 commands](https://rfxn.github.io/rdf/commands.html) ·
 [CLI reference](https://rfxn.github.io/rdf/cli.html) ·
@@ -158,8 +173,7 @@ All [38 commands](https://rfxn.github.io/rdf/commands.html) ·
   </picture>
 </p>
 
-Accounts share projects, memory and `--resume` history. See
-[launchers and accounts](https://rfxn.github.io/rdf/accounts.html).
+Accounts share projects, memory and `--resume` history: [details](https://rfxn.github.io/rdf/accounts.html).
 
 ## 6. Tool Integration
 
@@ -185,7 +199,7 @@ RDF governs [APF](https://github.com/rfxn/advanced-policy-firewall),
 | You see | Do this |
 |---------|---------|
 | `/r-start` shows no governance | Run `/r-init` in the project |
-| A blank status line | Install `jq` and merge the [hooks](https://rfxn.github.io/rdf/quickstart.html#option-a-from-source-recommended) |
+| A blank status line | Install `jq` and merge the [hooks](https://rfxn.github.io/rdf/quickstart.html#option-a-from-source) |
 | `rdf doctor` warns about your README | Optional: those are [RDF's README suggestions](https://rfxn.github.io/rdf/faq.html#rdf-doctor-warns-about-my-readme) |
 | Your SSH connection dropped | `rdf attach`, if you launched with `-t` |
 

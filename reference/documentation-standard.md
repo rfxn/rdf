@@ -1,6 +1,6 @@
 # Documentation Standard
 
-**Version:** 1.2.0
+**Version:** 1.3.0
 **Project:** RDF (rfxn Development Framework)
 **Scope:** README structure, section ordering, SVG asset specifications,
 badge conventions, documentation levels, and companion file requirements
@@ -188,8 +188,8 @@ exact filenames.
 
 | Asset | File | Dimensions | Required at | Structure |
 |-------|------|------------|-------------|-----------|
-| Banner (dark) | `assets/banner-dark.svg` | 830×140-180px | Level 2 | Dark background, project name (monospace), project icon/glyph, one-line tagline |
-| Banner (light) | `assets/banner-light.svg` | 830×140-180px | Level 2 | Light background variant of the same layout |
+| Banner (dark) | `assets/banner-dark.svg` | 830×140-280px | Level 2 | Dark background, project name or headline, one-line tagline, at most one small figure |
+| Banner (light) | `assets/banner-light.svg` | 830×140-280px | Level 2 | Light background variant of the same layout |
 | Pipeline/architecture | `assets/pipeline-dark.svg`, `-light.svg` | 830×250-450px | Level 3 | Tool workflow as a left-to-right flow of cards |
 | Terminal demo | `assets/terminal-demo-dark.svg`, `-light.svg` | 830×variable | Level 3 | A terminal window with captured CLI output |
 
@@ -248,17 +248,18 @@ URI. Pattern:
 </defs>
 ```
 
-Fallback font stack: `'JetBrains Mono', ui-monospace, Consolas, monospace`.
+Fallback font stack: `'JetBrains Mono', ui-monospace, Consolas, monospace`. Headings and
+sentences may use Inter, embedded the same way; commands, code and labels stay monospaced.
 
 ### SVG Structure Guidelines
 
 Banner SVGs should be simple and maintainable:
 
-- Dark banner: background `#07080a` or `#0d1117`, text `#ffffff`,
-  accent `#4ade80`
-- Light banner: background `#f8fafc` or `#ffffff`, text `#0f172a`,
-  accent `#16a34a` (darkened green for contrast)
-- Project name in large monospace font (24-36px)
+- Dark banner: background `#09090b` or `#0d1117`, text `#fafafa`, and the
+  project's accent (`#22d3ee` for RDF, `#4ade80` for the security tools)
+- Light banner: background `#f5f6f8` or `#ffffff`, text `#09090b`, and the
+  accent darkened to 4.5:1 contrast (`#0e7490`, `#15803d`)
+- Project name or headline in a large font (24-36px)
 - One-line tagline in smaller weight (14-16px)
 - Project icon/glyph as SVG path (not external image)
 - No photographic backgrounds — flat or gradient only
