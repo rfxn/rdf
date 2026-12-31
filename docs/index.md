@@ -52,7 +52,7 @@ permalink: /
 <p class="sub">Three things shape how the team works. You pick one of them. RDF works out the other two.</p>
 <div class="grid three">
 <div class="card"><p class="when">once per project</p><h3>Your stack</h3><p>A profile holds the rules for your language and tools. RDF detects yours, from 11 stacks that run from Python to Terraform.</p></div>
-<div class="card focus"><p class="when">until you switch</p><h3>Your focus</h3><p>A mode says what you're doing right now. You pick it with <code>/rdf:r-mode</code>, and every agent that designs, builds or checks reads its rules.</p></div>
+<div class="card focus"><p class="when">until you switch</p><h3>Your focus</h3><p>A mode says what you're doing right now. You pick it with <code>/rdf:r-mode</code>, and the agents that design, build and review follow its rules.</p></div>
 <div class="card push"><p class="when">every change</p><h3>Your risk</h3><p>RDF looks at what a change touches and picks the checks, from a quick self-report to a full review.</p></div>
 </div>
 <h3 style="margin-top:44px">Same team, different job</h3>

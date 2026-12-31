@@ -65,8 +65,8 @@ Detection signals live in [`profiles/detection-rules.md`](https://github.com/rfx
 ## Modes
 
 A mode lasts until you switch. `/r-mode <name>`, or `rdf mode <name>` in a terminal,
-writes its rules to `.rdf/governance/mode.md`, where every agent that designs, builds or
-checks reads them:
+writes its rules to `.rdf/governance/mode.md`, where the agents that design, build and
+review read them:
 
 | Mode | Use it for |
 |------|-----------|
