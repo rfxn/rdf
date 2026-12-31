@@ -1,6 +1,6 @@
 title: RDF for AI Agents
-tagline: Spec-driven governance for Claude Code
-description: "Add project governance, a spec-to-ship pipeline and adversarial quality gates to Claude Code, Codex and Antigravity CLI. Install in five minutes."
+tagline: Run your coding agent like an engineering team
+description: "Run your coding agent like an engineering team: specs, plans, tests and reviews by your project's rules. For Claude Code, with core commands on Codex and Antigravity CLI."
 url: https://rfxn.github.io
 baseurl: /rdf
 lang: en-US
@@ -14,7 +14,7 @@ plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
   - jekyll-include-cache
-color_scheme: dark
+color_scheme: rfxn
 search_enabled: true
 heading_anchors: true
 back_to_top: true

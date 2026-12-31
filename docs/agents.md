@@ -8,13 +8,52 @@ description: "RDF's seven universal agents and two effort variants: roles, model
 # Agents
 {: .no_toc }
 
-RDF uses seven universal agents, plus two variants that differ only in effort. Their
-behavior comes from each project's governance files, not from domain knowledge baked
-into prompts. A QA agent reviewing a bash firewall and one reviewing a Python
-pipeline follow different rules because their governance differs.
+In Claude Code, RDF splits the work between seven agents. Some design and build, others
+push back, and all of them follow your project's rules. Codex and Antigravity CLI get the
+[core commands](multi-tool-parity.md) without separate agents.
 
 1. TOC
 {:toc}
+
+![The seven RDF agents: who designs, who builds and who checks](assets/agents.svg)
+
+## Who does what, and when
+
+| Stage | Agent | What it hands over | Edits your code |
+|-------|-------|--------------------|-----------------|
+| Design | **Planner** | A spec, then a plan in small phases | No, it writes specs and plans |
+| Design | **Reviewer**, challenge | Findings on the spec and the plan, before you approve them | No edit tools |
+| Build | **Dispatcher** | Each phase to an engineer, then to the checks it needs | Runs the others |
+| Build | **Engineer** | A failing test, the code that passes it, and the evidence | Yes |
+| Check | **QA** | Results of your project's lint, tests and rules | No edit tools |
+| Check | **Reviewer**, sentinel | Findings on the change, each with steps and evidence | No edit tools |
+| Check | **User tester** | What happened when it used the change like a customer | No edit tools |
+| Check | **Claims checker** | A verdict on each claim in a text you're about to post | Told not to; it writes only its report |
+
+When a check fails, the finding goes back to the engineer, up to three times. After that
+the dispatcher stops and brings it to you.
+
+`/r-spec` and `/r-plan` run the planner in your own session, so you can talk to it. The
+others start fresh, with only what their job needs.
+
+## Call one yourself
+
+| When you want | Run |
+|---------------|-----|
+| Holes poked in a spec or a plan | `/r-review --challenge <file>` |
+| Finished work attacked | `/r-review --sentinel` |
+| Your project's checks run on a diff | `/r-verify` |
+| Someone to use it like a customer | `/r-test` |
+| Text checked before you post it | Ask Claude to use the `rdf-claims` agent |
+
+[A full review, as written](example-review.md) shows what comes back.
+
+## The same agent, on your project
+
+An agent's rules come from your project's governance files, not from its prompt. QA on a
+bash firewall and QA on a Python pipeline run different checks. A
+[mode](profiles-modes.md#modes) then changes the focus: in `security`, the planner starts
+from attacks and the reviewer's security findings block.
 
 ## Roster
 

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 388" width="830" height="388" role="img" aria-label="The seven RDF agents. Design it: the planner writes the design and the plan, and the reviewer argues with both before you approve. Build it: the dispatcher runs the plan and picks the checks, and the engineer writes a failing test and then the code. Check it: QA runs your project's lint, tests and rules; the reviewer tries to break the change; a user tester uses it the way a customer would; a claims checker checks what you are about to post. The checkers report and the engineer fixes.">
+<title>The seven RDF agents: who designs, who builds and who checks</title>
+<style>{{style}}</style>
+<rect x=".5" y=".5" width="829" height="387" rx="10" class="panel"/>
+<text x="28" y="42" class="i w" style="font-size:22px">Meet the team</text>
+<text x="802" y="42" class="i sub" style="font-size:13px" text-anchor="end">Seven agents, one set of rules: yours</text>
+<path d="M28 86h382.5" class="la" style="stroke-width:2"/>
+<text x="28" y="78" class="i w" style="font-size:14px">Design it</text>
+<path d="M419 86h382.5" class="la" style="stroke-width:2"/>
+<text x="419" y="78" class="i w" style="font-size:14px">Build it</text>
+<path d="M28 246h773.5" class="lw" style="stroke-width:2"/>
+<text x="28" y="238" class="i w" style="font-size:14px">Check it</text>
+<text x="801.5" y="238" class="i sub" style="font-size:12px" text-anchor="end">They report. The engineer fixes.</text>
+<rect x="28" y="98" width="187" height="106" rx="8" class="card"/>
+<g transform="translate(42 112) scale(1)" class="la" style="stroke-width:1.8"><path d="M4 3h11l5 5v13H4zM15 3v5h5M8 12h8M8 16h5"/></g>
+<text x="74" y="129" class="i w" style="font-size:14.5px">Planner</text>
+<text x="42" y="164" class="i sub" style="font-size:12.5px">Researches, then writes</text>
+<text x="42" y="182" class="i sub" style="font-size:12.5px">the design and the plan</text>
+<rect x="223.5" y="98" width="187" height="106" rx="8" class="card"/>
+<g transform="translate(237.5 112) scale(1)" class="lw" style="stroke-width:1.8"><path d="M4 4h16v12h-8l-5 4v-4H4z"/><path d="M9.800 8.300a2.300 2.300 0 1 1 3.200 2.100q-1 .5-1 1.300M12 13.600v.1"/></g>
+<text x="269.5" y="129" class="i w" style="font-size:14.5px">Reviewer: design</text>
+<text x="237.5" y="164" class="i sub" style="font-size:12.5px">Argues with both before</text>
+<text x="237.5" y="182" class="i sub" style="font-size:12.5px">you approve anything</text>
+<rect x="419" y="98" width="187" height="106" rx="8" class="card"/>
+<g transform="translate(433 112) scale(1)" class="la" style="stroke-width:1.8"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 12h10M7 11l10-5M7 13l10 5"/></g>
+<text x="465" y="129" class="i w" style="font-size:14.5px">Dispatcher</text>
+<text x="433" y="164" class="i sub" style="font-size:12.5px">Runs the plan and picks</text>
+<text x="433" y="182" class="i sub" style="font-size:12.5px">the checks each step needs</text>
+<rect x="614.5" y="98" width="187" height="106" rx="8" class="card"/>
+<g transform="translate(628.5 112) scale(1)" class="la" style="stroke-width:1.8"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></g>
+<text x="660.5" y="129" class="i w" style="font-size:14.5px">Engineer</text>
+<text x="628.5" y="164" class="i sub" style="font-size:12.5px">Writes a failing test,</text>
+<text x="628.5" y="182" class="i sub" style="font-size:12.5px">then the code that passes</text>
+<rect x="28" y="258" width="187" height="106" rx="8" class="card"/>
+<g transform="translate(42 272) scale(1)" class="lw" style="stroke-width:1.8"><path d="M9 3h6M10 3v6l-5.500 9a2 2 0 0 0 1.700 3h11.600a2 2 0 0 0 1.700-3L14 9V3M7.500 15h9"/></g>
+<text x="74" y="289" class="i w" style="font-size:14.5px">QA</text>
+<text x="42" y="324" class="i sub" style="font-size:12.5px">Runs your project's own</text>
+<text x="42" y="342" class="i sub" style="font-size:12.5px">lint, tests and rules</text>
+<rect x="223.5" y="258" width="187" height="106" rx="8" class="card"/>
+<g transform="translate(237.5 272) scale(1)" class="lw" style="stroke-width:1.8"><path d="M12 3l8 3v6c0 5-3.500 7.500-8 9-4.500-1.500-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></g>
+<text x="269.5" y="289" class="i w" style="font-size:14.5px">Reviewer: code</text>
+<text x="237.5" y="324" class="i sub" style="font-size:12.5px">Tries to break the change</text>
+<text x="237.5" y="342" class="i sub" style="font-size:12.5px">and shows how it did</text>
+<rect x="419" y="258" width="187" height="106" rx="8" class="card"/>
+<g transform="translate(433 272) scale(1)" class="lw" style="stroke-width:1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></g>
+<text x="465" y="289" class="i w" style="font-size:14.5px">User tester</text>
+<text x="433" y="324" class="i sub" style="font-size:12.5px">Uses it the way your</text>
+<text x="433" y="342" class="i sub" style="font-size:12.5px">customer would</text>
+<rect x="614.5" y="258" width="187" height="106" rx="8" class="card"/>
+<g transform="translate(628.5 272) scale(1)" class="lw" style="stroke-width:1.8"><path d="M4 5h16M4 10h10M4 15h7"/><path d="M14 17l2.500 2.500L21 14"/></g>
+<text x="660.5" y="289" class="i w" style="font-size:14.5px">Claims checker</text>
+<text x="628.5" y="324" class="i sub" style="font-size:12.5px">Checks what you are about</text>
+<text x="628.5" y="342" class="i sub" style="font-size:12.5px">to post against the source</text>
+</svg>

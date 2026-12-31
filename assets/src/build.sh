@@ -8,12 +8,12 @@ src="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 root="$(cd "${src}/../.." && pwd)"
 out="${1:-${root}}"
 
-dark='panel=#0b0f14 card=#161b22 line=#30363d text=#f0f6fc sub=#9da7b3 accent=#4ade80 soft=#12301f warn=#f0a84b bad=#ff7b72 rule=#a78bfa'
-light='panel=#f8fafc card=#ffffff line=#d0d9e3 text=#0f172a sub=#51607a accent=#15803d soft=#dcfce7 warn=#b45309 bad=#b91c1c rule=#6d28d9'
+dark='panel=#09090b card=#18181b line=#3f3f46 text=#fafafa sub=#a1a1aa accent=#22d3ee soft=#083344 ok=#4ade80 warn=#fbbf24 bad=#f87171 rule=#a78bfa'
+light='panel=#f5f6f8 card=#ffffff line=#d4d4d8 text=#09090b sub=#52525b accent=#0e7490 soft=#cffafe ok=#15803d warn=#b45309 bad=#b91c1c rule=#6d28d9'
 
-_font() {
-    printf "@font-face{font-family:'JetBrains Mono';font-weight:%s;src:url(data:font/woff2;base64,%s) format('woff2')}" \
-        "$1" "$(base64 < "${src}/fonts/JetBrainsMono-$1.woff2" | tr -d '\n')"
+_font() {  # family, file stem, weight
+    printf "@font-face{font-family:'%s';font-weight:%s;src:url(data:font/woff2;base64,%s) format('woff2')}" \
+        "$1" "$3" "$(base64 < "${src}/fonts/$2-$3.woff2" | tr -d '\n')"
 }
 
 # terminal capture -> SVG template; line 1 is "title | alt text", the rest is verbatim output
@@ -28,7 +28,7 @@ _terminal() {
             else if (line ~ /^ *NAME /) cls = "b sub"
             else if (line ~ /^ *Summary/) cls = "b s"
             else sub(/^rdf:/, "<tspan class=\"sub\">&</tspan>", line)
-            line = mark(line, "\\[OK\\]", "accent"); line = mark(line, "\\[WARN\\]", "warn"); line = mark(line, "\\[FAIL\\]", "bad")
+            line = mark(line, "\\[OK\\]", "ok"); line = mark(line, "\\[WARN\\]", "warn"); line = mark(line, "\\[FAIL\\]", "bad")
             if (line != "") body = body "<text x=\"28\" y=\"" y "\" class=\"" cls "\" xml:space=\"preserve\">" line "</text>\n"
         }
         END {
@@ -43,7 +43,9 @@ _terminal() {
         }' "$1"
 }
 
-style="$(_font 400)$(_font 700)$(tr -d '\n' < "${src}/style.css")"
+mono="$(_font 'JetBrains Mono' JetBrainsMono 400)$(_font 'JetBrains Mono' JetBrainsMono 700)"
+sans="$(_font Inter Inter 400)$(_font Inter Inter 600)"
+css="$(tr -d '\n' < "${src}/style.css")"
 
 _render() {  # template, theme name, token list
     local args=(-e "s|{{style}}|${style}|") pair
@@ -56,7 +58,11 @@ tmp="$(mktemp)"
 trap 'command rm -f "$tmp"' EXIT
 for f in "${src}"/*.svg "${src}"/*.txt; do
     name="$(basename "$f")"; name="${name%.*}"
-    if [[ "$f" == *.txt ]]; then _terminal "$f" > "$tmp"; else command cat "$f" > "$tmp"; fi
+    if [[ "$f" == *.txt ]]; then
+        style="${mono}${css}"; _terminal "$f" > "$tmp"
+    else
+        style="${mono}${sans}${css}"; command cat "$f" > "$tmp"
+    fi
     if [[ "$name" == social-preview ]]; then _render "$tmp" "${name}.svg" "$dark"; continue; fi
     _render "$tmp" "${name}-dark.svg" "$dark"
     _render "$tmp" "${name}-light.svg" "$light"

@@ -2,7 +2,7 @@
 <title>The RDF pipeline: spec, plan, build and ship, with gates set by what each phase touches and the project's rules under every stage</title>
 <style>{{style}}</style>
 <rect x=".5" y=".5" width="829" height="451" rx="10" class="panel"/>
-<text x="28" y="42" class="t">From request to release</text>
+<text x="28" y="42" class="t i">From request to release</text>
 <rect x="28" y="64" width="176" height="192" rx="8" class="card"/><rect x="40" y="76" width="152" height="76" rx="6" class="well"/>
 <rect x="227" y="64" width="176" height="192" rx="8" class="card"/><rect x="239" y="76" width="152" height="76" rx="6" class="well"/>
 <rect x="426" y="64" width="176" height="192" rx="8" class="card"/><rect x="438" y="76" width="152" height="76" rx="6" class="well"/>
@@ -19,11 +19,11 @@
 <!-- ship: branch into main -->
 <path d="M655 128h116M671 128q14 0 18-13t18-13h16q14 0 18 13t14 13" class="ls"/><path d="M671 128q14 0 18-13t18-13h16q14 0 18 13t14 13" class="la"/><circle cx="671" cy="128" r="5" class="fa"/><circle cx="715" cy="102" r="5" class="fa"/><circle cx="755" cy="128" r="9" class="soft"/><path d="M751 128l3 3 5-6" class="la" style="stroke-width:2"/>
 <g class="m"><text x="116" y="180" class="h">/r-spec</text><text x="315" y="180" class="h">/r-plan</text><text x="514" y="180" class="h">/r-build</text><text x="713" y="180" class="h">/r-ship</text></g>
-<g class="m c"><text x="116" y="201" class="sub">Research, design,</text><text x="116" y="218" class="sub">then a hard review</text><text x="315" y="201" class="sub">Small phases, each</text><text x="315" y="218" class="sub">with its files</text><text x="514" y="201" class="sub">Failing test first,</text><text x="514" y="218" class="sub">then the gates</text><text x="713" y="201" class="sub">Verify, changelog,</text><text x="713" y="218" class="sub">release prep</text></g>
+<g class="m c"><text x="116" y="201" class="sub i">Research, design,</text><text x="116" y="218" class="sub i">then a hard review</text><text x="315" y="201" class="sub i">Small phases, each</text><text x="315" y="218" class="sub i">with its files</text><text x="514" y="201" class="sub i">Failing test first,</text><text x="514" y="218" class="sub i">then the gates</text><text x="713" y="201" class="sub i">Verify, changelog,</text><text x="713" y="218" class="sub i">release prep</text></g>
 <g class="m c"><text x="116" y="243" class="accent">docs/specs/*.md</text><text x="315" y="243" class="accent">docs/plans/*.md</text><text x="514" y="243" class="accent">commits</text><text x="713" y="243" class="accent">pull request</text></g>
 <path d="M504 260v18m-5-5l5 5 5-5" class="la"/><path d="M526 278v-18m-5 5l5-5 5 5" class="lw"/><text x="538" y="273" class="c warn">fix and retry</text>
 <rect x="28" y="284" width="773" height="88" rx="8" class="card" style="stroke:{{accent}};stroke-width:1.600"/>
-<text x="46" y="313" class="h">Gates</text><text x="46" y="334" class="c sub">set by what</text><text x="46" y="350" class="c sub">a phase touches</text>
+<text x="46" y="313" class="h">Gates</text><text x="46" y="334" class="c sub i">set by what</text><text x="46" y="350" class="c sub i">a phase touches</text>
 <g class="m x">
 <circle cx="208" cy="307" r="9.500" class="fa"/><text x="208" y="311" class="on">1</text>
 <circle cx="307" cy="307" r="9.500" class="fa"/><text x="307" y="311" class="on">1</text><circle cx="331" cy="307" r="9.500" class="fa"/><text x="331" y="311" class="on">2</text>
@@ -32,6 +32,6 @@
 <circle cx="686" cy="307" r="9.500" class="fa"/><text x="686" y="311" class="on">1</text><circle cx="710" cy="307" r="9.500" class="fa"/><text x="710" y="311" class="on">2</text><circle cx="734" cy="307" r="9.500" class="fa"/><text x="734" y="311" class="on">3</text><circle cx="758" cy="307" r="9.500" class="fa"/><text x="758" y="311" class="on">4</text>
 </g>
 <g class="m c"><text x="208" y="334">docs</text><text x="319" y="334">one file</text><text x="448" y="334">several files</text><text x="585" y="334">sensitive</text><text x="722" y="334">CLI</text></g>
-<text x="178" y="359" class="c sub">1 self-report · 2 QA · 3 review (outline: 2 of its 3 passes) · 4 user test</text>
-<rect x="28" y="386" width="773" height="42" rx="8" class="card"/><text x="46" y="413" class="h rule">Rules</text><text x="178" y="412" class="c sub">Agents read CLAUDE.md and .rdf/governance/, written for your repo</text>
+<text x="178" y="359" class="c sub i">1 self-report · 2 QA · 3 review (outline: 2 of its 3 passes) · 4 user test</text>
+<rect x="28" y="386" width="773" height="42" rx="8" class="card"/><text x="46" y="413" class="h rule">Rules</text><text x="178" y="412" class="c sub i">Agents read CLAUDE.md and .rdf/governance/, written for your repo</text>
 </svg>
