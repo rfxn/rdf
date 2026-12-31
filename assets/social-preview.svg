@@ -33,6 +33,6 @@
 <text x="986" y="451" class="i" style="font-size:20px">changelog, release</text>
 <path d="M961 490l8-13 8 13z" class="fw"/>
 <text x="986" y="490" class="i warn" style="font-size:20px">QA, review again</text>
-<text x="72" y="586" class="i sub" style="font-size:22px">Claude Code · Codex · Antigravity CLI</text>
+<text x="72" y="586" class="i sub" style="font-size:22px">Claude Code · core commands for Codex and Antigravity CLI</text>
 <text x="1208" y="586" class="sub" style="font-size:22px" text-anchor="end">github.com/rfxn/rdf</text>
 </svg>

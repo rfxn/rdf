@@ -9,7 +9,7 @@ description: "One real change followed through RDF, from spec to release: what t
 {: .no_toc }
 
 Every fact here links to a public file or commit, so you can check it. The change shipped
-in RDF 3.8.1 on September 24, 2026.
+in RDF 3.8.1 on September 24, 2026 (US Central).
 
 1. TOC
 {:toc}
@@ -19,7 +19,7 @@ in RDF 3.8.1 on September 24, 2026.
 RDF gives each build agent a list of files it may touch, and a Git hook refuses commits
 outside that list. In RDF's own repository the hook worked. In every other project it
 [never ran](https://github.com/rfxn/rdf/blob/3.8.1/docs/specs/2026-09-24-worktree-scope-guard-design.md#1-problem-statement),
-and nothing said so.
+and no test covered that case.
 
 ## What happened at each stage
 
@@ -27,7 +27,7 @@ and nothing said so.
 |-------|---------------|--------|
 | Spec | Review raised 6 must-fixes. Its simpler alternative replaced the first design | [Spec](https://github.com/rfxn/rdf/blob/3.8.1/docs/specs/2026-09-24-worktree-scope-guard-design.md) · [`8cce78d`](https://github.com/rfxn/rdf/commit/8cce78d) |
 | Plan | 3 phases. Review found 2 must-fixes and 1 should-fix, all resolved | [Plan](https://github.com/rfxn/rdf/blob/3.8.1/docs/plans/2026-09-24-worktree-scope-guard-plan.md) · [`c04dd5c`](https://github.com/rfxn/rdf/commit/c04dd5c) |
-| Build | One commit per phase. The suite grew from 423 tests to 443 | [`4fdc8bf`](https://github.com/rfxn/rdf/commit/4fdc8bf) · [`dad7868`](https://github.com/rfxn/rdf/commit/dad7868) · [`0fc2f0f`](https://github.com/rfxn/rdf/commit/0fc2f0f) |
+| Build | One commit per phase, from patches drafted with the plan. The suite grew from 423 tests to 443 | [`4fdc8bf`](https://github.com/rfxn/rdf/commit/4fdc8bf) · [`dad7868`](https://github.com/rfxn/rdf/commit/dad7868) · [`0fc2f0f`](https://github.com/rfxn/rdf/commit/0fc2f0f) |
 | Review | 0 must-fixes and 1 should-fix: allowed files with quotes or accents in their names were refused | [`f296d55`](https://github.com/rfxn/rdf/commit/f296d55) |
 | Review again | A name with a line break in it could slip through. Fixed, with a test that failed first | [`e357649`](https://github.com/rfxn/rdf/commit/e357649) |
 | Ship | Version 3.8.1, with CI green on Linux and macOS | [Release](https://github.com/rfxn/rdf/releases/tag/3.8.1) · [CI run](https://github.com/rfxn/rdf/actions/runs/36092742663) |

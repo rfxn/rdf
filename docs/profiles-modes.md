@@ -9,7 +9,8 @@ description: "What the code is, what you are doing and what you touch: how RDF's
 {: .no_toc }
 
 A **profile** says what the code is. A **mode** says what you are doing right now. RDF
-then looks at what each change touches and picks the **checks**. You set only the mode.
+then looks at what each change touches and picks the **checks**. You pick the mode, and can
+ask for a [lighter process](pipeline.md#pick-a-tier) on a small change.
 
 1. TOC
 {:toc}
@@ -87,9 +88,9 @@ Short aliases work too: `dev`, `refactor`, `debug` and `docs`.
 | `security` | How would someone attack this? | QA and a review on every phase. Security findings block |
 | `debugging` | What are the likely causes, ranked by evidence? | A test that reproduces the bug, before the fix |
 | `refactoring` | What calls this, and what does it call? | Proof that behavior didn't change, and no old name left behind |
-| `performance` | What is slow, and how do we know? | Before and after measurements, with no path more than 5% slower |
+| `performance` | What is slow, and how do we know? | Before and after measurements, with no measured path over 5% slower |
 | `migration` | What breaks, and how do we roll back? | All four checks, with the rollback tested too |
-| `documentation` | What is missing or out of date? | A source for every statement, and a user test |
+| `documentation` | What is missing or out of date? | Each statement checked against the source, and a user test |
 
 Each mode is one file you can read:
 [`modes/`](https://github.com/rfxn/rdf/tree/main/modes).

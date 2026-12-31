@@ -9,7 +9,7 @@ description: "RDF's seven universal agents and two effort variants: roles, model
 {: .no_toc }
 
 In Claude Code, RDF splits the work between seven agents. Some design and build, others
-push back, and all of them follow your project's rules. Codex and Antigravity CLI get the
+push back, and the ones that touch your code read your project's rules first. Codex and Antigravity CLI get the
 [core commands](multi-tool-parity.md) without separate agents.
 
 1. TOC
@@ -23,14 +23,14 @@ push back, and all of them follow your project's rules. Codex and Antigravity CL
 |-------|-------|--------------------|-----------------|
 | Design | **Planner** | A spec, then a plan in small phases | No, it writes specs and plans |
 | Design | **Reviewer**, challenge | Findings on the spec and the plan, before you approve them | No edit tools |
-| Build | **Dispatcher** | Each phase to an engineer, then to the checks it needs | Runs the others |
+| Build | **Dispatcher** | Finished phases. Builds small ones itself, sends bigger ones to an engineer, then runs the checks | Yes, on small phases |
 | Build | **Engineer** | A failing test, the code that passes it, and the evidence | Yes |
 | Check | **QA** | Results of your project's lint, tests and rules | No edit tools |
 | Check | **Reviewer**, sentinel | Findings on the change, each with steps and evidence | No edit tools |
 | Check | **User tester** | What happened when it used the change like a customer | No edit tools |
 | Check | **Claims checker** | A verdict on each claim in a text you're about to post | Told not to; it writes only its report |
 
-When a check fails, the finding goes back to the engineer, up to three times. After that
+When a check fails, the finding goes back to be fixed, up to three times. After that
 the dispatcher stops and brings it to you.
 
 `/r-spec` and `/r-plan` run the planner in your own session, so you can talk to it. The
@@ -50,8 +50,8 @@ others start fresh, with only what their job needs.
 
 ## The same agent, on your project
 
-An agent's rules come from your project's governance files, not from its prompt. QA on a
-bash firewall and QA on a Python pipeline run different checks. A
+An agent's prompt says how to do its job. Your governance files add your project's rules, so
+QA on a bash firewall and QA on a Python pipeline run different checks. A
 [mode](profiles-modes.md#modes) then changes the focus: in `security`, the planner starts
 from attacks and the reviewer's security findings block.
 

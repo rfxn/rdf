@@ -28,10 +28,10 @@ differ in one flag.
 
 Do this once per machine. Pick one option.
 
-### Option A: from source (recommended)
+### Option A: from source
 
-This gives you the full toolset, including the `rdf` CLI, and bare `/r-*`
-commands.
+Choose this to type `rdf` in your own terminal, or to use Codex or Antigravity CLI.
+Commands keep their short names, like `/r-start`.
 
 ```bash
 git clone https://github.com/rfxn/rdf.git ~/rdf && cd ~/rdf
@@ -68,11 +68,10 @@ rdf doctor    # expect 0 FAIL; WARNs are normal on a fresh install
 
 ### Option B: Claude Code plugin
 
-In Claude Code:
+Choose this to try RDF in Claude Code with one line:
 
-```text
-/plugin marketplace add rfxn/rdf
-/plugin install rdf@rdf
+```bash
+claude plugin marketplace add rfxn/rdf && claude plugin install rdf@rdf
 ```
 
 Restart Claude Code once. Hooks register themselves, and a SessionStart hook

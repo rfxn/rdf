@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-    <img alt="Run your coding agent like an engineering team, by your project's rules, from first idea to release. Someone builds and someone else pushes back at every step: spec, plan, build and ship" src="assets/banner-dark.svg" width="830">
+    <img alt="Run your coding agent like an engineering team, by your project's rules, from first idea to release. Someone builds and someone else pushes back: spec, plan, build and ship" src="assets/banner-dark.svg" width="830">
   </picture>
 </p>
 
@@ -14,15 +14,15 @@
   <a href="https://rfxn.github.io/rdf/profiles-modes.html"><img src="https://img.shields.io/badge/profiles-13-52525b?style=flat-square" alt="13 profiles"></a>
 </p>
 
-**RDF gives your coding agent a planner, an engineer, QA and a reviewer who pushes back, on the
-design as well as the code.** They work by your project's rules, from first idea to release.
+**RDF gives Claude Code a planner, an engineer, QA and a reviewer who pushes back, on the design
+as well as the code.** They work by your project's rules, from first idea to release.
 
 ```bash
 claude plugin marketplace add rfxn/rdf && claude plugin install rdf@rdf
 ```
 
-Then run `/rdf:r-init` in your project. For Codex, Antigravity CLI or the `rdf` command,
-[install from source](#quick-start).
+Start Claude Code in your project and run `/rdf:r-init`. For Codex, Antigravity CLI or `rdf` in
+your own terminal, [install from source](#quick-start).
 
 <p align="center">
   <picture>
@@ -37,8 +37,8 @@ Then run `/rdf:r-init` in your project. For Codex, Antigravity CLI or the `rdf` 
 ## What's New
 
 - **Sessions outlive the connection:** `rdf c -t`, then `rdf attach`
-- **Logins warn before they expire:** account lists show the time left (Linux)
-- **Sessions find each other:** `rdf peers` shows each one, on any account
+- **Logins warn before they expire:** `rdf account list` (Linux)
+- **Sessions find each other:** `rdf peers` shows live Claude Code sessions, on any account
 
 [Changelog](CHANGELOG)
 
@@ -70,7 +70,7 @@ Open your project in Claude Code and run `/r-init`, then pick a start from [Usag
 
 ## 1. Introduction
 
-Every change can take the same road. The checks grow with the risk:
+The checks grow with the risk:
 
 <p align="center">
   <picture>
@@ -80,18 +80,20 @@ Every change can take the same road. The checks grow with the risk:
   </picture>
 </p>
 
-- **[One real change](https://rfxn.github.io/rdf/real-change.html):** the reviewer replaced the design before any code was committed
-- **[A full review](https://rfxn.github.io/rdf/example-review.html):** a bug that hit 11 of 25 tries, and none after the fix
+- **[One real change](https://rfxn.github.io/rdf/real-change.html):** the reviewer's simpler idea replaced the first design
+- **[A full review](https://rfxn.github.io/rdf/example-review.html):** a bug in 11 of 25 launches, 0 after the fix
 
 ## 2. Installation
 
 | Route | How |
 |-------|-----|
 | Claude Code plugin | The one line at the top. Commands start with `/rdf:`, as in `/rdf:r-spec` |
-| From source | [Quick Start](#quick-start). Adds the `rdf` command |
+| From source | [Quick Start](#quick-start). Adds `rdf` to your terminal |
 | Codex, Antigravity CLI and others | [Tool Integration](#6-tool-integration) |
 | Upgrade | `git pull`, then generate and deploy again |
 
+The default deploy adds ~0.1K always-loaded tokens,
+[before `CLAUDE.md` and skills](https://rfxn.github.io/rdf/token-usage.html#what-rdf-adds-to-every-session).
 The [Quickstart](https://rfxn.github.io/rdf/quickstart.html) covers hooks and `PATH`, and the
 [FAQ](https://rfxn.github.io/rdf/faq.html#update-and-uninstall) covers removal.
 
@@ -105,7 +107,7 @@ The [Quickstart](https://rfxn.github.io/rdf/quickstart.html) covers hooks and `P
   </picture>
 </p>
 
-You set the mode, with `/r-mode security` for example. RDF works out
+You pick the mode, as in `/r-mode security`. RDF works out
 [the other two](https://rfxn.github.io/rdf/profiles-modes.html). Your rules are plain files:
 
 | To change | Edit |
@@ -123,7 +125,7 @@ The most specific rule wins. See the
 |----------|-----|---------|
 | An idea | `/r-spec` | A design that a reviewer has tried to break |
 | A spec | `/r-plan` | Small phases, each with its files and tests |
-| A bug | `/r-plan --bugfix` | A failing test first, then the fix |
+| A bug | `/r-plan --bugfix` | A plan that starts with a failing test |
 | A plan | `/r-build` | Tested commits, one phase at a time |
 | A finished branch | `/r-ship` | Checks, a changelog and a pull request |
 | Any diff | `/r-review` | A second opinion that tries to prove you wrong |
@@ -171,8 +173,7 @@ All [38 commands](https://rfxn.github.io/rdf/commands.html) ·
   </picture>
 </p>
 
-Accounts share projects, memory and `--resume` history. See
-[launchers and accounts](https://rfxn.github.io/rdf/accounts.html).
+Accounts share projects, memory and `--resume` history: [details](https://rfxn.github.io/rdf/accounts.html).
 
 ## 6. Tool Integration
 
@@ -198,7 +199,7 @@ RDF governs [APF](https://github.com/rfxn/advanced-policy-firewall),
 | You see | Do this |
 |---------|---------|
 | `/r-start` shows no governance | Run `/r-init` in the project |
-| A blank status line | Install `jq` and merge the [hooks](https://rfxn.github.io/rdf/quickstart.html#option-a-from-source-recommended) |
+| A blank status line | Install `jq` and merge the [hooks](https://rfxn.github.io/rdf/quickstart.html#option-a-from-source) |
 | `rdf doctor` warns about your README | Optional: those are [RDF's README suggestions](https://rfxn.github.io/rdf/faq.html#rdf-doctor-warns-about-my-readme) |
 | Your SSH connection dropped | `rdf attach`, if you launched with `-t` |
 

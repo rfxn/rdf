@@ -34,5 +34,5 @@
 <text x="654" y="188" class="i" style="font-size:13px">changelog, release</text>
 <path d="M637 212l5-8 5 8z" class="fw"/>
 <text x="654" y="213" class="i warn" style="font-size:13px">QA and review again</text>
-<text x="30" y="258" class="i sub" style="font-size:12.5px">Someone builds, someone else pushes back. At every step.</text>
+<text x="30" y="258" class="i sub" style="font-size:12.5px">Someone builds. Someone else pushes back.</text>
 </svg>

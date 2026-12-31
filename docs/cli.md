@@ -10,7 +10,7 @@ description: "Reference for the rdf command line: generate, deploy, init, doctor
 
 Run `rdf <command> help` for full options (`rdf run help` covers `rdf c` and `rdf x`). If `rdf` is not on your
 `PATH`, use `bin/rdf` from your checkout or see the
-[Quickstart](quickstart.md#option-a-from-source-recommended).
+[Quickstart](quickstart.md#option-a-from-source).
 
 1. TOC
 {:toc}

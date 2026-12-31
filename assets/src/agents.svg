@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 388" width="830" height="388" role="img" aria-label="The seven RDF agents. Design it: the planner writes the design and the plan, and the reviewer argues with both before you approve. Build it: the dispatcher runs the plan and picks the checks, and the engineer writes a failing test and then the code. Check it: QA runs your project's lint, tests and rules; the reviewer tries to break the change; a user tester uses it the way a customer would; a claims checker checks what you are about to post. The checkers report and the engineer fixes.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 388" width="830" height="388" role="img" aria-label="The seven RDF agents. Design it: the planner writes the design and the plan, and the reviewer argues with both before you approve. Build it: the dispatcher runs the plan and picks the checks, and the engineer writes a failing test and then the code. Check it: QA runs your project's lint, tests and rules; the reviewer tries to break the change; a user tester uses it the way a customer would; a claims checker checks what you are about to post. The checkers report and don't fix.">
 <title>The seven RDF agents: who designs, who builds and who checks</title>
 <style>{{style}}</style>
 <rect x=".5" y=".5" width="829" height="387" rx="10" class="panel"/>
 <text x="28" y="42" class="i w" style="font-size:22px">Meet the team</text>
-<text x="802" y="42" class="i sub" style="font-size:13px" text-anchor="end">Seven agents, one set of rules: yours</text>
+<text x="802" y="42" class="i sub" style="font-size:13px" text-anchor="end">Seven agents, your project's rules</text>
 <path d="M28 86h382.5" class="la" style="stroke-width:2"/>
 <text x="28" y="78" class="i w" style="font-size:14px">Design it</text>
 <path d="M419 86h382.5" class="la" style="stroke-width:2"/>
 <text x="419" y="78" class="i w" style="font-size:14px">Build it</text>
 <path d="M28 246h773.5" class="lw" style="stroke-width:2"/>
 <text x="28" y="238" class="i w" style="font-size:14px">Check it</text>
-<text x="801.5" y="238" class="i sub" style="font-size:12px" text-anchor="end">They report. The engineer fixes.</text>
+<text x="801.5" y="238" class="i sub" style="font-size:12px" text-anchor="end">They report. They don't fix.</text>
 <rect x="28" y="98" width="187" height="106" rx="8" class="card"/>
 <g transform="translate(42 112) scale(1)" class="la" style="stroke-width:1.8"><path d="M4 3h11l5 5v13H4zM15 3v5h5M8 12h8M8 16h5"/></g>
 <text x="74" y="129" class="i w" style="font-size:14.5px">Planner</text>

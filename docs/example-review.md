@@ -2,14 +2,14 @@
 title: A Full Review
 parent: Guides
 nav_order: 8
-description: "A real RDF code review, start to finish: one must-fix and four should-fix findings on RDF's own tmux feature, each with steps, evidence and a tested fix."
+description: "A real RDF code review, start to finish: one must-fix and four should-fix findings on RDF's own tmux feature, each with steps, evidence and a suggested fix."
 ---
 
 # A full review, as written
 {: .no_toc }
 
-On December 30, 2026, `rdf-reviewer` checked `rdf c -t`, the feature that keeps a session
-alive when SSH drops. This is what it wrote. Local paths and its closing note are trimmed,
+Before its commit on December 30, 2026, `rdf-reviewer` checked `rdf c -t`, the feature that
+keeps a session alive when SSH drops. This is what it wrote. Local paths and its closing note are trimmed,
 and marked where that leaves a gap.
 
 | What it found | Severity | How it showed it |
@@ -21,8 +21,9 @@ and marked where that leaves a gap.
 | A test that could not fail | Should-fix | Removed the code it covers; it still passed |
 
 All five were fixed before the feature was committed, in
-[`efbc20a`](https://github.com/rfxn/rdf/commit/efbc20a). After the fix, a rerun of the
-account mix-up went wrong in 0 of 25 pairs.
+[`efbc20a`](https://github.com/rfxn/rdf/commit/efbc20a). In our rerun after the fix, 0 of 25
+pairs went wrong, and [a test](https://github.com/rfxn/rdf/blob/main/tests/tmux.bats) now
+starts sessions at the same moment to keep it that way.
 
 {: .note }
 To run one on your own branch, use `/r-review --sentinel`. See

@@ -364,6 +364,7 @@ When `.rdf/governance/mode.md` exists (in a worktree dispatch, under
 - A gate it elevates, or adds a requirement to, runs.
 - A finding it calls MUST-FIX or blocking blocks the phase.
 - An evidence requirement sends a finding or a phase result back until it is met.
+- A gate it elevates, or adds a requirement to, runs.
 - It never removes a gate.
 
 Give the path to every agent you dispatch, and name the mode in the phase result.
