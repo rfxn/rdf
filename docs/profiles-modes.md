@@ -27,7 +27,7 @@ Take one change: a fix to the login code of a Python service.
 | Mode, from you | `debugging` | A test must reproduce the bug before a fix is accepted |
 | Checks, from the change | Credentials | Self-report, QA and a full review with a security pass |
 
-Switch to `/r-mode security` and the profile and the files stay the same, but the planner
+Switch to `/rdf:r-mode security` and the profile and the files stay the same, but the planner
 now starts from how someone would attack the login.
 
 ## Profiles
@@ -68,7 +68,7 @@ Detection signals live in [`profiles/detection-rules.md`](https://github.com/rfx
 
 ## Modes
 
-A mode lasts until you switch. `/r-mode <name>`, or `rdf mode <name>` in a terminal,
+A mode lasts until you switch. `/rdf:r-mode <name>`, or `rdf mode <name>` in a terminal,
 writes its rules to `.rdf/governance/mode.md`, where the agents that design, build and
 review read them:
 
@@ -83,6 +83,7 @@ review read them:
 | `documentation` | Read-then-write work: README rewrites, API docs, man pages, guides |
 
 Short aliases work too: `dev`, `refactor`, `debug` and `docs`.
+Installed from source? Leave out the `rdf:` prefix.
 
 ### What each mode changes
 

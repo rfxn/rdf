@@ -20,21 +20,22 @@ build with TDD, and release only with evidence.
 
 | Stage | Command | What happens | Output |
 |-------|---------|--------------|--------|
-| Design | `/r-spec` | Discover the problem, research options, write the spec, run a challenge review | `docs/specs/*.md` |
-| Plan | `/r-plan` | Read the spec and code, decompose into TDD phases, run a challenge review | `docs/plans/*-plan.md` |
-| Build | `/r-build [N\|--parallel]` | The dispatcher runs each phase: engineer implements, QA verifies, reviewer audits | Committed code |
-| Ship | `/r-ship` | Preflight, verification, release prep, publish, report | Pull request |
+| Design | `/rdf:r-spec` | Discover the problem, research options, write the spec, run a challenge review | `docs/specs/*.md` |
+| Plan | `/rdf:r-plan` | Read the spec and code, decompose into TDD phases, run a challenge review | `docs/plans/*-plan.md` |
+| Build | `/rdf:r-build [N\|--parallel]` | The dispatcher runs each phase: engineer implements, QA verifies, reviewer audits | Committed code |
+| Ship | `/rdf:r-ship` | Preflight, verification, release prep, publish, report | Pull request |
 
-Enter at any point. Have a spec already? Start with `/r-plan`. Have a plan?
-Start with `/r-build`. Each command tells you the next step.
+Enter at any point. Have a spec already? Start with `/rdf:r-plan`. Have a plan?
+Start with `/rdf:r-build`. Each command tells you the next step. Installed from source? Leave
+out the `rdf:` prefix.
 
-`/r-vpe` is an optional orchestrator that runs the whole pipeline from one
+`/rdf:r-vpe` is an optional orchestrator that runs the whole pipeline from one
 outcome-oriented request.
 
 ## Pick a tier
 
-Not every change deserves the full process. Choose a tier at `/r-spec` or
-`/r-plan`. RDF suggests one from the request, you confirm it, and pressing Enter
+Not every change deserves the full process. Choose a tier at `/rdf:r-spec` or
+`/rdf:r-plan`. RDF suggests one from the request, you confirm it, and pressing Enter
 keeps `--full`.
 
 | Flag | Use it for | Spec | Plan review | Build gates |
@@ -43,7 +44,7 @@ keeps `--full`.
 | `--quick` | Well-understood changes to about 3 files, with no open architecture questions | Condensed | Single review | Gate 3 capped at sentinel-lite |
 | `--bugfix` | A defect you can reproduce with a test | None, the failing test comes first | Schema check only | Gate 1 plus a regression-only sentinel-lite |
 
-A five-line fix is just `/r-plan --bugfix`, then `/r-build`.
+A five-line fix is just `/rdf:r-plan --bugfix`, then `/rdf:r-build`.
 
 {: .note }
 Tiers only remove ceremony, never safety. Security-sensitive changes keep QA and
@@ -82,18 +83,18 @@ Every gate is available on demand:
 
 | Command | Use it to |
 |---------|-----------|
-| `/r-verify` | Run a QA pass on a diff or scope |
-| `/r-review --challenge <file>` | Challenge a spec or plan before implementation |
-| `/r-review --sentinel` | Audit finished work (2 or 3 passes) |
-| `/r-review-answer` | Route findings to fix, rebut or defer, with an audit trail |
-| `/r-test` | Run user acceptance tests from an end-user persona |
+| `/rdf:r-verify` | Run a QA pass on a diff or scope |
+| `/rdf:r-review --challenge <file>` | Challenge a spec or plan before implementation |
+| `/rdf:r-review --sentinel` | Audit finished work (2 or 3 passes) |
+| `/rdf:r-review-answer` | Route findings to fix, rebut or defer, with an audit trail |
+| `/rdf:r-test` | Run user acceptance tests from an end-user persona |
 
 ## Audit a whole codebase
 
 | Command | What it does | Output |
 |---------|--------------|--------|
-| `/r-audit` | Three reviewers and QA across all domains, in parallel | `AUDIT.md` |
-| `/r-audit-slop` | Finds dead code and orphan helpers, then a sentinel peer-reviews findings to remove false positives | Validated findings |
+| `/rdf:r-audit` | Three reviewers and QA across all domains, in parallel | `AUDIT.md` |
+| `/rdf:r-audit-slop` | Finds dead code and orphan helpers, then a sentinel peer-reviews findings to remove false positives | Validated findings |
 
 ## See it run
 

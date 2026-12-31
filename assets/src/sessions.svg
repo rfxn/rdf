@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 232" width="830" height="232" role="img" aria-label="rdf c -t starts Claude Code in a tmux session. The network drops and the terminal ends, but the session keeps working. rdf attach returns to it, from the same machine or another.">
-<title>rdf c -t starts Claude Code in a tmux session. The network drops and the terminal ends, but the session keeps working. rdf attach returns to it.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 232" width="830" height="232" role="img" aria-label="rdf run claude --tmux starts Claude Code in a tmux session. The network drops and the terminal ends, but the session keeps working. rdf attach returns to it, from the same machine or another.">
+<title>rdf run claude --tmux starts Claude Code in a tmux session. The network drops and the terminal ends, but the session keeps working. rdf attach returns to it.</title>
 <style>{{style}}</style>
 <rect x=".5" y=".5" width="829" height="231" rx="10" class="panel"/>
 <text x="28" y="42" class="t i">The connection drops. The work doesn't.</text>
 <text x="28" y="108" class="b s">Your terminal</text><text x="28" y="168" class="b s">The session</text>
-<rect x="154" y="66" width="82" height="24" rx="5" class="card"/><text x="195" y="82" class="m c s">rdf c -t</text>
+<rect x="110" y="66" width="170" height="24" rx="5" class="card"/><text x="195" y="82" class="m c s">rdf run claude --tmux</text>
 <rect x="556" y="66" width="98" height="24" rx="5" class="card"/><text x="605" y="82" class="m c s">rdf attach</text>
 <path d="M170 104H372" class="lt"/><path d="M400 104H590" class="ln" stroke-dasharray="2 8"/><path d="M605 104H800" class="lt"/>
 <path d="M378 97l14 14m0-14l-14 14" class="lb"/><text x="400" y="82" class="m c bad">network drops</text>

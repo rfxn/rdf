@@ -32,11 +32,9 @@ your own terminal, [install from source](#quick-start).
   </picture>
 </p>
 
-> (C) 2026 R-fx Networks &lt;proj@rfxn.com&gt; / GNU GPL v2
-
 ## What's New
 
-- **Sessions outlive the connection:** `rdf c -t`, then `rdf attach`
+- **Sessions outlive the connection:** `rdf run claude --tmux`, then `rdf attach`
 - **Logins warn before they expire:** `rdf account list` (Linux)
 - **Sessions find each other:** `rdf peers` shows live Claude Code sessions, on any account
 
@@ -50,7 +48,7 @@ your own terminal, [install from source](#quick-start).
 
 ## Quick Start
 
-From source, you need `git`, `bash` 3.2+, `jq` and an AI coding tool:
+From source, you need `git`, `bash` 3.2+ and `jq`:
 
 ```bash
 git clone https://github.com/rfxn/rdf.git ~/rdf && cd ~/rdf
@@ -66,7 +64,8 @@ bin/rdf init ~/projects/my-app    # detects your stack, writes CLAUDE.md and .rd
   </picture>
 </p>
 
-Open your project in Claude Code and run `/r-init`, then pick a start from [Usage](#4-usage).
+Open your project in Claude Code and run `/rdf:r-init`, then pick a start from [Usage](#4-usage).
+Installed from source? Leave out the `rdf:` prefix.
 
 ## 1. Introduction
 
@@ -87,7 +86,7 @@ The checks grow with the risk:
 
 | Route | How |
 |-------|-----|
-| Claude Code plugin | The one line at the top. Commands start with `/rdf:`, as in `/rdf:r-spec` |
+| Claude Code plugin | The one line at the top. Commands start with `/rdf:` |
 | From source | [Quick Start](#quick-start). Adds `rdf` to your terminal |
 | Codex, Antigravity CLI and others | [Tool Integration](#6-tool-integration) |
 | Upgrade | `git pull`, then generate and deploy again |
@@ -107,30 +106,30 @@ The [Quickstart](https://rfxn.github.io/rdf/quickstart.html) covers hooks and `P
   </picture>
 </p>
 
-You pick the mode, as in `/r-mode security`. RDF works out
+You pick the mode, as in `/rdf:r-mode security`. RDF works out
 [the other two](https://rfxn.github.io/rdf/profiles-modes.html). Your rules are plain files:
 
 | To change | Edit |
 |-----------|------|
 | Project rules | `CLAUDE.md` |
-| Generated governance | `.rdf/governance/`, or run `/r-refresh` |
+| Generated governance | `.rdf/governance/`, or run `/rdf:r-refresh` |
 | Detected stack | `rdf init <path> --type rust,infrastructure` |
 
-The most specific rule wins. See the
+The most specific rule wins:
 [configuration reference](https://rfxn.github.io/rdf/configuration.html).
 
 ## 4. Usage
 
 | You have | Run | You get |
 |----------|-----|---------|
-| An idea | `/r-spec` | A design that a reviewer has tried to break |
-| A spec | `/r-plan` | Small phases, each with its files and tests |
-| A bug | `/r-plan --bugfix` | A plan that starts with a failing test |
-| A plan | `/r-build` | Tested commits, one phase at a time |
-| A finished branch | `/r-ship` | Checks, a changelog and a pull request |
-| Any diff | `/r-review` | A second opinion that tries to prove you wrong |
+| An idea | `/rdf:r-spec` | A design that a reviewer has tried to break |
+| A spec | `/rdf:r-plan` | Small phases, each with its files and tests |
+| A bug | `/rdf:r-plan --bugfix` | A plan that starts with a failing test |
+| A plan | `/rdf:r-build` | Tested commits, one phase at a time |
+| A finished branch | `/rdf:r-ship` | Checks, a changelog and a pull request |
+| Any diff | `/rdf:r-review` | A second opinion that tries to prove you wrong |
 
-`/r-start` picks up where you left off, and `/r-save` ends the day.
+`/rdf:r-start` picks up where you left off, and `/rdf:r-save` ends the day.
 
 All [38 commands](https://rfxn.github.io/rdf/commands.html) ·
 [CLI reference](https://rfxn.github.io/rdf/cli.html) ·
@@ -160,9 +159,9 @@ All [38 commands](https://rfxn.github.io/rdf/commands.html) ·
 
 | When you want to | Run |
 |------------------|-----|
-| Launch Claude Code or Codex | `rdf c` or `rdf x` |
-| Survive a dropped connection | `rdf c -t`, then `rdf attach` |
-| Use another account | `rdf c @personal`, or `rdf use personal` for this shell |
+| Launch Claude Code or Codex | `rdf run claude` or `rdf run codex` |
+| Survive a dropped connection | `rdf run claude --tmux`, then `rdf attach` |
+| Use another account | `rdf run claude @personal`, or `rdf use personal` for this shell |
 | See what is running | `rdf attach list` and `rdf peers` |
 
 <p align="center">
@@ -198,10 +197,10 @@ RDF governs [APF](https://github.com/rfxn/advanced-policy-firewall),
 
 | You see | Do this |
 |---------|---------|
-| `/r-start` shows no governance | Run `/r-init` in the project |
+| `/rdf:r-start` shows no governance | Run `/rdf:r-init` in the project |
 | A blank status line | Install `jq` and merge the [hooks](https://rfxn.github.io/rdf/quickstart.html#option-a-from-source) |
 | `rdf doctor` warns about your README | Optional: those are [RDF's README suggestions](https://rfxn.github.io/rdf/faq.html#rdf-doctor-warns-about-my-readme) |
-| Your SSH connection dropped | `rdf attach`, if you launched with `-t` |
+| Your SSH connection dropped | `rdf attach`, if you launched with `--tmux` |
 
 More in the [FAQ](https://rfxn.github.io/rdf/faq.html).
 
@@ -216,3 +215,5 @@ More in the [FAQ](https://rfxn.github.io/rdf/faq.html).
 [GNU General Public License v2.0](LICENSE).
 
 **7 agents · 38 commands · 16 scripts · 13 profiles · 5 adapters · 7 modes**
+
+(C) 2026 R-fx Networks &lt;proj@rfxn.com&gt;

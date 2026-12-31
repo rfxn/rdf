@@ -33,18 +33,20 @@ push back, and the ones that touch your code read your project's rules first. Co
 When a check fails, the finding goes back to be fixed, up to three times. After that
 the dispatcher stops and brings it to you.
 
-`/r-spec` and `/r-plan` run the planner in your own session, so you can talk to it. The
+`/rdf:r-spec` and `/rdf:r-plan` run the planner in your own session, so you can talk to it. The
 others start fresh, with only what their job needs.
 
 ## Call one yourself
 
 | When you want | Run |
 |---------------|-----|
-| Holes poked in a spec or a plan | `/r-review --challenge <file>` |
-| Finished work attacked | `/r-review --sentinel` |
-| Your project's checks run on a diff | `/r-verify` |
-| Someone to use it like a customer | `/r-test` |
+| Holes poked in a spec or a plan | `/rdf:r-review --challenge <file>` |
+| Finished work attacked | `/rdf:r-review --sentinel` |
+| Your project's checks run on a diff | `/rdf:r-verify` |
+| Someone to use it like a customer | `/rdf:r-test` |
 | Text checked before you post it | Ask Claude to use the `rdf-claims` agent |
+
+Installed from source? Leave out the `rdf:` prefix.
 
 [A full review, as written](example-review.md) shows what comes back.
 
@@ -59,7 +61,7 @@ from attacks and the reviewer's security findings block.
 
 | Agent | Model · effort | Role | Access |
 |-------|----------------|------|--------|
-| `rdf-planner` | fable · high | Design specs and implementation plans. `/r-spec` and `/r-plan` run this protocol inline; direct dispatch also works | Read and write |
+| `rdf-planner` | fable · high | Design specs and implementation plans. `/rdf:r-spec` and `/rdf:r-plan` run this protocol inline; direct dispatch also works | Read and write |
 | `rdf-dispatcher` | opus · high | Orchestrate plan phases and TDD cycles | Read and write |
 | `rdf-engineer` | opus · xhigh | Implement through the governance protocol | Read and write |
 | `rdf-engineer-focused` | opus · medium | Variant for `scope:docs` and `scope:focused` phases. Failures escalate to `rdf-engineer` | Read and write |
@@ -92,7 +94,7 @@ Spec and plan sessions are tuned for `claude --model fable --effort high`, and b
 for `claude --model opus`. No Fable access? Set the planner's `"model"` to `"opus"` and
 run `rdf generate claude-code`.
 
-`/r-util-claudemd-review` deliberately fans out to Sonnet for bulk transcript reading.
+`/rdf:r-util-claudemd-review` deliberately fans out to Sonnet for bulk transcript reading.
 
 ## More detail
 

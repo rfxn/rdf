@@ -82,7 +82,7 @@ permalink: /
 <tr role="row"><th role="rowheader" scope="row">A finished branch</th><td role="cell" data-label="Run" class="run"><code>/rdf:r-ship</code></td><td role="cell" data-label="You get">Checks, a changelog and a pull request</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Any diff</th><td role="cell" data-label="Run" class="run"><code>/rdf:r-review</code></td><td role="cell" data-label="You get">A second opinion that tries to prove you wrong</td></tr>
 </tbody></table></div>
-<p class="note">Installed from source? Leave out <code>rdf:</code> and type <code>/r-spec</code>.</p>
+<p class="note">Installed from source? Leave out the <code>rdf:</code> prefix.</p>
 </section>
 
 <section class="wrap" id="checks">
@@ -109,7 +109,7 @@ permalink: /
 
 <section class="wrap" id="sessions">
 <h2>Made for people who live in SSH</h2>
-<p class="sub">Start with <code>rdf c -t</code>. Lose your connection, come back with <code>rdf attach</code>. See every live Claude Code session, on every account, with <code>rdf peers</code>. For these, install from source.</p>
+<p class="sub">Start with <code>rdf run claude --tmux</code>. Lose your connection, come back with <code>rdf attach</code>. See every live Claude Code session, on every account, with <code>rdf peers</code>. For these, install from source.</p>
 <img class="figure" src="{{ '/assets/sessions.svg' | relative_url }}" width="830" height="232" alt="The network drops and your terminal ends, but the session keeps working until rdf attach brings you back">
 <p class="note"><a href="{{ '/accounts.html' | relative_url }}">Sessions and accounts</a></p>
 </section>
