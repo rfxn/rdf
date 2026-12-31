@@ -1,7 +1,7 @@
 {
   "name": "rdf",
   "displayName": "RDF: rfxn Development Framework",
-  "description": "Spec-driven governance for AI coding: project conventions, a spec-to-ship pipeline, adversarial quality gates and typed agents for any repo",
+  "description": "Run your coding agent like an engineering team: a planner, engineer, QA and adversarial reviewer that follow your project's rules, from first idea to release",
   "version": "3.9.5",
   "author": {
     "name": "R-fx Networks",

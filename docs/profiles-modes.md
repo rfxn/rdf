@@ -37,10 +37,14 @@ structure, `/rdf:r-init` does the same in the plugin, and they stay with the pro
 multi-domain repositories:
 
 ```bash
-rdf init ~/projects/app                          # auto-detect
-rdf profile apply ~/projects/app                 # only rules and reference docs
-rdf init ~/projects/app --type rust,infrastructure   # force a set
-rdf profile list                                 # see what is available
+# detect the stack and set the project up
+rdf init ~/projects/app
+# choose the profiles yourself
+rdf init ~/projects/app --type rust,infrastructure
+# add only the rules and reference docs
+rdf profile apply ~/projects/app
+# see what is available
+rdf profile list
 ```
 
 | Profile | Covers | Security focus | Refs |

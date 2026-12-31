@@ -5,13 +5,13 @@
     "email": "proj@rfxn.com"
   },
   "metadata": {
-    "description": "RDF: spec-driven governance for AI coding agents"
+    "description": "RDF: run your coding agent like an engineering team"
   },
   "plugins": [
     {
       "name": "rdf",
       "source": "./",
-      "description": "Project conventions, a spec-to-ship pipeline, adversarial quality gates and typed agents"
+      "description": "A planner, engineer, QA and adversarial reviewer that follow your project's rules, from first idea to release"
     }
   ]
 }
