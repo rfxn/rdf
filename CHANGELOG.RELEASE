@@ -1,6 +1,6 @@
-# RDF 3.9.5 Release Notes
+# RDF 3.9.6 Release Notes
 
-## Unreleased
+## 3.9.6
 
 -- New Features --
 
@@ -24,6 +24,8 @@
 [New] Profiles in the plugin: /rdf:r-init detects the stack and applies the same profiles as rdf init, through the new
       rdf profile apply [PATH] [--type LIST], which writes only to .rdf/governance/reference/
 [New] rdf mode [NAME | list] [PATH]: sets what you are doing in a project; tab completion for mode and profile
+[New] README and docs figures: how it fits together, one source for every tool, which rule wins, two logins sharing one
+      set of projects, and one real change in numbers
 
 -- Bug Fixes --
 
@@ -48,6 +50,8 @@
 [Change] CI: GitHub Actions pinned to commit SHAs; Dependabot proposes their updates weekly
 [Change] README and docs home: new headline, one-line plugin install, the seven agents, and how profile, mode and
          checks combine; figures and docs site in the rfxn.com colors and fonts; documentation standard 1.3.0
+[Change] docs: long command forms on every page (/rdf:r-spec, rdf run claude --tmux); rdf doctor accepts them in
+         docs/commands.md
 
 ## 3.9.5
 

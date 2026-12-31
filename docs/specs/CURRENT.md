@@ -15,6 +15,21 @@ is user-approved and lightweight (a few bullets), and is skipped for
 `bugfix`-tier releases, since a defect fix does not change the architecture. The
 dated design specs remain the authoritative rationale for each change.
 
+## 3.9.6 (2026-12-30)
+
+ADDED: `rdf run --tmux[=NAME]` and `rdf attach` (`lib/cmd/tmux.sh`, `lib/tmux.conf`): Claude Code or Codex in
+a named session on RDF's own tmux server (`tmux -L rdf`), with the launching shell's environment and account.
+ADDED: Claude login expiry in `rdf account list`, `rdf attach list` and `rdf peers`, read from the stored date
+and never the tokens; warnings in the last three days.
+ADDED: `rdf mode [NAME | list] [PATH]` (`lib/cmd/mode.sh`): copies `modes/<dir>/context.md` to
+`.rdf/governance/mode.md` and sets the index `Mode:` line; `development` removes the file.
+ADDED: `rdf profile apply [PATH] [--type LIST]` (`lib/cmd/profile.sh`): writes matching profiles to
+`.rdf/governance/reference/` only. `/r-init` runs it, so plugin installs get profiles.
+MODIFIED: planner, dispatcher, engineer, QA, reviewer and UAT read `mode.md`. Gate selection is
+`max(mode_floor, security_floor, min(scope_gate, tier_cap))`, and Gate 3 under a mode is sentinel-full.
+MODIFIED: `rdf doctor` README checks WARN unless `.rdf/docs-level` is `level-2` or `level-3`.
+MODIFIED: README and docs home are landing pages built from `assets/src`; docs use long command forms.
+
 ## 3.9.5 (2026-11-14)
 
 ADDED: `rdf peers [<name>] [--here] [--json]` (`lib/cmd/peers.sh`): read-only view of live Claude Code

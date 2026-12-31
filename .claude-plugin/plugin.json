@@ -2,7 +2,7 @@
   "name": "rdf",
   "displayName": "RDF: rfxn Development Framework",
   "description": "Run your coding agent like an engineering team: a planner, engineer, QA and adversarial reviewer that follow your project's rules, from first idea to release",
-  "version": "3.9.5",
+  "version": "3.9.6",
   "author": {
     "name": "R-fx Networks",
     "email": "proj@rfxn.com",

@@ -33,12 +33,15 @@ carried in this release:
       built-in profiles; see `profiles/registry.json`)
 - [ ] Additional adapter targets as new AI runtimes stabilize
 
-## On main, for the next release: sessions that outlive the connection
+## Shipped in 3.9.6: sessions that outlive the connection, profiles and modes in the plugin
 
 - [x] `rdf c -t`, `rdf x -t` and `--tmux=NAME`: Claude Code or Codex in a named tmux session that
       survives a dropped connection; `rdf attach` returns to it
 - [x] Claude login expiry in every account list, with warnings in the last three days
-- [x] README and figures rebuilt to RDF's own documentation standard, in light and dark
+- [x] Profiles in the plugin: `/rdf:r-init` applies them through `rdf profile apply`
+- [x] Modes reach the agents: `rdf mode` writes the rules to `.rdf/governance/mode.md`, and a mode's
+      minimum checks hold at any scope or tier
+- [x] README, docs home and figures rebuilt, in light and dark, with long command forms on every page
 
 ## Shipped in 3.9.5: sessions on every account see each other, docs site
 
