@@ -67,7 +67,7 @@ rdf progress: -
 message it: SendMessage to "api-retries"
 ```
 
-`rdf attach list` shows the tmux sessions you started with `rdf c -t`, Codex included.
+`rdf attach list` shows the tmux sessions you started with `rdf run claude --tmux`, Codex included.
 
 Before you edit files another session may be working on, check here first. To
 coordinate, ask Claude to `SendMessage` to that session's name.
@@ -84,7 +84,7 @@ to 30 lines per file in at most 3 files per phase, are not treated as out of sco
 
 ## Build phases in parallel
 
-`/r-build --parallel` runs independent phases at once. Batches at `scope:multi-file`
+`/rdf:r-build --parallel` runs independent phases at once. Batches at `scope:multi-file`
 or below share the working tree, with file ownership checked first.
 `scope:cross-cutting` and `scope:sensitive` batches, or any batch with `--worktree`,
 get their own worktrees, where each phase commits and then merges linearly.

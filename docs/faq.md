@@ -49,9 +49,11 @@ all 38 commands, while Codex and Antigravity get the 11 lifecycle commands. See
 
 ### Is it worth it on a small project?
 
-Often, yes, because the ceremony scales. `/r-plan --bugfix` writes a short failing-test-first
-plan and keeps gates minimal, and you can skip the pipeline and run `/r-verify` or `/r-review`
+Often, yes, because the ceremony scales. `/rdf:r-plan --bugfix` writes a short failing-test-first
+plan and keeps gates minimal, and you can skip the pipeline and run `/rdf:r-verify` or `/rdf:r-review`
 on any diff. See [Pick a tier](pipeline.md#pick-a-tier).
+
+Installed from source? Leave out the `rdf:` prefix.
 
 ### Will it bloat my context?
 
@@ -64,7 +66,7 @@ add about 1.6K by the same estimate. Governance files load on demand. See
 
 RDF has no telemetry and no RDF-hosted accounts, and it makes no network calls to R-fx Networks. Your
 code goes only to the AI tool you already use, under that tool's terms. See the
-[privacy policy](privacy.md) for the version and pricing lookups `/r-env` can make.
+[privacy policy](privacy.md) for the version and pricing lookups `/rdf:r-env` can make.
 
 ### What gets committed to my repository?
 
@@ -73,10 +75,10 @@ to `.git/info/exclude`, so they stay local. Specs in `docs/specs/` and plans in
 `docs/plans/` are normal files meant to be committed, and `SECURITY.md` and
 `CONTRIBUTING.md` are yours to keep or delete.
 
-### What is the difference between `rdf init` and `/r-init`?
+### What is the difference between `rdf init` and `/rdf:r-init`?
 
 `rdf init` runs in your shell with no model calls. It writes `CLAUDE.md`, reference docs
-and the `.rdf/` layout. `/r-init` runs in your agent session, scans your code and writes
+and the `.rdf/` layout. `/rdf:r-init` runs in your agent session, scans your code and writes
 the project governance. Use both, in that order. Plugin installs have no CLI, so they use
 `/rdf:r-init` alone.
 
@@ -98,14 +100,14 @@ This is expected on a symlink deploy and does not affect the exit status. RDF do
 edit your `settings.json`. Follow [the merge step](quickstart.md#option-a-from-source)
 to turn on hooks and the status line.
 
-### `/r-start` shows no governance
+### `/rdf:r-start` shows no governance
 
-Run `/r-init` in the project. `rdf init` only scaffolds; `/r-init` writes the governance
+Run `/rdf:r-init` in the project. `rdf init` only scaffolds; `/rdf:r-init` writes the governance
 files.
 
-### `/r-init` says governance already exists
+### `/rdf:r-init` says governance already exists
 
-Run `/r-refresh` to update it, which preserves your edits. `/r-init --force` deletes
+Run `/rdf:r-refresh` to update it, which preserves your edits. `/rdf:r-init --force` deletes
 `.rdf/governance/` and regenerates from scratch, which also removes the reference docs
 `rdf init` copied there.
 
@@ -129,8 +131,8 @@ nothing else depends on them. To hold a project to the standard, opt in with
 
 ### My SSH connection dropped
 
-If you launched with `rdf c -t`, the session is still running: `rdf attach` returns to it
-([details](accounts.md#sessions-that-survive-a-dropped-connection)). If not, `rdf c --resume`
+If you launched with `rdf run claude --tmux`, the session is still running: `rdf attach` returns to it
+([details](accounts.md#sessions-that-survive-a-dropped-connection)). If not, `rdf run claude --resume`
 picks up from the last saved turn.
 
 ### Claude Code says I am logged out

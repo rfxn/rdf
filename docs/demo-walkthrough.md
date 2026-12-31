@@ -35,14 +35,16 @@ LMD 2.0.1 shipped the merged pass. Its changelog puts HEX and CSIG scanning at 4
 
 ---
 
-## 1. `/r-start`: Session Initialization
+## 1. `/rdf:r-start`: Session Initialization
 
 Load project context in one command. The state helper (`rdf-state.sh`)
 returns a JSON snapshot in <100ms: no LLM calls, no file scanning.
 
 ```
-you: /r-start
+you: /rdf:r-start
 ```
+
+Installed from source? Leave out the `rdf:` prefix.
 
 ```markdown
 ### LMD 2.0.1: `2.0.1` @ `badb200` (4h ago) · idle
@@ -64,14 +66,14 @@ governance is fresh, working tree is clean. Ready to work.
 
 ---
 
-## 2. `/r-spec`: Design
+## 2. `/rdf:r-spec`: Design
 
 The spec command runs an interactive three-phase design workflow:
 discover the problem space, brainstorm options with research, then
 write and challenge-review the spec.
 
 ```
-you: /r-spec
+you: /rdf:r-spec
      "CSIG scanning is way too slow; we need to merge the HEX and
       CSIG batch workers into a single pass"
 ```
@@ -187,7 +189,7 @@ you: the concern is valid; add a guard that skips CSIG matching
 Updated edge case table. Spec committed.
 
 > Spec complete: `docs/specs/2026-03-17-csig-batch-engine-design.md`
-> Run `/r-plan` to decompose into implementation phases.
+> Run `/rdf:r-plan` to decompose into implementation phases.
 ```
 
 **Artifacts:**
@@ -196,13 +198,13 @@ Updated edge case table. Spec committed.
 
 ---
 
-## 3. `/r-plan`: Planning
+## 3. `/rdf:r-plan`: Planning
 
 The plan command auto-detects the most recent spec and decomposes it
 into execution-grade phases with metadata that drives gate selection.
 
 ```
-you: /r-plan
+you: /rdf:r-plan
 ```
 
 ```markdown
@@ -233,7 +235,7 @@ The reviewer challenges the plan structure:
 Challenge review: PASS, 1 suggestion (non-blocking)
 
 > Plan approved: 5 phases, all sequential.
-> Run `/r-build` to begin Phase 1.
+> Run `/rdf:r-build` to begin Phase 1.
 ```
 
 **What the plan contains for each phase:**
@@ -273,14 +275,14 @@ The developer never sees gate configuration. The dispatcher derives
 
 ---
 
-## 4. `/r-build`: Execution
+## 4. `/rdf:r-build`: Execution
 
 Build executes one phase at a time. The dispatcher reads the phase
 metadata from the plan and orchestrates the TDD cycle, quality gates,
 and commit.
 
 ```
-you: /r-build
+you: /rdf:r-build
 ```
 
 ### Phase 1: Compiler extension (medium, feature → G1+G2+G3-lite)
@@ -308,13 +310,13 @@ write failing test, implement, verify green. Then quality gates run:
 | G3-lite | Sentinel | PASS | 2-pass (anti-slop + regression), 0 findings |
 
 > **Phase 1 complete**: `a1b2c3d` [New] Dual-format CSIG batch compilation
-> Next: Phase 2: Merged batch worker. Run `/r-build` to continue.
+> Next: Phase 2: Merged batch worker. Run `/rdf:r-build` to continue.
 ```
 
 ### Phase 2: Merged worker (high, refactor → G1+G2+G3-full)
 
 ```
-you: /r-build
+you: /rdf:r-build
 ```
 
 This is the core change: `risk:high` and `type:refactor` triggers
@@ -352,9 +354,9 @@ misleading UX. Logged to status file, deferred to Phase 4.
 ### Phases 3-5 (abbreviated)
 
 ```
-you: /r-build    # Phase 3: wire + feature gate
-you: /r-build    # Phase 4: benchmark + fix S-001/S-002 from sentinel
-you: /r-build    # Phase 5: legacy cleanup
+you: /rdf:r-build    # Phase 3: wire + feature gate
+you: /rdf:r-build    # Phase 4: benchmark + fix S-001/S-002 from sentinel
+you: /rdf:r-build    # Phase 5: legacy cleanup
 ```
 
 Phase 4 runs G1 only: just the engineer self-report. No QA dispatch,
@@ -382,7 +384,7 @@ Depth: full (3-pass)
 Verdict: **APPROVE**
 
 > **All 5 phases complete.** End-of-plan sentinel: APPROVE.
-> Run `/r-ship` to begin release workflow.
+> Run `/rdf:r-ship` to begin release workflow.
 ```
 
 **Task tracking at completion:**
@@ -402,13 +404,13 @@ Verdict: **APPROVE**
 
 ---
 
-## 5. `/r-ship`: Release
+## 5. `/rdf:r-ship`: Release
 
 Ship is a five-stage pipeline: preflight, verification, release prep,
 publish, and final report.
 
 ```
-you: /r-ship
+you: /rdf:r-ship
 ```
 
 ### Preflight
@@ -488,7 +490,7 @@ survive this filter are high-signal.
 
 **Crash recovery**: The spec recorded decisions after each question
 to `spec-progress-<SESSION_ID>.md`. If the session died mid-brainstorm,
-`/r-spec --resume` picks up where it left off. Plans and ship
+`/rdf:r-spec --resume` picks up where it left off. Plans and ship
 stages have the same resume protocol.
 
 **Cross-phase consistency**: The end-of-plan sentinel reviewed the
@@ -498,7 +500,7 @@ issues; the holistic review catches regressions between phases
 
 **Session telemetry**: Every session logged to `session-log.jsonl`:
 commits, files changed, plan progress, and an operational insight.
-The next `/r-start` dashboard surfaces this history automatically.
+The next `/rdf:r-start` dashboard surfaces this history automatically.
 
 ---
 
@@ -506,14 +508,14 @@ The next `/r-start` dashboard surfaces this history automatically.
 
 | Command | Purpose | Dispatches |
 |---------|---------|-----------|
-| `/r-start` | Load context, display dashboard | none |
-| `/r-spec` | Design: discover → brainstorm → write → challenge | reviewer (challenge) |
-| `/r-plan` | Decompose spec into phases | reviewer (challenge) |
-| `/r-build [N]` | Execute phase N (or next pending) | dispatcher → engineer + qa + sentinel + uat |
-| `/r-ship` | Release: preflight → verify → prep → publish | qa + reviewer (sentinel) |
-| `/r-review` | On-demand adversarial review | reviewer |
-| `/r-verify` | On-demand QA verification | qa |
-| `/r-test` | On-demand UAT scenarios | uat |
+| `/rdf:r-start` | Load context, display dashboard | none |
+| `/rdf:r-spec` | Design: discover → brainstorm → write → challenge | reviewer (challenge) |
+| `/rdf:r-plan` | Decompose spec into phases | reviewer (challenge) |
+| `/rdf:r-build [N]` | Execute phase N (or next pending) | dispatcher → engineer + qa + sentinel + uat |
+| `/rdf:r-ship` | Release: preflight → verify → prep → publish | qa + reviewer (sentinel) |
+| `/rdf:r-review` | On-demand adversarial review | reviewer |
+| `/rdf:r-verify` | On-demand QA verification | qa |
+| `/rdf:r-test` | On-demand UAT scenarios | uat |
 
 ## Agent Roster
 

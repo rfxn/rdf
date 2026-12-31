@@ -28,7 +28,7 @@ bash and zsh.
 - Today: `~/.bashrc` hand-defines `c`, `ch`, `cs` (`export IS_SANDBOX=1 ; claude
   --dangerously-skip-permissions`, which leaks IS_SANDBOX into the shell) and a `claude()`
   wrapper mapping `--fs` to `--fork-session`. `~/.claude` is logged in to the Teams org
-  (rmacdonald@novilabs.com); the second account is Max (rfxnryan@gmail.com).
+  (`<work account>`); the second account is Max (`<personal account>`).
 - Requirement: both accounts see the same transcripts, auto memory and `--resume` list.
   Per-account dirs (not a token on one dir) keep Remote Control and claude.ai connectors
   on both accounts, and keep the Teams org's cached managed settings out of Max sessions.

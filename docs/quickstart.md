@@ -127,8 +127,10 @@ Force a stack with `--type rust,infrastructure`, or preview everything with
 Open your project in Claude Code and run:
 
 ```text
-/r-init
+/rdf:r-init
 ```
+
+Installed from source? Leave out the `rdf:` prefix.
 
 The agent reads your existing conventions, scans the code and tooling, and
 writes project-specific governance. Without this step, agents have the
@@ -151,22 +153,22 @@ Read the low-confidence items it lists. Those are the guesses worth correcting.
 ## Step 4: Start working
 
 ```text
-/r-start
+/rdf:r-start
 ```
 
 You get a dashboard of version, branch, plan progress, in-flight work and
 warnings. From there, four commands carry a change to release:
 
 ```text
-/r-spec     design: research and brainstorm, then a spec with adversarial review
-/r-plan     decompose the spec into a phased plan
-/r-build    execute phases with TDD and quality gates
-/r-ship     preflight, verify, release
+/rdf:r-spec     design: research and brainstorm, then a spec with adversarial review
+/rdf:r-plan     decompose the spec into a phased plan
+/rdf:r-build    execute phases with TDD and quality gates
+/rdf:r-ship     preflight, verify, release
 ```
 
-Small change? `/r-plan --bugfix` writes a short plan whose first phase lands a
-failing test, and keeps the ceremony minimal. You can also skip the pipeline: run `/r-verify` for a QA
-pass or `/r-review` for an adversarial review of any diff.
+Small change? `/rdf:r-plan --bugfix` writes a short plan whose first phase lands a
+failing test, and keeps the ceremony minimal. You can also skip the pipeline: run `/rdf:r-verify` for a QA
+pass or `/rdf:r-review` for an adversarial review of any diff.
 
 ## Step 5: Keep it healthy
 
@@ -201,7 +203,7 @@ This adds `.agents/skills/` with the 11 lifecycle commands and composes
 | Look up a command | [Slash commands](commands.md) · [CLI](cli.md) |
 | See what your sessions cost | [Token usage](token-usage.md) |
 | Run work and personal accounts | [Launchers and accounts](accounts.md) |
-| Keep a session through a dropped connection | `rdf c -t`, then `rdf attach` ([details](accounts.md#sessions-that-survive-a-dropped-connection)) |
+| Keep a session through a dropped connection | `rdf run claude --tmux`, then `rdf attach` ([details](accounts.md#sessions-that-survive-a-dropped-connection)) |
 | Fix something | [FAQ and troubleshooting](faq.md) |
 
 Something broke in the first five minutes? That's a bug:

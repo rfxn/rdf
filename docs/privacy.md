@@ -16,11 +16,11 @@ designed to collect nothing.
 
 **Nothing.** RDF has no telemetry, no analytics, no account system, and
 makes no network calls to R-fx Networks. The only third-party requests are
-the version and pricing lookups `/r-env` makes when you run it online
+the version and pricing lookups `/rdf:r-env` makes when you run it online
 (below). There is no data to sell, share, or breach on our side, because
 none leaves your machine.
 
-`rdf tokens` (and the per-session summary `/r-save` records) sends nothing
+`rdf tokens` (and the per-session summary `/rdf:r-save` records) sends nothing
 anywhere. It works only with files on your machine:
 
 - **Reads** the Claude Code transcripts under `~/.claude/projects/` (or
@@ -39,7 +39,7 @@ registry, transcripts and the account ids in `.claude.json`. The expiry checks o
 `.credentials.json` for the date and whether a login exists, and never print, store or
 send a token.
 
-`/r-env` (the environment assessment) is the one exception, and only when you
+`/rdf:r-env` (the environment assessment) is the one exception, and only when you
 run it without `--offline`. It then:
 
 - Asks the public npm registry for the current Claude Code and Codex version
@@ -49,7 +49,7 @@ run it without `--offline`. It then:
   when the embedded price table is over 45 days old or a promotional price in it
   has ended.
 
-`/r-start` and `rdf doctor` run it offline.
+`/rdf:r-start` and `rdf doctor` run it offline.
 
 ## Where your data lives
 

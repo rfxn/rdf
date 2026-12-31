@@ -1580,7 +1580,7 @@ _doc_truth_commands() {
         [[ -f "$f" ]] || continue
         name="$(command basename "$f" .md)"
         total=$((total + 1))
-        if ! grep -qE "\`/${name}([^a-z-]|\$)" "$page"; then
+        if ! grep -qE "\`/(rdf:)?${name}([^a-z-]|\$)" "$page"; then
             _add_result "doc-truth" "$_FAIL" "docs/commands.md: /${name} is not documented"
             missing=$((missing + 1))
         fi

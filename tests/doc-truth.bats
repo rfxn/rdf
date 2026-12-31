@@ -406,6 +406,23 @@ FOOMD
     rm -rf "$fix"
 }
 
+@test "doc-truth accepts the /rdf: plugin form in docs/commands.md" {
+    fix="$(mktemp -d)"
+    mkdir -p "$fix/canonical/commands" "$fix/docs"
+    printf 'x\n' > "$fix/canonical/commands/r-foo.md"
+    printf 'x\n' > "$fix/canonical/commands/r-foo-bar.md"
+    printf '| `/rdf:r-foo-bar` | Listed |\n' > "$fix/docs/commands.md"
+    run _run_doc_truth _doc_truth_commands "$fix"
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"doc-truth|FAIL|docs/commands.md: /r-foo is not documented"* ]]
+    [[ "$output" != *"/r-foo-bar is not documented"* ]]
+    printf '| `/rdf:r-foo [N\\|--flag]` | Listed |\n' >> "$fix/docs/commands.md"
+    run _run_doc_truth _doc_truth_commands "$fix"
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"doc-truth|OK|docs/commands.md: 2/2 canonical commands documented"* ]]
+    rm -rf "$fix"
+}
+
 @test "doc-truth passes when every canonical command is in docs/commands.md" {
     fix="$(mktemp -d)"
     mkdir -p "$fix/canonical/commands" "$fix/docs"

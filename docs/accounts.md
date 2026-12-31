@@ -20,13 +20,13 @@ account.
 
 | I want to | Run |
 |-----------|-----|
-| Launch Claude Code | `rdf c` (short for `rdf run claude`) |
-| Launch Codex | `rdf x` (short for `rdf run codex`) |
-| Skip permission prompts | `rdf c -y` |
-| Keep prompts but run in the tool's sandbox | `rdf c --sandbox` |
-| Resume on another account | `rdf c @personal -y --resume` |
-| Fork a session | `rdf c --fs --resume` |
-| Survive a dropped SSH connection | `rdf c --tmux`, then `rdf attach` to return |
+| Launch Claude Code | `rdf run claude` (short form `rdf c`) |
+| Launch Codex | `rdf run codex` (short form `rdf x`) |
+| Skip permission prompts | `rdf run claude --yolo` |
+| Keep prompts but run in the tool's sandbox | `rdf run claude --sandbox` |
+| Resume on another account | `rdf run claude @personal --yolo --resume` |
+| Fork a session | `rdf run claude --fs --resume` |
+| Survive a dropped SSH connection | `rdf run claude --tmux`, then `rdf attach` to return |
 | Run a read-only Codex review | `rdf review --effort high "Review HEAD~1..HEAD for regressions"` |
 | See every live Claude Code session | `rdf peers` |
 | Message a session on another account | Ask Claude to `SendMessage` to its name |
@@ -63,11 +63,11 @@ network or the terminal goes away, it keeps working.
 ![The network drops and your terminal ends, but the session keeps working until rdf attach brings you back](assets/sessions.svg)
 
 ```bash
-rdf c -t -y              # session named after the directory: api, then api-2, ...
-rdf c --tmux=billing     # your own name; if billing is running, attaches to it
-rdf attach               # after a drop: back to the only detached session
-rdf attach billing       # back to that one, taking it over from a stale terminal
-rdf attach list          # name, tool, account, login time left, state, start time, ...
+rdf run claude --tmux --yolo   # session named after the directory: api, then api-2, ...
+rdf run claude --tmux=billing  # your own name; if billing is running, attaches to it
+rdf attach                     # after a drop: back to the only detached session
+rdf attach billing             # back to that one, taking it over from a stale terminal
+rdf attach list                # name, tool, account, login time left, state, start time, ...
 ```
 
 Names use letters, digits, `-` and `_`, and `list` and `help` are reserved. `rdf attach`
@@ -94,7 +94,7 @@ RDF runs these sessions on their own tmux server, `tmux -L rdf`:
   shell you ran it from, in every pane of the session.
 
 Already inside tmux, `--tmux` launches in the current pane, because that session
-already survives. A session does not survive a reboot; use `rdf c -t --resume` after
+already survives. A session does not survive a reboot; use `rdf run claude --tmux --resume` after
 one. An `ssh-agent` forwarded from your machine stops working in a session once the
 connection that started it ends.
 
@@ -187,7 +187,7 @@ the login, never the tokens, and shows it here:
 |-------|--------------|
 | `rdf account list` | `EXPIRES`: `21d (Jan 20)`, or `expired` |
 | `rdf attach list`, `rdf peers` | `EXPIRES`: `21d`, `30h`, or `expired` |
-| `rdf c`, `rdf use <name>`, `rdf account list`, `rdf doctor` | A warning in the last 3 days, and once it has expired |
+| `rdf run claude`, `rdf use <name>`, `rdf account list`, `rdf doctor` | A warning in the last 3 days, and once it has expired |
 | [Status line](context-bar.md) | `👤 work login 30h` in the last 3 days, then `login expired` |
 
 `-` means RDF cannot tell: macOS keeps logins in the keychain, and Codex and API keys

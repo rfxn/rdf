@@ -8,7 +8,7 @@ description: "A real RDF code review, start to finish: one must-fix and four sho
 # A full review, as written
 {: .no_toc }
 
-Before its commit on December 30, 2026, `rdf-reviewer` checked `rdf c -t`, the feature that
+Before its commit on December 30, 2026, `rdf-reviewer` checked `rdf run claude --tmux` (short form `rdf c -t`), the feature that
 keeps a session alive when SSH drops. This is what it wrote. Local paths and its closing note are trimmed,
 and marked where that leaves a gap.
 
@@ -26,7 +26,7 @@ pairs went wrong, and [a test](https://github.com/rfxn/rdf/blob/main/tests/tmux.
 starts sessions at the same moment to keep it that way.
 
 {: .note }
-To run one on your own branch, use `/r-review --sentinel`. See
+To run one on your own branch, use `/rdf:r-review --sentinel`. See
 [Pipeline and quality gates](pipeline.md#review-without-the-pipeline).
 
 1. TOC

@@ -22,22 +22,22 @@ the set is re-injected after compaction). RDF layers its delta on top:
 | Concern | Owner | Location | RDF's role |
 |---------|-------|----------|------------|
 | Conversational memory (what we discussed) | **Native** | `~/.claude/projects/<slug>/memory/` | none; do not touch |
-| Project-state index (version, HEAD, pipeline position, phase status) | **RDF content, native loading** | RDF's `MEMORY.md` already lives where native loads it | RDF owns hygiene (`/r-util-mem-compact`, staleness checks); native owns the free re-inject |
+| Project-state index (version, HEAD, pipeline position, phase status) | **RDF content, native loading** | RDF's `MEMORY.md` already lives where native loads it | RDF owns hygiene (`/rdf:r-util-mem-compact`, staleness checks); native owns the free re-inject |
 | Cross-session / cross-project lessons | **RDF** | `~/.rdf/lessons-learned.md` (+ `lessons-index.md`) | native memory is per-project, so it cannot hold cross-project wisdom; RDF owns it |
 | Rolling session insights | **RDF** | `~/.rdf/insights.jsonl` | append + cap + consolidate |
 | Governance / conventions | **RDF** | `.claude/rules/` (scoped) + project `.rdf/governance/` | RDF emits; the platform loads scoped rules on demand |
-| Session journal | **RDF** | `.rdf/work-output/session-log.jsonl` | SessionEnd hook + `/r-save` append |
+| Session journal | **RDF** | `.rdf/work-output/session-log.jsonl` | SessionEnd hook + `/rdf:r-save` append |
 
 ## How RDF's delta reaches a session
 
 - **SessionEnd capture**: `session-end-capture.sh` takes an inline git-only
   snapshot and appends one deterministic line to the session journal (plus a
-  cache `/r-save` consumes), so a session that never runs `/r-save` is still
+  cache `/rdf:r-save` consumes), so a session that never runs `/rdf:r-save` is still
   recorded. It never writes to the native memory directory.
 - **SessionStart injection**: `session-start-inject.sh` injects a
   size-capped (≤400 byte) lessons ID-index as `additionalContext`. It is
   **read-only**: full lesson bodies are fetched on demand by ID from
-  `~/.rdf/lessons-learned.md`. The index is rebuilt only by `/r-save`
+  `~/.rdf/lessons-learned.md`. The index is rebuilt only by `/rdf:r-save`
   (single-writer) via `state/rdf-lessons.sh index`.
 - **Scoped governance**: language rules are `paths:`-scoped and stay dormant
   until a matching file is read; the core rule is unscoped so it survives
@@ -56,7 +56,7 @@ figures, and CI guards the published numbers against drift.
 - **No new content classes in the native memory directory.** RDF never writes
   lessons, insights, or governance into `~/.claude/projects/<slug>/memory/`;
   those live under `~/.rdf/` and the project's `.rdf/work-output/`. The one
-  deliberate exception: the project's own `MEMORY.md`, which `/r-save`
+  deliberate exception: the project's own `MEMORY.md`, which `/rdf:r-save`
   maintains through the `.rdf/memory` symlink (`rdf migrate` creates it) so it
   stays where native loading picks it up for free.
 - **No pulling MEMORY.md out of native loading.** The project `MEMORY.md`

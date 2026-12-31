@@ -8,7 +8,7 @@ description: "Reference for the rdf command line: generate, deploy, init, doctor
 # CLI reference
 {: .no_toc }
 
-Run `rdf <command> help` for full options (`rdf run help` covers `rdf c` and `rdf x`). If `rdf` is not on your
+Run `rdf <command> help` for full options. If `rdf` is not on your
 `PATH`, use `bin/rdf` from your checkout or see the
 [Quickstart](quickstart.md#option-a-from-source).
 
@@ -22,8 +22,8 @@ Run `rdf <command> help` for full options (`rdf run help` covers `rdf c` and `rd
 | `rdf generate <target>` | Build tool-specific files from canonical sources |
 | `rdf deploy <target>` | Deploy generated output to its destination |
 | `rdf init <path>` | Scaffold a project: `CLAUDE.md`, `.rdf/`, profile reference docs |
-| `rdf profile apply [path]` | Write the matching profiles' rules and reference docs to `.rdf/governance/reference/`, and nothing else (`--type LIST` to choose). `/r-init` runs it |
-| `rdf mode [name] [path]` | Show or set [what you are doing](profiles-modes.md#modes): `security`, `debugging` and so on. `rdf mode list` shows them all. `/r-mode` runs it |
+| `rdf profile apply [path]` | Write the matching profiles' rules and reference docs to `.rdf/governance/reference/`, and nothing else (`--type LIST` to choose). `/rdf:r-init` runs it |
+| `rdf mode [name] [path]` | Show or set [what you are doing](profiles-modes.md#modes): `security`, `debugging` and so on. `rdf mode list` shows them all. `/rdf:r-mode` runs it |
 | `rdf profile list\|install\|remove\|status` | Manage active profiles, resolving dependencies |
 | `rdf migrate [path]` | Move a project from `.claude/` and `work-output/` to `.rdf/` (`--dry-run`, or `--all` for every project in the workspace) |
 
@@ -75,8 +75,8 @@ state-helpers  content-drift  doc-stats  readme  doc-truth  harness  env
 | Command | What it does |
 |---------|--------------|
 | `rdf run claude\|codex [@account] [mode]` | Launch a tool for an account |
-| `rdf c`, `rdf x` | Short for `rdf run claude` and `rdf run codex` |
-| `rdf c --tmux[=NAME]`, `rdf c -t` | Launch in a tmux session that survives a dropped connection |
+| `rdf c`, `rdf x` | Short for `rdf run claude` and `rdf run codex` (`rdf run help` covers both) |
+| `rdf run claude --tmux[=NAME]` | Launch in a tmux session that survives a dropped connection |
 | `rdf attach [NAME \| list]` | Return to one of those sessions, or list them |
 | `rdf review [@account] PROMPT` | Run a read-only `codex exec` review |
 | `rdf use <name>\|list\|-` | Set the account for this shell (needs `rdf shell init`) |
@@ -133,9 +133,9 @@ See [Token usage](token-usage.md) for recipes.
 |------|---------|
 | 0 | Success |
 | 1 | Failure: unknown command, missing dependency or file, a skipped deploy item, a FAIL from `rdf doctor`, or an `rdf peers <name>` that matches no single live session |
-| 2 | Invalid usage from `rdf run`, `rdf c`, `rdf x`, `rdf attach`, `rdf tokens` or `rdf peers`, or an unknown account name |
+| 2 | Invalid usage from `rdf run`, `rdf attach`, `rdf tokens` or `rdf peers`, or an unknown account name |
 
-`rdf c`, `rdf x` and `rdf attach` return the tool's own status when it exits
+`rdf run claude`, `rdf run codex` and `rdf attach` return the tool's own status when it exits
 (0 if you had split its tmux session and another pane is still open).
 
 `rdf migrate` has its own set: 0 migrated, 1 failed, 2 nothing to migrate, 3 conflict

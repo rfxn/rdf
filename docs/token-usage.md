@@ -40,7 +40,7 @@ nothing to these figures.
 Figures are a `bytes/4` estimate from `state/rdf-overhead.sh`, and a test fails CI if the
 published default drifts too far from the measurement.
 
-To audit your own setup, including skills and memory, run `/r-context-audit`.
+To audit your own setup, including skills and memory, run `/rdf:r-context-audit`.
 It scores the overhead and tracks drift from a baseline.
 
 ## See what your sessions cost
@@ -63,7 +63,7 @@ days, across both tools.
 | Which prices are you using? | `rdf tokens --pricing` |
 | Can I script this? | `rdf tokens --json` |
 
-`/r-save` records a per-session summary, and `/r-start` shows it.
+`/rdf:r-save` records a per-session summary, and `/rdf:r-start` shows it.
 
 The Claude Code report breaks spend down by cost class, model, agent, context
 depth, subagent boot cost, cache rebuilds and effort. The Codex report adds model
