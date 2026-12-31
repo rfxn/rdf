@@ -187,7 +187,7 @@ _no_contract() {
 
     local d="${RDF_SRC}/canonical/agents/dispatcher.md" t="${RDF_SRC}/canonical/reference/tiers.md" f
     # formula is stated verbatim in both restating files (tiers.md, dispatcher.md)
-    for f in "$d" "$t"; do grep -qF 'max(security_floor, min(scope_gate, tier_cap))' "$f"; done
+    for f in "$d" "$t"; do grep -qF 'max(mode_floor, security_floor, min(scope_gate, tier_cap))' "$f"; done
     # negation guard: no sentence disapplies the floor. Explicit `if ...; return 1`
     # rather than bare `! grep` — bats runs bodies under `set -e`, which exempts
     # `!`-negated commands, so a bare `!` never fails the test (SC2314, CI-gated).
