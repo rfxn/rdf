@@ -79,7 +79,7 @@ rdf/
 |-- lib/
 |   |-- rdf_common.sh                   # Shared helpers, profile system
 |   |-- adapter_common.sh               # Shared adapter helpers
-|   |-- tmux.conf                       # tmux settings for rdf c -t sessions
+|   |-- tmux.conf                       # tmux settings for rdf run --tmux sessions
 |   +-- cmd/                            # One file per rdf subcommand
 |-- canonical/
 |   |-- agents/                         # 7 universal agents (pure markdown)

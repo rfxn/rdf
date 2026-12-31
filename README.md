@@ -37,7 +37,7 @@ your own terminal, [install from source](#quick-start).
 | New | Try it |
 |-----|--------|
 | Profiles in the plugin | `/rdf:r-init` detects your stack |
-| Modes every agent follows | `/rdf:r-mode security` |
+| Modes your agents follow | `/rdf:r-mode security` |
 | Sessions that outlive the connection | `rdf run claude --tmux`, then `rdf attach` |
 | A warning before a login expires | `rdf account list` (Linux) |
 
@@ -223,7 +223,7 @@ All [38 commands](https://rfxn.github.io/rdf/commands.html) ·
 
 ## 7. Production Use
 
-RDF builds three security tools that run on ~350,000 servers:
+We build three security tools with RDF. They run on ~350,000 servers:
 
 | Tool | Its job | What a bug would do |
 |------|---------|---------------------|

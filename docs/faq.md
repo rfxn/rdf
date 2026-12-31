@@ -79,8 +79,8 @@ to `.git/info/exclude`, so they stay local. Specs in `docs/specs/` and plans in
 
 `rdf init` runs in your shell with no model calls. It writes `CLAUDE.md`, reference docs
 and the `.rdf/` layout. `/rdf:r-init` runs in your agent session, scans your code and writes
-the project governance. Use both, in that order. Plugin installs have no CLI, so they use
-`/rdf:r-init` alone.
+the project governance. Use both, in that order. On a plugin install,
+`/rdf:r-init` is enough: it applies the same profiles itself.
 
 ## Troubleshooting
 
